@@ -1,8 +1,7 @@
 ---
 title: "About"
-url: "/about/"
-summary: "About JongSim"
-ShowToc: false
+date: 2023-08-30
+type: "page"
 ---
 
 ## JongSim
