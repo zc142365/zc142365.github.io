@@ -1,0 +1,89 @@
+categories: Категории
+search: Поиск
+tags: Теги
+tagcloud: Облако тегов
+tweets: Твиты
+prev: Назад
+next: Далее
+comment: Комментарии
+reading: Чтение
+archive_a: Архив
+archive_b: "Архив: {{ . -}}"
+page: "Страница {{ . -}}"
+recent_posts: Последние записи
+newer: Новее
+older: Старше
+share: Поделиться
+powered_by: Работает на
+rss_feed: RSS-лента
+category: Категория
+tag: Тег
+toc: Содержание
+more: Подробнее
+
+home: Главная
+about: О блоге
+friend: Друзья
+archives: Архив
+
+sidebar:
+  post: Записи
+  category: Категории
+  tag: Теги
+
+not_found:
+  title: 4 0 4
+  subtitle: Страница не найдена
+
+post:
+  count:
+    one: "{{- . }} слово"
+    other: "{{- . }} слов"
+  time:
+    one: "{{- . }} мин"
+    other: "{{- . }} мин"
+
+busuanzi:
+  pv: Просмотры
+  uv: Посетители
+
+sticky: Закреплено
+
+service_worker:
+  title: Доступна новая версия
+  content: Доступен новый контент. Хотите обновить?
+  confirm: Обновить
+  cancel: Отмена
+
+sponsor: Спонсор
+
+home_categories:
+  count:
+    one: "{{- . }} запись"
+    other: "{{- . }} записей"
+
+article_copyright:
+  author: "Автор: "
+  permalink: "Оригинальная ссылка: "
+  title: "Заголовок: "
+  date: "Дата: "
+  updated: "Обновлено: "
+  license: "Лицензия: "
+  license_content: "Если не указано иное, все статьи в этом блоге распространяются по лицензии {{ . }}. Пожалуйста, укажите источник!"
+
+multi_language:
+  not_found: Эта статья недоступна на данном языке
+
+rss:
+  author: "Автор: {{ .name }}({{ .email }})"
+  date: "Опубликовано {{ .pubDate }} в {{ .content }}, последнее изменение {{ .lastmod }}"
+
+algolia:
+  input_placeholder: "Поиск..."
+  hits_empty: "По запросу « ${query} » ничего не найдено"
+  hits_stats: "${hits} результатов (${time}ms)"
+
+heat_map_card:
+  no_articles: Нет записей
+  words: слов
+  total_articles: "$1 записей, $2 слов"

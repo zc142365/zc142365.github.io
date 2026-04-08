@@ -1,0 +1,415 @@
+########################################
+# Basic Configuration
+########################################
+
+menu:
+  - name: home
+    url: ""
+    icon: false
+  - name: archives
+    url: "archives"
+    icon: false
+  - name: about
+    url: "about"
+    icon: false
+
+mainSections: ["post"]
+yearFormat: "2006"
+monthFormat: "2006-01"
+dateFormat: "2006-01-02"
+timeFormat: "2006-01-02 15:04:05"
+
+author: JongSim
+email: ""
+description: "Backend, Cloud, AI 개발 블로그"
+subtitle:
+  typing:
+    enable: true
+    strings:
+      - "Backend Developer"
+      - "Cloud Engineer"
+      - "AI 개발자"
+    typeSpeed: 80
+    backSpeed: 40
+    backDelay: 2000
+    startDelay: 300
+    loop: true
+    shuffle: false
+    showCursor: true
+    cursorChar: "|"
+    smartBackspace: false
+  text: "Backend, Cloud, AI 개발 블로그"
+
+banner: "images/banner.webp"
+banner_srcset:
+  enable: false
+
+avatar: "https://github.com/zc142365.png"
+
+cover:
+toc: true
+
+open_graph:
+  enable: true
+  options:
+
+excerpt_link: Read More
+
+copyright:
+
+footer:
+  since: 2023
+  powered: true
+  count: true
+  busuanzi: false
+  icon:
+    url: false
+    rotate: false
+    mask: false
+
+sidebar:
+  position: left
+  menu: true
+  article:
+    show_common: true
+
+social:
+  - name: github
+    url: https://github.com/zc142365
+
+widgets:
+  - category
+  - tag
+  - tagcloud
+  - recent_posts
+
+category_limits: 10
+tag_limits: 10
+recent_posts_limits: 5
+tagcloud_limits: 20
+
+only_show_capsule_in_index: false
+uppercase_capsule: true
+show_update_time: false
+
+summary:
+  enable: true
+  style: 'subtitle'
+
+rss:
+  limit: 10
+  showFullContent: false
+  showCopyright: false
+
+sort_order:
+  taxonomy:
+    category: date-reverse
+    tag: date-reverse
+  archive: date-reverse
+  home: default
+
+paginate:
+  archive:
+  post:
+
+########################################
+# CSS
+########################################
+
+layout:
+  max_width: 1350px
+
+triangle_badge:
+  enable: false
+
+anchor_icon:
+
+# Disable Reimu cursor completely
+reimu_cursor:
+  enable: false
+
+icon_font: 4552607_a0oqhord1y
+
+custom_font:
+  enable: false
+
+font:
+  enable: true
+  article:
+    - Mulish
+    - Noto Sans KR
+  code:
+    - JetBrains Mono
+
+local_font:
+  article:
+    - "-apple-system"
+    - PingFang SC
+    - Malgun Gothic
+    - sans-serif
+  code:
+    - Menlo
+    - Monaco
+    - Consolas
+    - monospace
+
+dark_mode:
+  enable: auto
+
+########################################
+# Analytics
+########################################
+
+baidu_analytics: false
+google_analytics: false
+clarity: false
+
+########################################
+# Markdown Display
+########################################
+
+mermaid:
+  zoom: false
+
+code_block:
+  expand: true
+
+clipboard:
+  success:
+    ko: 복사 완료!
+    en: Copied!
+  fail:
+    ko: 복사 실패
+    en: Copy failed
+  copyright:
+    enable: false
+    count: 50
+    license_type: by-nc-sa
+
+math:
+  katex:
+    enable: true
+  mathjax:
+    enable: false
+
+########################################
+# Comment system
+########################################
+
+comment:
+  title:
+    ko: 댓글을 남겨주세요
+    en: Leave a comment
+    ja: コメントを残す
+  default: utterances
+
+valine:
+  enable: false
+waline:
+  enable: false
+twikoo:
+  enable: false
+gitalk:
+  enable: false
+giscus:
+  enable: false
+disqus:
+  enable: false
+utterances:
+  enable: true
+  repo: zc142365/zc142365.github.io
+  issue_term: title
+  theme: auto
+
+########################################
+# Search
+########################################
+
+algolia_search:
+  enable: false
+
+########################################
+# Animation — Touhou elements removed
+########################################
+
+preloader:
+  enable: true
+  text:
+    ko: 로딩 중...
+    en: Loading...
+  icon:
+  rotate: false
+
+animation:
+  enable: true
+  options:
+    header:
+      title: slide-up
+      subTitle: slide-down
+    home:
+      post: fade-up
+      widget: fade-up
+      sidebar: fade-up
+    article:
+      whole: fade-up
+      date: zoom-in
+      category: zoom-in
+      tag: zoom-in
+      comment: zoom-in
+      reading: zoom-in
+      nav: fade-up
+    archive:
+      whole: fade-up
+      tag: zoom-in
+      category: zoom-in
+      section: fade-up
+      nav: fade-up
+
+# Disable firework click effect
+firework:
+  enable: false
+
+########################################
+# Extended features
+########################################
+
+article_copyright:
+  enable: true
+  content:
+    author: true
+    link: true
+    title: false
+    date: true
+    updated: false
+    license: true
+    license_type: by-nc-sa
+
+# Back to top — no taichi icon
+top:
+  enable: true
+  position: right
+  icon:
+    url: false
+    rotate: false
+    mask: false
+
+outdate:
+  enable: false
+
+icp:
+  icpnumber:
+  beian:
+  recordcode:
+
+moe_icp:
+  icpnumber:
+
+sponsor:
+  enable: false
+
+share:
+
+home_categories:
+  enable: false
+
+########################################
+# Experimental features
+########################################
+
+injector:
+  head_begin:
+  head_end:
+  body_begin:
+  body_end:
+  sidebar_begin:
+  sidebar_end:
+
+pjax:
+  enable: false
+
+quicklink:
+  enable: false
+
+service_worker:
+  enable: false
+
+# Disable Live2D
+live2d:
+  enable: false
+live2d_widgets:
+  enable: false
+
+pace:
+  enable: true
+
+player:
+  disable_on_mobile: false
+  position: before_sidebar
+  aplayer:
+    enable: false
+  meting:
+    enable: false
+
+pangu:
+  enable: false
+
+########################################
+# Theme — Clean blue/teal palette
+########################################
+
+material_theme:
+  enable: false
+
+internal_theme:
+  light:
+    --red-0: '#2563eb'
+    --red-1: '#3b82f6'
+    --red-2: '#60a5fa'
+    --red-3: '#93c5fd'
+    --red-4: '#bfdbfe'
+    --red-5: '#dbeafe'
+    --red-5-5: '#eff6ff'
+    --red-6: '#f0f7ff'
+    --color-red-6-shadow: 'rgba(37, 99, 235, 0.6)'
+    --color-red-3-shadow: 'rgba(37, 99, 235, 0.3)'
+
+    --highlight-nav: "#f5f5f5"
+    --highlight-scrollbar: "#d6d6d6"
+    --highlight-background: "#fdfdfd"
+    --highlight-selection: "#e9e9e988"
+    --highlight-foreground: "#24292e"
+    --highlight-comment: "#7d7d7d"
+    --highlight-red: "#d73a49"
+    --highlight-orange: "#e36209"
+    --highlight-yellow: "#cb911d"
+    --highlight-green: "#22863a"
+    --highlight-aqua: "#005cc5"
+    --highlight-blue: "#032f62"
+    --highlight-purple: "#6f42c1"
+    --highlight-deletion: "#b31d28"
+    --highlight-deletion-bg: "#ffeef0"
+    --highlight-addition: "#22863a"
+    --highlight-addition-bg: "#f0fff4"
+  dark:
+    --red-4: 'rgba(191, 219, 254, 0.5)'
+    --red-5: 'rgba(219, 234, 254, 0.15)'
+    --red-5-5: 'rgba(239, 246, 255, 0.05)'
+    --red-6: 'rgba(240, 247, 255, 0.2)'
+
+    --highlight-nav: "#222830"
+    --highlight-scrollbar: "#454d59"
+    --highlight-background: "#1e2027"
+    --highlight-selection: "#51515155"
+    --highlight-foreground: "#c9d1d9"
+    --highlight-comment: "#8b949e"
+    --highlight-red: "#ff7b72"
+    --highlight-orange: "#ffa657"
+    --highlight-yellow: "#ffcc66"
+    --highlight-green: "#7ee787"
+    --highlight-aqua: "#a5d6ff"
+    --highlight-blue: "#79c0ff"
+    --highlight-purple: "#d2a8ff"
+    --highlight-deletion: "#ffa198"
+    --highlight-deletion-bg: "#490202"
+    --highlight-addition: "#7ee787"
+    --highlight-addition-bg: "#04260f"

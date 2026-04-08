@@ -1,0 +1,20 @@
+name = 'jongsim-clean-blog'
+license = 'MIT'
+licenselink = 'https://github.com/zc142365/zc142365.github.io/blob/main/LICENSE'
+description = 'A clean, multilingual Hugo blog theme with auto-translation support. Based on Reimu by D-Sketon.'
+homepage = 'https://github.com/zc142365/zc142365.github.io'
+demosite = 'https://zc142365.github.io'
+
+tags = ['Blog', 'Multilingual', 'Responsive', 'Dark', 'Light', 'i18n', 'Korean', 'CJK']
+features = ['Blog', 'Multilingual', 'Responsive', 'Dark', 'Light', 'i18n', 'Auto-Translation', 'Comments']
+
+min_version = '0.120.0'
+
+[author]
+name = 'JongSim'
+homepage = 'https://zc142365.github.io/'
+
+[original]
+name = 'D-Sketon'
+theme = 'hugo-theme-reimu'
+url = 'https://github.com/D-Sketon/hugo-theme-reimu'

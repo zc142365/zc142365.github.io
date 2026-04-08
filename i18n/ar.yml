@@ -1,0 +1,89 @@
+categories: التصنيفات
+search: بحث
+tags: الوسوم
+tagcloud: سحابة الوسوم
+tweets: تغريدات
+prev: السابق
+next: التالي
+comment: التعليقات
+reading: قراءة
+archive_a: الأرشيف
+archive_b: "الأرشيف: {{ . -}}"
+page: "صفحة {{ . -}}"
+recent_posts: أحدث المنشورات
+newer: أحدث
+older: أقدم
+share: مشاركة
+powered_by: يعمل بواسطة
+rss_feed: خلاصة RSS
+category: تصنيف
+tag: وسم
+toc: جدول المحتويات
+more: المزيد
+
+home: الرئيسية
+about: نبذة عني
+friend: الأصدقاء
+archives: الأرشيف
+
+sidebar:
+  post: المنشورات
+  category: التصنيفات
+  tag: الوسوم
+
+not_found:
+  title: 4 0 4
+  subtitle: الصفحة غير موجودة
+
+post:
+  count:
+    one: "{{- . }} كلمة"
+    other: "{{- . }} كلمة"
+  time:
+    one: "{{- . }} دقيقة"
+    other: "{{- . }} دقائق"
+
+busuanzi:
+  pv: مشاهدات الصفحة
+  uv: الزوار
+
+sticky: مثبت
+
+service_worker:
+  title: إصدار جديد متاح
+  content: يتوفر محتوى جديد. هل تريد التحديث؟
+  confirm: تحديث
+  cancel: إلغاء
+
+sponsor: دعم
+
+home_categories:
+  count:
+    one: "{{- . }} منشور"
+    other: "{{- . }} منشورات"
+
+article_copyright:
+  author: "الكاتب: "
+  permalink: "الرابط الأصلي: "
+  title: "العنوان: "
+  date: "التاريخ: "
+  updated: "آخر تحديث: "
+  license: "الترخيص: "
+  license_content: "ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب {{ . }}. يرجى ذكر المصدر!"
+
+multi_language:
+  not_found: هذه المقالة غير متوفرة بهذه اللغة
+
+rss:
+  author: "الكاتب: {{ .name }}({{ .email }})"
+  date: "نُشر في {{ .pubDate }} في {{ .content }}، آخر تعديل {{ .lastmod }}"
+
+algolia:
+  input_placeholder: "بحث..."
+  hits_empty: "لم يتم العثور على نتائج لـ « ${query} »"
+  hits_stats: "${hits} نتيجة (${time}ms)"
+
+heat_map_card:
+  no_articles: لا توجد مقالات
+  words: كلمة
+  total_articles: "$1 مقالات، $2 كلمة"

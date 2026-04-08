@@ -1,0 +1,4 @@
+---
+title: "Архив"
+type: archives
+---

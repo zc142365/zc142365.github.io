@@ -1,0 +1,89 @@
+categories: 카테고리
+search: 검색
+tags: 태그
+tagcloud: 태그 클라우드
+tweets: 트윗
+prev: 이전
+next: 다음
+comment: 댓글
+reading: 읽기
+archive_a: 아카이브
+archive_b: "아카이브: {{ . -}}"
+page: "{{ . -}} 페이지"
+recent_posts: 최근 글
+newer: 이전
+older: 다음
+share: 공유
+powered_by: Powered by
+rss_feed: RSS 피드
+category: 카테고리
+tag: 태그
+toc: 목차
+more: 더 보기
+
+home: 홈
+about: 소개
+friend: 친구
+archives: 아카이브
+
+sidebar:
+  post: 글
+  category: 카테고리
+  tag: 태그
+
+not_found:
+  title: 4 0 4
+  subtitle: 페이지를 찾을 수 없습니다
+
+post:
+  count:
+    one: "{{- . }} 글자"
+    other: "{{- . }} 글자"
+  time:
+    one: "{{- . }} 분"
+    other: "{{- . }} 분"
+
+busuanzi:
+  pv: 방문 수
+  uv: 방문자 수
+
+sticky: 고정
+
+service_worker:
+  title: 새 버전 발견
+  content: 새로운 콘텐츠가 있습니다. 업데이트하시겠습니까?
+  confirm: 업데이트
+  cancel: 취소
+
+sponsor: 후원
+
+home_categories:
+  count:
+    one: "{{- . }} 개의 글"
+    other: "{{- . }} 개의 글"
+
+article_copyright:
+  author: "작성자: "
+  permalink: "원본 링크: "
+  title: "제목: "
+  date: "작성일: "
+  updated: "수정일: "
+  license: "라이선스: "
+  license_content: "별도의 명시가 없는 한, 이 블로그의 모든 글은 {{ . }} 라이선스에 따라 배포됩니다. 출처를 표기해주세요!"
+
+multi_language:
+  not_found: 해당 언어 버전의 글이 없습니다
+
+rss:
+  author: "작성자: {{ .name }}({{ .email }})"
+  date: "{{ .pubDate }}에 {{ .content }}에 게시됨, 마지막 수정 {{ .lastmod }}"
+
+algolia:
+  input_placeholder: "검색..."
+  hits_empty: "「${query}」에 대한 검색 결과가 없습니다"
+  hits_stats: "${hits}개의 결과 (${time}ms)"
+
+heat_map_card:
+  no_articles: 글이 없습니다
+  words: 글자
+  total_articles: "$1 개의 글, $2 글자"

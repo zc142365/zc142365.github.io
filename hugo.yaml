@@ -1,327 +1,59 @@
-# ===============================================================
-# Hugo NexT Theme Configuration — JongSim's Blog
-# ===============================================================
-
 baseURL: https://zc142365.github.io/
-title: "JongSim's Blog"
-theme: hugo-theme-next
+title: JongSim's Blog
+theme: reimu
 defaultContentLanguage: ko
 languageCode: ko-KR
 hasCJKLanguage: true
-
+summaryLength: 70
 pagination:
   pagerSize: 10
-
 enableEmoji: true
-
+buildFuture: true
+enableRobotsTXT: true
 markup:
   goldmark:
     renderer:
       unsafe: true
   highlight:
-    anchorLineNos: true
-    codeFences: true
     guessSyntax: true
-    lineNos: true
-    lineNumbersInTable: true
     noClasses: false
   tableOfContents:
     startLevel: 2
     endLevel: 4
-
-sitemap:
-  filename: "sitemap.xml"
-  changefreq: "weekly"
-  priority: 0.5
-
-outputFormats:
-  RSS:
-    baseName: "rss"
-  LocalIndexes:
-    mediaType: application/xml
-    baseName: searchindexes
-    isPlainText: true
-    notAlternative: true
-
 outputs:
-  home: ["HTML", "RSS", "LocalIndexes"]
-
-enableRobotsTXT: true
-minify:
-  minifyOutput: true
-
-# ---------------------------------------------------------------
-# Menus
-# ---------------------------------------------------------------
-menus:
-  main:
-    - identifier: home
-      name: 홈
-      pageRef: /
-      pre: home
-      weight: 1
-    - identifier: about
-      name: 소개
-      pageRef: /about
-      pre: user
-      weight: 2
-    - identifier: archives
-      name: 아카이브
-      pageRef: /archives
-      pre: archive
-      weight: 3
-
-# ---------------------------------------------------------------
-# Theme Params
-# ---------------------------------------------------------------
-params:
-  mainSections: ["post"]
-
-  yearFormat: "2006"
-  monthFormat: "01-02"
-  dateFormat: "2006-01-02"
-  timeFormat: "2006-01-02 15:04:05 +09:00"
-
-  # Scheme: Muse | Mist | Pisces | Gemini
-  scheme: Pisces
-  darkmode: true
-
-  author: JongSim
-  subtitle: "Backend, Cloud, AI 개발 블로그"
-  description: "개발 경험과 기술을 공유하는 블로그입니다."
-  keywords: "Backend,Cloud,AI,개발,블로그,Hugo"
-
-  # Body scrollbar
-  bodyScrollbar:
-    overlay: false
-    stable: true
-
-  # Mobile layout
-  mobileLayoutEconomy: true
-
-  # Theme color
-  themeColor:
-    light: "#222"
-    dark: "#222"
-
-  # Menu
-  menuSets:
-    icons: true
-    transition: true
-    badges: true
-
-  # Sidebar
-  sidebar:
-    position: left
-    width: 256
-    display: always
-    padding: 18
-    offset: 12
-
-  # Avatar
-  avatar:
-    url: /imgs/avatar.png
-    rounded: true
-    rotated: true
-
-  # Site state
-  siteState:
-    basic: true
-    views:
-      enable: false
-
-  # Social
-  socials:
-    social0: Github || https://github.com/zc142365 || fab fa-github
-
-  socialIcons:
-    enable: true
-    iconsOnly: false
-    transition: true
-
-  # Links
-  linksSets:
-    icon: fa fa-globe
-    title: Links
-    layout: inline
-
-  # TOC
-  toc:
-    enable: true
-    number: true
-    wrap: false
-    expandAll: false
-    maxDepth: 3
-
-  # Footer
-  footer:
-    since: 2023
-    icon:
-      name: fa fa-heart
-      animated: true
-      color: "#ff0000"
-    powered: true
-    beian:
-      enable: false
-
-  # Post settings
-  excerptDesc: true
-  readMoreBtn: true
-
-  postMeta:
-    itemText: true
-    created: true
-    updated:
-      enable: true
-      anotherDay: true
-    categories: true
-    wordCount: true
-    readTime: true
-    comments:
-      enable: false
-    views:
-      enable: false
-    expired: false
-    summary: true
-
-  postFooter:
-    endLineTip: "~ End ~"
-    tagIcon: true
-
-  postEdit:
-    enable: false
-
-  # Text align
-  textAlign:
-    desktop: justify
-    mobile: justify
-
-  # Codeblock
-  codeblock:
-    style: mac
-    copyBtn: true
-    maxHeight: 300
-
-  # Back to top
-  backTop:
-    enable: true
-    sidebar: false
-    scrollpercent: true
-
-  # Reading progress
-  readingProgress:
-    enable: true
-    start: left
-    position: top
-    reversed: false
-    color: "#37c6c0"
-    height: 3px
-
-  # Bookmark
-  bookmark:
-    enable: false
-    color: "#222"
-
-  # Github banner
-  githubBanner:
-    enable: false
-
-  # Font
-  font:
-    enable: false
-    global:
-      size:
-    headings:
-      size:
-    title:
-      size:
-
-  # Reward/Donate
-  rewardSets:
-    enable: false
-    animation: false
-
-  # Creative Commons
-  creativeCommons:
-    license: by-nc-sa
-    size: small
-    sidebar: false
-    post: true
-    byai: false
-
-  # Share
-  share:
-    enable: false
-
-  # External URL
-  exturl:
-    enable: false
-
-  # Note
-  note:
-    style: modern
-    icons: true
-    lightBgOffset: 0
-
-  # Tabs
-  tabs:
-    transition:
-      labels: true
-      tabs: true
-
-  # Post alerts
-  postAlerts:
-    info:
-      icon: "circle-info"
-      color: "#4A90E2"
-    note:
-      icon: "bell"
-      color: "#17A2B8"
-    help:
-      icon: "circle-question"
-      color: "#967ADC"
-    error:
-      icon: "circle-xmark"
-      color: "#DC3545"
-    warning:
-      icon: "triangle-exclamation"
-      color: "#F39C12"
-    success:
-      icon: "circle-check"
-      color: "#32CD32"
-    important:
-      icon: "circle-plus"
-      color: "#007BFF"
-
-  # Motion / Animation
-  motion:
-    enable: true
-    async: false
-    transition:
-      sidebar: false
-      collHeader: false
-      postBlock: false
-      postBody: false
-      postHeader: false
-
-  # Search
-  localSearch:
-    enable: true
-    trigger: auto
-    top_n_per_article: 1
-    unescape: false
-    preload: false
-
-  algoliaSearch:
-    enable: false
-
-  # Third party
-  gitter:
-    enable: false
-
-  comments:
-    enable: false
-
-  pdf:
-    enable: false
-    height: 600px
+  home:
+  - HTML
+  - RSS
+languages:
+  ko:
+    languageName: 한국어
+    weight: 1
+    contentDir: content/ko
+  en:
+    languageName: English
+    weight: 2
+    contentDir: content/en
+  ja:
+    languageName: 日本語
+    weight: 3
+    contentDir: content/ja
+  fr:
+    languageName: Français
+    weight: 5
+    contentDir: content/fr
+  es:
+    languageName: Español
+    weight: 6
+    contentDir: content/es
+  ru:
+    languageName: Русский
+    weight: 7
+    contentDir: content/ru
+  ar:
+    languageName: العربية
+    weight: 8
+    contentDir: content/ar
+  zh-cn:
+    languageName: 中文
+    weight: 4
+    contentDir: content/zh

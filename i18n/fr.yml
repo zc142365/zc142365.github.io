@@ -1,0 +1,89 @@
+categories: Catégories
+search: Rechercher
+tags: Tags
+tagcloud: Nuage de tags
+tweets: Tweets
+prev: Précédent
+next: Suivant
+comment: Commentaires
+reading: Lecture
+archive_a: Archives
+archive_b: "Archives : {{ . -}}"
+page: "Page {{ . -}}"
+recent_posts: Articles récents
+newer: Plus récent
+older: Plus ancien
+share: Partager
+powered_by: Propulsé par
+rss_feed: Flux RSS
+category: Catégorie
+tag: Tag
+toc: Table des matières
+more: Voir plus
+
+home: Accueil
+about: À propos
+friend: Amis
+archives: Archives
+
+sidebar:
+  post: Articles
+  category: Catégories
+  tag: Tags
+
+not_found:
+  title: 4 0 4
+  subtitle: Page non trouvée
+
+post:
+  count:
+    one: "{{- . }} mot"
+    other: "{{- . }} mots"
+  time:
+    one: "{{- . }} min"
+    other: "{{- . }} min"
+
+busuanzi:
+  pv: Pages vues
+  uv: Visiteurs
+
+sticky: Épinglé
+
+service_worker:
+  title: Nouvelle version disponible
+  content: Du nouveau contenu est disponible. Voulez-vous mettre à jour ?
+  confirm: Mettre à jour
+  cancel: Annuler
+
+sponsor: Sponsor
+
+home_categories:
+  count:
+    one: "{{- . }} article"
+    other: "{{- . }} articles"
+
+article_copyright:
+  author: "Auteur : "
+  permalink: "Lien original : "
+  title: "Titre : "
+  date: "Date : "
+  updated: "Mis à jour : "
+  license: "Licence : "
+  license_content: "Sauf indication contraire, tous les articles de ce blog sont sous licence {{ . }}. Veuillez citer la source !"
+
+multi_language:
+  not_found: Cet article n'est pas disponible dans cette langue
+
+rss:
+  author: "Auteur : {{ .name }}({{ .email }})"
+  date: "Publié le {{ .pubDate }} dans {{ .content }}, dernière modification {{ .lastmod }}"
+
+algolia:
+  input_placeholder: "Rechercher..."
+  hits_empty: "Aucun résultat pour « ${query} »"
+  hits_stats: "${hits} résultats (${time}ms)"
+
+heat_map_card:
+  no_articles: Aucun article
+  words: mots
+  total_articles: "$1 articles, $2 mots"
