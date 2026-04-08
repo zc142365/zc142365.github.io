@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JongSim's Blog</title><link>https://zc142365.github.io/es/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/index.xml" rel="self" type="application/rss+xml"/><item><title>Resumen completo de mis modelos y datasets en HuggingFace</title><link>https://zc142365.github.io/es/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>Resumen completo de mis modelos y datasets en HuggingFace</h1><p>Autor: JongSim()</p>
+        
+          <h1 id="desde-la-cuantización-de-llm-hasta-la-destilación-de-datos-archivo-de-modelos-y-datasets-en-huggingface">
+<a class="header-anchor" href="#desde-la-cuantizaci%c3%b3n-de-llm-hasta-la-destilaci%c3%b3n-de-datos-archivo-de-modelos-y-datasets-en-huggingface"></a>
+Desde la cuantización de LLM hasta la destilación de datos: Archivo de modelos y datasets en HuggingFace
+</h1><p>En este blog técnico, se detallan de manera técnica los objetivos de construcción, las estrategias de Quantization y los procesos de destilación de datos (Distillation) de los diversos Large Language Models (LLM) y datasets alojados en la cuenta de HuggingFace (<a href="https://huggingface.co/Jongsim%29">https://huggingface.co/Jongsim)</a>.</p>
+<h2 id="1-línea-de-modelos-y-características-de-arquitectura">
+<a class="header-anchor" href="#1-l%c3%adnea-de-modelos-y-caracter%c3%adsticas-de-arquitectura"></a>
+1. Línea de modelos y características de arquitectura
+</h2><p>Los modelos subidos se dividen principalmente en modelos basados en Llama 3 y la serie Qwen. Cada modelo posee Weights optimizados para propósitos específicos.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Resumen de mis proyectos de GitHub: Portafolio de Open Source</title><link>https://zc142365.github.io/es/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>Resumen de mis proyectos de GitHub: Portafolio de Open Source</h1><p>Autor: JongSim()</p>
+        
+          <h1 id="archivo-de-proyectos-de-github-un-registro-de-desafíos-técnicos-y-resolución-de-problemas">
+<a class="header-anchor" href="#archivo-de-proyectos-de-github-un-registro-de-desaf%c3%ados-t%c3%a9cnicos-y-resoluci%c3%b3n-de-problemas"></a>
+Archivo de proyectos de GitHub: Un registro de desafíos técnicos y resolución de problemas
+</h1><p>Un repositorio de GitHub es más que un simple almacén de código; es un registro del proceso de ingeniería realizado para definir y resolver problemas técnicos específicos. En esta publicación, detallo la arquitectura técnica y los detalles de implementación de mis proyectos principales, centrados en la optimización de LLM (Large Language Model), la automatización de infraestructura y el desarrollo de utilidades de sistema.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Portafolio</category></item><item><title>Implementación de utterances: un sistema de comentarios para blogs basado en GitHub Issues</title><link>https://zc142365.github.io/es/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementación de utterances: un sistema de comentarios para blogs basado en GitHub Issues</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="introducción">
+<a class="header-anchor" href="#introducci%c3%b3n"></a>
+Introducción
+</h2><p>Al gestionar un blog utilizando un Static Site Generator (SSG), la implementación de un Comment System para la interacción con los lectores es un desafío importante. Al construir una Database propia o integrar servicios externos, se debe elegir una solución que permita una gestión de datos eficiente minimizando la degradación del Performance del sitio.</p>
+<p>En este artículo, describiremos la arquitectura, el método de implementación y las principales opciones de configuración de <strong>utterances</strong>, un sistema de comentarios de código abierto que utiliza GitHub Issues como repositorio de datos.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category></item><item><title>Implementación de enrutamiento automático basado en el idioma del navegador en GitHub Pages</title><link>https://zc142365.github.io/es/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Implementación de enrutamiento automático basado en el idioma del navegador en GitHub Pages</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="introducción">
+<a class="header-anchor" href="#introducci%c3%b3n"></a>
+Introducción
+</h2><p>Para optimizar la experiencia del usuario (User Experience, UX) al operar un sitio multilingüe (Multilingual Site), es esencial contar con una función de redirección (Redirection) automática hacia la ruta que coincida con la configuración de idioma del visitante. En este artículo, describiremos un método técnico para implementar el enrutamiento automático basado en el client-side utilizando JavaScript y APIs del navegador en entornos de hosting estático (Static Hosting) como GitHub Pages, donde no es posible modificar la lógica del lado del servidor.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category></item><item><title>Cuantización de modelos LLM y compartir datasets en HuggingFace</title><link>https://zc142365.github.io/es/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Cuantización de modelos LLM y compartir datasets en HuggingFace</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>A medida que el número de parámetros de los Large Language Models (LLM) aumenta, el problema del consumo de memoria de video (VRAM) para la inferencia en entornos locales se vuelve más crítico. Para solucionar esto, es esencial aplicar técnicas de Quantization que compriman los pesos del modelo a un menor número de bits. En este artículo, explicamos el proceso de construcción de 13 modelos cuantizados y 8 datasets de entrenamiento publicados en HuggingFace, así como las características técnicas de cada formato de cuantización.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Desarrollo de aplicaciones móviles con React Native y Expo</title><link>https://zc142365.github.io/es/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>Desarrollo de aplicaciones móviles con React Native y Expo</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>En este artículo, describimos el proceso de transición de un proyecto de AI VTuber implementado en un entorno web hacia una aplicación móvil, detallando las diferencias técnicas encontradas y la estrategia de desarrollo basada en React Native y Expo para resolverlas. A diferencia del entorno web, el entorno móvil presenta desafíos como la latencia de red (Latency), restricciones de ejecución en segundo plano (Background Execution Constraints) y limitaciones de recursos debido a las políticas de gestión de energía del sistema operativo (OS). Analizaremos detalladamente el stack tecnológico y los métodos de implementación elegidos para superar estas limitaciones.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Mobile</category></item><item><title>Desde el Web Crawling hasta la Automatización de Seguridad</title><link>https://zc142365.github.io/es/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>Desde el Web Crawling hasta la Automatización de Seguridad</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>Este artículo describe el proceso de construcción de un pipeline de automatización que comienza con la simple recolección de datos web (Web Scraping) y evoluciona hacia la automatización de navegadores (Browser Automation), la evasión de bloqueos de IP mediante redes anónimas, y el escaneo de vulnerabilidades de seguridad y análisis de IA basado en MCP (Model Context Protocol). Nos centraremos en una arquitectura donde herramientas que inicialmente eran simples scripts se expanden hasta convertirse en un sistema integral de automatización de seguridad.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Security</category></item><item><title>Creación de aplicaciones de escritorio multiplataforma con Electron</title><link>https://zc142365.github.io/es/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Creación de aplicaciones de escritorio multiplataforma con Electron</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>A medida que el desarrollo de aplicaciones de escritorio (Desktop Application) utilizando tecnologías web se vuelve más común, la eficiencia de un stack de desarrollo que combina Electron, Vite, React y TypeScript está cobrando mayor relevancia. En el pasado, la complejidad derivada de la configuración de Webpack y el proceso de separación de procesos al establecer un entorno de Electron era un factor que obstaculizaba la productividad. Sin embargo, con la introducción de <code>electron-vite</code>, es posible aprovechar las funciones de HMR (Hot Module Replacement) de Vite de la misma manera en un entorno de Electron, lo que permite reducir el tiempo de configuración del entorno de desarrollo y asegurar una estructura que permita concentrarse en la escritura de código.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Desktop</category></item><item><title>Stack tecnológico de VRM y VTuber: Implementación de avatares 3D en la web</title><link>https://zc142365.github.io/es/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>Stack tecnológico de VRM y VTuber: Implementación de avatares 3D en la web</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>Recientemente, la tecnología VTuber ha ido más allá del simple uso de software de transmisión, expandiéndose hacia sistemas interactivos que combinan el renderizado en tiempo real basado en tecnologías web con inteligencia artificial (AI). En este artículo, analizamos el stack tecnológico para implementar avatares 3D en entornos de navegadores web basados en el formato VRM, integrando modelos de lenguaje de gran tamaño (LLM) y tecnología de síntesis de voz (TTS) para construir personajes virtuales inteligentes.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item><item><title>Desarrollo de un RPG de acción 3D combinando Unity e IA</title><link>https://zc142365.github.io/es/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Desarrollo de un RPG de acción 3D combinando Unity e IA</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>El proyecto &lsquo;ElementalHunters&rsquo; es un RPG (Role-Playing Game) de acción 3D desarrollado sobre Unity 2022.3 LTS. Su mecánica central se basa en la interacción entre elementos, y tiene como objetivo maximizar la eficiencia del desarrollo combinando técnicas de Procedural Generation con un Workflow basado en IA. En particular, hemos experimentado con un nuevo proceso de desarrollo que automatiza la manipulación del editor de Unity utilizando el Model Context Protocol (MCP).</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

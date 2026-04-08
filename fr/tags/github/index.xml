@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GitHub on JongSim's Blog</title><link>https://zc142365.github.io/fr/tags/github/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>fr</language><copyright>Sauf indication contraire, tous les articles de ce blog sont sous licence BY-NC-SA. Veuillez citer la source !</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/fr/tags/github/index.xml" rel="self" type="application/rss+xml"/><item><title>Récapitulatif de mes projets GitHub : Portfolio Open Source</title><link>https://zc142365.github.io/fr/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>Récapitulatif de mes projets GitHub : Portfolio Open Source</h1><p>Auteur : JongSim()</p>
+        
+          <h1 id="archives-de-projets-github--registre-de-défis-techniques-et-de-résolution-de-problèmes">
+<a class="header-anchor" href="#archives-de-projets-github--registre-de-d%c3%a9fis-techniques-et-de-r%c3%a9solution-de-probl%c3%a8mes"></a>
+Archives de projets GitHub : Registre de défis techniques et de résolution de problèmes
+</h1><p>Un dépôt GitHub est bien plus qu&rsquo;un simple stockage de code ; c&rsquo;est un registre du processus d&rsquo;ingénierie mené pour définir et résoudre des problèmes techniques spécifiques. Dans cet article, je présente l&rsquo;architecture technique et les détails d&rsquo;implémentation de mes principaux projets, centrés sur l&rsquo;optimisation des LLM (Large Language Model), l&rsquo;automatisation de l&rsquo;infrastructure et le développement d&rsquo;utilitaires système.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>Portfolio</category></item><item><title>Mise en œuvre de utterances, un système de commentaires basé sur GitHub Issues pour mon blog</title><link>https://zc142365.github.io/fr/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Mise en œuvre de utterances, un système de commentaires basé sur GitHub Issues pour mon blog</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="présentation">
+<a class="header-anchor" href="#pr%c3%a9sentation"></a>
+Présentation
+</h2><p>Lors de la gestion d&rsquo;un blog utilisant un Static Site Generator (SSG), l&rsquo;introduction d&rsquo;un système de commentaires (Comment System) pour l&rsquo;interaction avec les lecteurs est un défi majeur. Que l&rsquo;on construise sa propre Database ou que l&rsquo;on intègre un service externe, il est crucial de choisir une solution capable de gérer efficacement les données tout en minimisant la dégradation des performances (Performance) du site.</p>
+<p>Dans cet article, nous décrivons l&rsquo;architecture, la méthode d&rsquo;implémentation et les principales options de configuration de <strong>utterances</strong>, un système de commentaires open source qui utilise GitHub Issues comme dépôt de données.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

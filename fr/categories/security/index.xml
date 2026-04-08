@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Security on JongSim's Blog</title><link>https://zc142365.github.io/fr/categories/security/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>fr</language><copyright>Sauf indication contraire, tous les articles de ce blog sont sous licence BY-NC-SA. Veuillez citer la source !</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:13 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/fr/categories/security/index.xml" rel="self" type="application/rss+xml"/><item><title>Du Web Scraping à l'automatisation de la sécurité</title><link>https://zc142365.github.io/fr/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>Du Web Scraping à l'automatisation de la sécurité</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="aperçu">
+<a class="header-anchor" href="#aper%c3%a7u"></a>
+Aperçu
+</h2><p>Cet article décrit le processus de construction d&rsquo;un pipeline d&rsquo;automatisation qui part de la simple collecte de données Web (Web Scraping) pour évoluer vers l&rsquo;automatisation de navigateur (Browser Automation), l&rsquo;évitement du blocage d&rsquo;IP via des réseaux anonymes, et enfin le scan de vulnérabilités de sécurité et l&rsquo;analyse par IA basés sur le MCP (Model Context Protocol). Nous nous concentrerons sur l&rsquo;architecture permettant de transformer des outils sous forme de simples scripts en un système d&rsquo;automatisation de sécurité intégré.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>Security</category></item></channel></rss>

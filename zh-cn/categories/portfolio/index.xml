@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Portfolio on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/categories/portfolio/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/categories/portfolio/index.xml" rel="self" type="application/rss+xml"/><item><title>我的 GitHub 项目总览：开源作品集</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>我的 GitHub 项目总览：开源作品集</h1><p>作者：JongSim（）</p>
+        
+          <h1 id="github-项目存档技术挑战与问题解决记录">
+<a class="header-anchor" href="#github-%e9%a1%b9%e7%9b%ae%e5%ad%98%e6%a1%a3%e6%8a%80%e6%9c%af%e6%8c%91%e6%88%98%e4%b8%8e%e9%97%ae%e9%a2%98%e8%a7%a3%e5%86%b3%e8%ae%b0%e5%bd%95"></a>
+GitHub 项目存档：技术挑战与问题解决记录
+</h1><p>GitHub 仓库不仅仅是代码的存储库，更是定义特定技术问题并为解决该问题而进行的工程过程的记录。本文将整理以 LLM (Large Language Model) 优化、基础设施自动化以及系统工具开发为核心开展的主要项目的技术架构与实现细节。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>Portfolio</category></item></channel></rss>

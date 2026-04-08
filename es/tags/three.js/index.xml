@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Three.js on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/three.js/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:58 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/three.js/index.xml" rel="self" type="application/rss+xml"/><item><title>Stack tecnológico de VRM y VTuber: Implementación de avatares 3D en la web</title><link>https://zc142365.github.io/es/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>Stack tecnológico de VRM y VTuber: Implementación de avatares 3D en la web</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>Recientemente, la tecnología VTuber ha ido más allá del simple uso de software de transmisión, expandiéndose hacia sistemas interactivos que combinan el renderizado en tiempo real basado en tecnologías web con inteligencia artificial (AI). En este artículo, analizamos el stack tecnológico para implementar avatares 3D en entornos de navegadores web basados en el formato VRM, integrando modelos de lenguaje de gran tamaño (LLM) y tecnología de síntesis de voz (TTS) para construir personajes virtuales inteligentes.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item></channel></rss>

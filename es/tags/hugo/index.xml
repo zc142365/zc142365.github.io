@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/hugo/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/hugo/index.xml" rel="self" type="application/rss+xml"/><item><title>Implementación de utterances: un sistema de comentarios para blogs basado en GitHub Issues</title><link>https://zc142365.github.io/es/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementación de utterances: un sistema de comentarios para blogs basado en GitHub Issues</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="introducción">
+<a class="header-anchor" href="#introducci%c3%b3n"></a>
+Introducción
+</h2><p>Al gestionar un blog utilizando un Static Site Generator (SSG), la implementación de un Comment System para la interacción con los lectores es un desafío importante. Al construir una Database propia o integrar servicios externos, se debe elegir una solución que permita una gestión de datos eficiente minimizando la degradación del Performance del sitio.</p>
+<p>En este artículo, describiremos la arquitectura, el método de implementación y las principales opciones de configuración de <strong>utterances</strong>, un sistema de comentarios de código abierto que utiliza GitHub Issues como repositorio de datos.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category></item><item><title>Implementación de enrutamiento automático basado en el idioma del navegador en GitHub Pages</title><link>https://zc142365.github.io/es/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Implementación de enrutamiento automático basado en el idioma del navegador en GitHub Pages</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="introducción">
+<a class="header-anchor" href="#introducci%c3%b3n"></a>
+Introducción
+</h2><p>Para optimizar la experiencia del usuario (User Experience, UX) al operar un sitio multilingüe (Multilingual Site), es esencial contar con una función de redirección (Redirection) automática hacia la ruta que coincida con la configuración de idioma del visitante. En este artículo, describiremos un método técnico para implementar el enrutamiento automático basado en el client-side utilizando JavaScript y APIs del navegador en entornos de hosting estático (Static Hosting) como GitHub Pages, donde no es posible modificar la lógica del lado del servidor.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category></item><item><title>Cómo construir un blog multilingüe de 8 idiomas con Hugo</title><link>https://zc142365.github.io/es/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Cómo construir un blog multilingüe de 8 idiomas con Hugo</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>Tras analizar el tráfico global y observar la entrada de usuarios de diversos países, se hizo necesario construir un entorno con soporte Multilingual que fuera más allá de un blog basado en un solo idioma. En este post, describo el proceso técnico de construcción de un blog multilingüe que soporta un total de 8 idiomas (coreano, inglés, japonés, chino, francés, español, ruso y árabe) utilizando Hugo, un Static Site Generator (SSG).</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

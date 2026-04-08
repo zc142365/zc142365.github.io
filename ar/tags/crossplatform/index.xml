@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CrossPlatform on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/crossplatform/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:57 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/crossplatform/index.xml" rel="self" type="application/rss+xml"/><item><title>تطوير تطبيقات الهاتف المحمول باستخدام React Native و Expo</title><link>https://zc142365.github.io/ar/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>تطوير تطبيقات الهاتف المحمول باستخدام React Native و Expo</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>نستعرض في هذا المقال الاختلافات التقنية التي ظهرت أثناء عملية تحويل مشروع AI VTuber، الذي تم تنفيذه في بيئة الويب، إلى تطبيق للهاتف المحمول، بالإضافة إلى استراتيجيات التطوير القائمة على React Native و Expo لحل هذه التحديات. على عكس بيئة الويب، تتسم بيئة الهاتف المحمول بوجود قيود مثل زمن انتقال الشبكة (Latency)، وقيود التنفيذ في الخلفية (Background Execution Constraints)، وقيود الموارد الناتجة عن سياسات إدارة الطاقة في نظام التشغيل (OS). يتناول هذا المقال بالتفصيل مجموعة التقنيات (Tech Stack) وطرق التنفيذ التي اخترناها للتغلب على هذه القيود.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Mobile</category></item></channel></rss>

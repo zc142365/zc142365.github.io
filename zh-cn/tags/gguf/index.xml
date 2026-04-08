@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GGUF on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/tags/gguf/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/tags/gguf/index.xml" rel="self" type="application/rss+xml"/><item><title>我的 HuggingFace 模型与数据集汇总</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>我的 HuggingFace 模型与数据集汇总</h1><p>作者：JongSim（）</p>
+        
+          <h1 id="从-llm-量化到数据蒸馏huggingface-模型及数据集存档">
+<a class="header-anchor" href="#%e4%bb%8e-llm-%e9%87%8f%e5%8c%96%e5%88%b0%e6%95%b0%e6%8d%ae%e8%92%b8%e9%a6%8fhuggingface-%e6%a8%a1%e5%9e%8b%e5%8f%8a%e6%95%b0%e6%8d%ae%e9%9b%86%e5%ad%98%e6%a1%a3"></a>
+从 LLM 量化到数据蒸馏：HuggingFace 模型及数据集存档
+</h1><p>在本技术博客中，我们将从技术角度整理上传至 HuggingFace (<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>) 账号的各种大语言模型 (Large Language Model, LLM) 和数据集的构建目的、Quantization 策略以及数据蒸馏 (Distillation) 流程。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>在 HuggingFace 上量化 LLM 模型并分享数据集</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>在 HuggingFace 上量化 LLM 模型并分享数据集</h1><p>作者：JongSim（）</p>
+        
+          <h2 id="概述">
+<a class="header-anchor" href="#%e6%a6%82%e8%bf%b0"></a>
+概述
+</h2><p>随着大语言模型 (Large Language Model, LLM) 参数量的增加，本地环境推理时的显存 (Video RAM, VRAM) 占用问题日益严重。为了解决这一问题，通过低比特 (Bit) 压缩模型权重的量化 (Quantization) 技术变得必不可少。本文将介绍发布在 HuggingFace 上的 13 种量化模型和 8 种训练数据集的构建过程，并阐述各量化格式的技术特性。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>本地 LLM 托管：使用 llama.cpp 构建专属 AI 服务器</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>本地 LLM 托管：使用 llama.cpp 构建专属 AI 服务器</h1><p>作者：JongSim（）</p>
+        
+          <h2 id="概述">
+<a class="header-anchor" href="#%e6%a6%82%e8%bf%b0"></a>
+概述
+</h2><p>在使用商业 API 调用大语言模型 (Large Language Model, LLM) 时，随着调用频率的增加，运营成本 (Operating Cost) 会呈指数级增长。此外，在将企业内部数据或敏感个人信息传输到外部云服务器时产生的安全 (Security) 问题，以及对网络环境的依赖问题，也是需要解决的挑战。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

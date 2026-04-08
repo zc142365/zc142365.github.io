@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JongSim's Blog</title><link>https://zc142365.github.io/ru/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/index.xml" rel="self" type="application/rss+xml"/><item><title>Полный обзор моих моделей и датасетов на HuggingFace</title><link>https://zc142365.github.io/ru/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>Полный обзор моих моделей и датасетов на HuggingFace</h1><p>Автор: JongSim()</p>
+        
+          <h1 id="от-квантования-llm-до-дистилляции-данных-архив-моделей-и-датасетов-на-huggingface">
+<a class="header-anchor" href="#%d0%be%d1%82-%d0%ba%d0%b2%d0%b0%d0%bd%d1%82%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f-llm-%d0%b4%d0%be-%d0%b4%d0%b8%d1%81%d1%82%d0%b8%d0%bb%d0%bb%d1%8f%d1%86%d0%b8%d0%b8-%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85-%d0%b0%d1%80%d1%85%d0%b8%d0%b2-%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d0%b5%d0%b9-%d0%b8-%d0%b4%d0%b0%d1%82%d0%b0%d1%81%d0%b5%d1%82%d0%be%d0%b2-%d0%bd%d0%b0-huggingface"></a>
+От квантования LLM до дистилляции данных: Архив моделей и датасетов на HuggingFace
+</h1><p>В этом техническом блоге представлен структурированный обзор различных Large Language Models (LLM) и датасетов, размещенных на моем аккаунте HuggingFace (<a href="https://huggingface.co/Jongsim%29">https://huggingface.co/Jongsim)</a>. Здесь описаны цели создания, стратегии Quantization и процессы дистилляции данных.</p>
+<h2 id="1-линейка-моделей-и-особенности-архитектуры">
+<a class="header-anchor" href="#1-%d0%bb%d0%b8%d0%bd%d0%b5%d0%b9%d0%ba%d0%b0-%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d0%b5%d0%b9-%d0%b8-%d0%be%d1%81%d0%be%d0%b1%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d0%b8-%d0%b0%d1%80%d1%85%d0%b8%d1%82%d0%b5%d0%ba%d1%82%d1%83%d1%80%d1%8b"></a>
+1. Линейка моделей и особенности архитектуры
+</h2><p>Размещенные модели делятся на две основные группы: модели на базе Llama 3 и серия Qwen. Каждая модель имеет веса (Weights), оптимизированные под конкретные задачи.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Полный обзор моих GitHub проектов: OpenSource портфолио</title><link>https://zc142365.github.io/ru/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>Полный обзор моих GitHub проектов: OpenSource портфолио</h1><p>Автор: JongSim()</p>
+        
+          <h1 id="архив-github-проектов-записи-технических-вызовов-и-решения-задач">
+<a class="header-anchor" href="#%d0%b0%d1%80%d1%85%d0%b8%d0%b2-github-%d0%bf%d1%80%d0%be%d0%b5%d0%ba%d1%82%d0%be%d0%b2-%d0%b7%d0%b0%d0%bf%d0%b8%d1%81%d0%b8-%d1%82%d0%b5%d1%85%d0%bd%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d1%85-%d0%b2%d1%8b%d0%b7%d0%be%d0%b2%d0%be%d0%b2-%d0%b8-%d1%80%d0%b5%d1%88%d0%b5%d0%bd%d0%b8%d1%8f-%d0%b7%d0%b0%d0%b4%d0%b0%d1%87"></a>
+Архив GitHub проектов: Записи технических вызовов и решения задач
+</h1><p>Репозитории на GitHub — это не просто хранилища кода, это летопись инженерного процесса: от определения конкретных технических проблем до их решения. В этом посте я систематизирую техническую архитектуру и детали реализации моих основных проектов, сосредоточенных на оптимизации LLM (Large Language Model), автоматизации инфраструктуры и разработке системных утилит.</p>
+<h2 id="1-ai-и-llm-оптимизация-моделей-и-кастомизация-библиотек">
+<a class="header-anchor" href="#1-ai-%d0%b8-llm-%d0%be%d0%bf%d1%82%d0%b8%d0%bc%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d1%8f-%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d0%b5%d0%b9-%d0%b8-%d0%ba%d0%b0%d1%81%d1%82%d0%be%d0%bc%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d1%8f-%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba"></a>
+1. AI и LLM: Оптимизация моделей и кастомизация библиотек
+</h2><p>Ключевой фокус моих последних проектов направлен на запуск LLM в локальной среде и максимизацию эффективности инференса. Это выходит за рамки простого вызова API и включает в себя прямой контроль весов моделей и модификацию внутренней логики библиотек.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Portfolio</category></item><item><title>Реализация автоматического роутинга на основе языка браузера в GitHub Pages</title><link>https://zc142365.github.io/ru/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Реализация автоматического роутинга на основе языка браузера в GitHub Pages</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Для оптимизации пользовательского опыта (User Experience, UX) при управлении многоязычными сайтами (Multilingual Site) крайне важно реализовать функцию автоматического перенаправления (Redirection) на путь, соответствующий языковым настройкам посетителя. В данной статье описывается технический метод реализации автоматического роутинга на стороне клиента (Client-side), используя JavaScript и браузерные API в условиях статического хостинга (Static Hosting), такого как GitHub Pages, где невозможно изменить серверную логику.</p>
+<h2 id="ограничения-среды-статического-хостинга">
+<a class="header-anchor" href="#%d0%be%d0%b3%d1%80%d0%b0%d0%bd%d0%b8%d1%87%d0%b5%d0%bd%d0%b8%d1%8f-%d1%81%d1%80%d0%b5%d0%b4%d1%8b-%d1%81%d1%82%d0%b0%d1%82%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%be%d0%b3%d0%be-%d1%85%d0%be%d1%81%d1%82%d0%b8%d0%bd%d0%b3%d0%b0"></a>
+Ограничения среды статического хостинга
+</h2><p>В обычной среде веб-сервера (Nginx, Node.js и др.) можно мгновенно выполнить перенаправление на стороне сервера, проанализировав значение <code>Accept-Language</code> в HTTP Request Header. Однако GitHub Pages — это сервис хостинга, использующий метод генерации статических сайтов (Static Site Generation, SSG), и он не предоставляет возможности управления поведением на стороне сервера.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category></item><item><title>Квантование LLM моделей и публикация датасетов на HuggingFace</title><link>https://zc142365.github.io/ru/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Квантование LLM моделей и публикация датасетов на HuggingFace</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>С ростом количества параметров больших языковых моделей (Large Language Model, LLM) проблема потребления видеопамяти (Video RAM, VRAM) для локального вывода становится всё более острой. Для решения этой проблемы необходимы технологии квантования (Quantization), которые сжимают веса модели до меньшего количества бит (Bit). В данной статье описывается процесс создания 13 видов квантованных моделей и 8 наборов обучающих данных, размещенных на HuggingFace, а также технические особенности каждого формата квантования.</p>
+<h2 id="технические-характеристики-форматов-квантования">
+<a class="header-anchor" href="#%d1%82%d0%b5%d1%85%d0%bd%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b5-%d1%85%d0%b0%d1%80%d0%b0%d0%ba%d1%82%d0%b5%d1%80%d0%b8%d1%81%d1%82%d0%b8%d0%ba%d0%b8-%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%82%d0%be%d0%b2-%d0%ba%d0%b2%d0%b0%d0%bd%d1%82%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f"></a>
+Технические характеристики форматов квантования
+</h2><p>Поскольку оптимальный формат зависит от аппаратного обеспечения пользователя и движка вывода, мы предоставляем модели в различных методах квантования (Quantization Method).</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Внедрение системы комментариев utterances на базе GitHub Issues для блога</title><link>https://zc142365.github.io/ru/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Внедрение системы комментариев utterances на базе GitHub Issues для блога</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>При ведении блога с использованием Static Site Generator (SSG), внедрение системы комментариев (Comment System) для взаимодействия с читателями является важной задачей. При самостоятельном развертывании Database или интеграции внешних сервисов необходимо выбирать решение, которое обеспечивает эффективное управление данными при минимальном снижении производительности (Performance) сайта.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category></item><item><title>Разработка мобильных приложений с помощью React Native и Expo</title><link>https://zc142365.github.io/ru/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>Разработка мобильных приложений с помощью React Native и Expo</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>В данной статье описывается процесс переноса проекта AI VTuber, реализованного в веб-среде, в мобильное приложение. Мы разберем технические различия, возникающие при таком переходе, и стратегии разработки на базе React Native и Expo для их решения. В отличие от веб-среды, мобильная среда характеризуется сетевыми задержками (Latency), ограничениями фонового выполнения (Background Execution Constraints) и лимитами ресурсов, накладываемыми политиками управления питанием операционных систем (OS). В этой статье подробно рассматриваются стек технологий и методы реализации, выбранные для преодоления этих ограничений.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Mobile</category></item><item><title>От веб-краулинга до автоматизации безопасности</title><link>https://zc142365.github.io/ru/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>От веб-краулинга до автоматизации безопасности</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>В данной статье описывается процесс построения конвейера автоматизации, который начинается с простого сбора веб-данных (Web Scraping) и переходит к автоматизации браузера (Browser Automation), обходу блокировок IP с помощью анонимных сетей, а также сканированию уязвимостей и AI-анализу на базе MCP (Model Context Protocol). Основное внимание уделяется архитектуре, в которой простые скрипты расширяются до комплексной системы автоматизации безопасности.</p>
+<h2 id="технологии-статического-и-динамического-сбора-веб-данных">
+<a class="header-anchor" href="#%d1%82%d0%b5%d1%85%d0%bd%d0%be%d0%bb%d0%be%d0%b3%d0%b8%d0%b8-%d1%81%d1%82%d0%b0%d1%82%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%be%d0%b3%d0%be-%d0%b8-%d0%b4%d0%b8%d0%bd%d0%b0%d0%bc%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%be%d0%b3%d0%be-%d1%81%d0%b1%d0%be%d1%80%d0%b0-%d0%b2%d0%b5%d0%b1-%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85"></a>
+Технологии статического и динамического сбора веб-данных
+</h2><p>Сбор веб-данных делится на два подхода в зависимости от способа рендеринга целевого веб-сайта.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Security</category></item><item><title>Создание кроссплатформенных десктопных приложений с помощью Electron</title><link>https://zc142365.github.io/ru/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Создание кроссплатформенных десктопных приложений с помощью Electron</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>С ростом популярности разработки десктопных приложений (Desktop Application) с использованием веб-технологий, эффективность стека, сочетающего Electron, Vite, React и TypeScript, становится все более значимой. В прошлом сложность настройки Webpack и процесса разделения процессов при создании среды Electron была фактором, снижающим производительность разработки. Однако внедрение <code>electron-vite</code> позволяет использовать возможности Vite HMR (Hot Module Replacement) в среде Electron так же эффективно, как и в вебе, что сокращает время настройки среды разработки и позволяет сосредоточиться непосредственно на написании кода.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Desktop</category></item><item><title>VRM и технологический стек VTuber: реализация 3D-аватаров в вебе</title><link>https://zc142365.github.io/ru/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM и технологический стек VTuber: реализация 3D-аватаров в вебе</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>В последнее время технологии VTuber выходят за рамки простого использования программного обеспечения для стриминга, превращаясь в интерактивные системы, сочетающие рендеринг в реальном времени на базе веб-технологий и искусственный интеллект (AI). В данной статье мы проанализируем технологический стек для создания интеллектуальных виртуальных персонажей, используя формат VRM для реализации 3D-аватаров в среде веб-браузера в сочетании с большими языковыми моделями (LLM) и технологиями синтеза речи (TTS).</p>
+<h2 id="понимание-стандарта-vrm">
+<a class="header-anchor" href="#%d0%bf%d0%be%d0%bd%d0%b8%d0%bc%d0%b0%d0%bd%d0%b8%d0%b5-%d1%81%d1%82%d0%b0%d0%bd%d0%b4%d0%b0%d1%80%d1%82%d0%b0-vrm"></a>
+Понимание стандарта VRM
+</h2><p>Ключом к реализации 3D-аватаров является использование формата VRM (Virtual Reality Model). VRM — это стандартный формат 3D-аватаров, установленный компанией Pixiv, который обеспечивает интероперабельность (Interoperability), не привязываясь к конкретному программному обеспечению. Он решает проблему фрагментации данных 3D-моделей между различными платформами, позволяя последовательно использовать одни и те же данные моделей в различных средах, таких как веб-вьюеры, десктопные приложения и метавселенные.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item><item><title>Разработка 3D Action RPG с использованием Unity и AI</title><link>https://zc142365.github.io/ru/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Разработка 3D Action RPG с использованием Unity и AI</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Данный проект «ElementalHunters» представляет собой 3D Action RPG (Role-Playing Game), разработанную на базе Unity 2022.3 LTS. Основной механикой игры является взаимодействие стихий, а целью разработки стало максимизация эффективности за счет сочетания технологий процедурной генерации (Procedural Generation) и рабочих процессов (Workflow) на основе AI. В частности, мы экспериментировали с новым процессом разработки, автоматизирующим манипуляции в редакторе Unity с помощью Model Context Protocol (MCP).</p>
+<h2 id="процедурная-генерация-подземелий-и-навигация-в-реальном-времени">
+<a class="header-anchor" href="#%d0%bf%d1%80%d0%be%d1%86%d0%b5%d0%b4%d1%83%d1%80%d0%bd%d0%b0%d1%8f-%d0%b3%d0%b5%d0%bd%d0%b5%d1%80%d0%b0%d1%86%d0%b8%d1%8f-%d0%bf%d0%be%d0%b4%d0%b7%d0%b5%d0%bc%d0%b5%d0%bb%d0%b8%d0%b9-%d0%b8-%d0%bd%d0%b0%d0%b2%d0%b8%d0%b3%d0%b0%d1%86%d0%b8%d1%8f-%d0%b2-%d1%80%d0%b5%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%bc-%d0%b2%d1%80%d0%b5%d0%bc%d0%b5%d0%bd%d0%b8"></a>
+Процедурная генерация подземелий и навигация в реальном времени
+</h2><p>Чтобы повысить реиграбельность (Replayability) игры, структура подземелий строится с помощью алгоритмов процедурной генерации (Procedural Generation). Алгоритм случайным образом размещает модули комнат (Room) и коридоров (Corridor), создавая уникальную карту при каждом прохождении.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

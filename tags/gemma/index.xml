@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Gemma on JongSim's Blog</title><link>https://zc142365.github.io/tags/gemma/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:37:42 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/gemma/index.xml" rel="self" type="application/rss+xml"/><item><title>로컬 LLM 호스팅: llama.cpp로 나만의 AI 서버 구축하기</title><link>https://zc142365.github.io/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>로컬 LLM 호스팅: llama.cpp로 나만의 AI 서버 구축하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>대규모 언어 모델(Large Language Model, LLM)을 상용 API로 사용할 경우, 호출 빈도가 증가함에 따라 운영 비용(Operating Cost)이 기하급수적으로 상승하는 문제가 발생한다. 또한, 기업의 내부 데이터나 민감한 개인정보를 외부 클라우드 서버로 전송할 때 발생하는 보안(Security) 이슈와 네트워크 환경에 따른 의존성 문제 또한 해결해야 할 과제다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

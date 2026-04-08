@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GitHub Pages on JongSim's Blog</title><link>https://zc142365.github.io/tags/github-pages/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/github-pages/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Pages에서 브라우저 언어 기반 자동 라우팅 구현하기</title><link>https://zc142365.github.io/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>GitHub Pages에서 브라우저 언어 기반 자동 라우팅 구현하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>다국어 사이트(Multilingual Site) 운영 시 사용자 경험(User Experience, UX)을 최적화하기 위해서는 접속자의 언어 설정에 부합하는 경로로 자동 리디렉션(Redirection)하는 기능이 필수적이다. 본 글에서는 서버 측 로직을 수정할 수 없는 GitHub Pages와 같은 정적 호스팅(Static Hosting) 환경에서, JavaScript와 브라우저 API를 활용하여 클라이언트 사이드(Client-side) 기반의 자동 라우팅을 구현하는 기술적 방법을 기술한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

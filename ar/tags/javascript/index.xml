@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JavaScript on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/javascript/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/javascript/index.xml" rel="self" type="application/rss+xml"/><item><title>تنفيذ التوجيه التلقائي بناءً على لغة المتصفح في GitHub Pages</title><link>https://zc142365.github.io/ar/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>تنفيذ التوجيه التلقائي بناءً على لغة المتصفح في GitHub Pages</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>عند إدارة موقع متعدد اللغات (Multilingual Site)، يعد توفير ميزة إعادة التوجيه (Redirection) التلقائي إلى المسار الذي يتوافق مع إعدادات لغة الزائر أمراً ضرورياً لتحسين تجربة المستخدم (User Experience, UX). في هذا المقال، سنشرح الطريقة التقنية لتنفيذ التوجيه التلقائي القائم على جانب العميل (Client-side) باستخدام JavaScript و browser API في بيئات الاستضافة الثابتة (Static Hosting) مثل GitHub Pages، حيث لا يمكن تعديل المنطق البرمجي من جانب الخادم (Server-side).</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category></item><item><title>تخصيص اللغات لكل دولة باستخدام JavaScript</title><link>https://zc142365.github.io/ar/post/2023-09-20-languageization-for-each-country-with-javascript/</link><pubDate>Wed, 20 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2023-09-20-languageization-for-each-country-with-javascript/</guid><description>
+<![CDATA[<h1>تخصيص اللغات لكل دولة باستخدام JavaScript</h1><p>الكاتب: JongSim()</p>
+        
+          إضافة ميزة الترجمة متعددة اللغات باستخدام JavaScript
+        
+        <hr><p>نُشر في 2023-09-20 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2023-09-20</p>]]></description><category>Blog</category></item></channel></rss>

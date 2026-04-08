@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Agent on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/agent/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:36:59 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/agent/index.xml" rel="self" type="application/rss+xml"/><item><title>Building an AI Agent Ecosystem with MCP</title><link>https://zc142365.github.io/en/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>Building an AI Agent Ecosystem with MCP</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>The performance of an AI Agent does not rely solely on the reasoning capabilities of the Large Language Model (LLM). For an agent to interact with the external environment and perform practical tasks, integration with various tools—such as file system access, code execution, and web browsing—is essential. Previously, the conventional approach required designing individual API interfaces for each service and connecting them to the agent, which was cumbersome. However, with the introduction of MCP (Model Context Protocol) by Anthropic, these issues can now be resolved in a standardized manner.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

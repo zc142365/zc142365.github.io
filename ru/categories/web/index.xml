@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Web on JongSim's Blog</title><link>https://zc142365.github.io/ru/categories/web/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/categories/web/index.xml" rel="self" type="application/rss+xml"/><item><title>Реализация автоматического роутинга на основе языка браузера в GitHub Pages</title><link>https://zc142365.github.io/ru/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Реализация автоматического роутинга на основе языка браузера в GitHub Pages</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Для оптимизации пользовательского опыта (User Experience, UX) при управлении многоязычными сайтами (Multilingual Site) крайне важно реализовать функцию автоматического перенаправления (Redirection) на путь, соответствующий языковым настройкам посетителя. В данной статье описывается технический метод реализации автоматического роутинга на стороне клиента (Client-side), используя JavaScript и браузерные API в условиях статического хостинга (Static Hosting), такого как GitHub Pages, где невозможно изменить серверную логику.</p>
+<h2 id="ограничения-среды-статического-хостинга">
+<a class="header-anchor" href="#%d0%be%d0%b3%d1%80%d0%b0%d0%bd%d0%b8%d1%87%d0%b5%d0%bd%d0%b8%d1%8f-%d1%81%d1%80%d0%b5%d0%b4%d1%8b-%d1%81%d1%82%d0%b0%d1%82%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%be%d0%b3%d0%be-%d1%85%d0%be%d1%81%d1%82%d0%b8%d0%bd%d0%b3%d0%b0"></a>
+Ограничения среды статического хостинга
+</h2><p>В обычной среде веб-сервера (Nginx, Node.js и др.) можно мгновенно выполнить перенаправление на стороне сервера, проанализировав значение <code>Accept-Language</code> в HTTP Request Header. Однако GitHub Pages — это сервис хостинга, использующий метод генерации статических сайтов (Static Site Generation, SSG), и он не предоставляет возможности управления поведением на стороне сервера.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category></item><item><title>Внедрение системы комментариев utterances на базе GitHub Issues для блога</title><link>https://zc142365.github.io/ru/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Внедрение системы комментариев utterances на базе GitHub Issues для блога</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>При ведении блога с использованием Static Site Generator (SSG), внедрение системы комментариев (Comment System) для взаимодействия с читателями является важной задачей. При самостоятельном развертывании Database или интеграции внешних сервисов необходимо выбирать решение, которое обеспечивает эффективное управление данными при минимальном снижении производительности (Performance) сайта.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category></item><item><title>VRM и технологический стек VTuber: реализация 3D-аватаров в вебе</title><link>https://zc142365.github.io/ru/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM и технологический стек VTuber: реализация 3D-аватаров в вебе</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>В последнее время технологии VTuber выходят за рамки простого использования программного обеспечения для стриминга, превращаясь в интерактивные системы, сочетающие рендеринг в реальном времени на базе веб-технологий и искусственный интеллект (AI). В данной статье мы проанализируем технологический стек для создания интеллектуальных виртуальных персонажей, используя формат VRM для реализации 3D-аватаров в среде веб-браузера в сочетании с большими языковыми моделями (LLM) и технологиями синтеза речи (TTS).</p>
+<h2 id="понимание-стандарта-vrm">
+<a class="header-anchor" href="#%d0%bf%d0%be%d0%bd%d0%b8%d0%bc%d0%b0%d0%bd%d0%b8%d0%b5-%d1%81%d1%82%d0%b0%d0%bd%d0%b4%d0%b0%d1%80%d1%82%d0%b0-vrm"></a>
+Понимание стандарта VRM
+</h2><p>Ключом к реализации 3D-аватаров является использование формата VRM (Virtual Reality Model). VRM — это стандартный формат 3D-аватаров, установленный компанией Pixiv, который обеспечивает интероперабельность (Interoperability), не привязываясь к конкретному программному обеспечению. Он решает проблему фрагментации данных 3D-моделей между различными платформами, позволяя последовательно использовать одни и те же данные моделей в различных средах, таких как веб-вьюеры, десктопные приложения и метавселенные.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item><item><title>Создание мультиязычного блога на 8 языков с помощью Hugo</title><link>https://zc142365.github.io/ru/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Создание мультиязычного блога на 8 языков с помощью Hugo</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Анализ глобального трафика показал приток пользователей из различных стран, что сделало необходимым переход от одноязычного блога к поддержке мультиязычной (Multilingual) среды. В данном посте описывается технический процесс создания мультиязычного блога с поддержкой 8 языков, включая корейский, английский, японский, китайский, французский, испанский, русский и арабский, с использованием генератора статических сайтов (Static Site Generator, SSG) Hugo.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Llama.cpp on JongSim's Blog</title><link>https://zc142365.github.io/fr/tags/llama.cpp/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>fr</language><copyright>Sauf indication contraire, tous les articles de ce blog sont sous licence BY-NC-SA. Veuillez citer la source !</copyright><lastBuildDate>Wed, 08 Apr 2026 14:37:42 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/fr/tags/llama.cpp/index.xml" rel="self" type="application/rss+xml"/><item><title>Hébergement de LLM en local : Construire votre propre serveur IA avec llama.cpp</title><link>https://zc142365.github.io/fr/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>Hébergement de LLM en local : Construire votre propre serveur IA avec llama.cpp</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="présentation">
+<a class="header-anchor" href="#pr%c3%a9sentation"></a>
+Présentation
+</h2><p>Lorsqu&rsquo;on utilise des Large Language Models (LLM) via des API commerciales, les coûts opérationnels (Operating Cost) augmentent de manière exponentielle à mesure que la fréquence des appels augmente. De plus, les enjeux de sécurité (Security) liés à la transmission de données internes ou d&rsquo;informations personnelles sensibles vers des serveurs cloud externes, ainsi que la dépendance vis-à-vis de l&rsquo;environnement réseau, sont des défis majeurs à relever.</p>
+<p>Dans cet article, nous décrivons comment héberger un LLM en utilisant uniquement des ressources matérielles locales grâce à <code>llama.cpp</code>, ainsi que le processus de fine-tuning efficace avec <code>Unsloth</code> et la conversion au format GGUF.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Desktop on JongSim's Blog</title><link>https://zc142365.github.io/ar/categories/desktop/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:40:36 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/categories/desktop/index.xml" rel="self" type="application/rss+xml"/><item><title>بناء تطبيقات سطح المكتب متعددة المنصات باستخدام Electron</title><link>https://zc142365.github.io/ar/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>بناء تطبيقات سطح المكتب متعددة المنصات باستخدام Electron</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مع انتشار تطوير تطبيقات سطح المكتب (Desktop Application) باستخدام تقنيات الويب، تبرز أهمية كفاءة مجموعة أدوات التطوير (Development Stack) التي تجمع بين Electron و Vite و React و TypeScript. في السابق، كانت التعقيدات الناتجة عن إعداد Webpack وعملية فصل العمليات عند بناء بيئة Electron تشكل عائقاً أمام إنتاجية التطوير. ومع ذلك، من خلال اعتماد <code>electron-vite</code> أصبح من الممكن الاستفادة من ميزة HMR (Hot Module Replacement) الخاصة بـ Vite داخل بيئة Electron، مما يتيح تقليص وقت إعداد بيئة التطوير والتركيز بشكل أكبر على كتابة الكود.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Desktop</category></item></channel></rss>

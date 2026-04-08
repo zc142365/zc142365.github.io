@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenSource on JongSim's Blog</title><link>https://zc142365.github.io/ja/tags/opensource/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ja</language><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ja/tags/opensource/index.xml" rel="self" type="application/rss+xml"/><item><title>私のGitHubプロジェクトまとめ：オープンソース・ポートフォリオ</title><link>https://zc142365.github.io/ja/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>私のGitHubプロジェクトまとめ：オープンソース・ポートフォリオ</h1><p>著者: JongSim()</p>
+        
+          <h1 id="githubプロジェクトアーカイブ技術的挑戦と問題解決の記録">
+<a class="header-anchor" href="#github%e3%83%97%e3%83%ad%e3%82%b8%e3%82%a7%e3%82%af%e3%83%88%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e6%8a%80%e8%a1%93%e7%9a%84%e6%8c%91%e6%88%a6%e3%81%a8%e5%95%8f%e9%a1%8c%e8%a7%a3%e6%b1%ba%e3%81%ae%e8%a8%98%e9%8c%b2"></a>
+GitHubプロジェクトアーカイブ：技術的挑戦と問題解決の記録
+</h1><p>GitHubリポジトリは、単なるコードの保管場所ではありません。特定の技術的課題を定義し、それを解決するために遂行したエンジニアリングプロセスの記録です。本記事では、LLM (Large Language Model) の最適化、インフラの自動化、そしてシステムユーティリティの開発を中心に進めてきた主要プロジェクトの技術的アーキテクチャと実装の詳細をまとめます。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>Portfolio</category></item></channel></rss>

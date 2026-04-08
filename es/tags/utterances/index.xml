@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Utterances on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/utterances/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/utterances/index.xml" rel="self" type="application/rss+xml"/><item><title>Implementación de utterances: un sistema de comentarios para blogs basado en GitHub Issues</title><link>https://zc142365.github.io/es/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementación de utterances: un sistema de comentarios para blogs basado en GitHub Issues</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="introducción">
+<a class="header-anchor" href="#introducci%c3%b3n"></a>
+Introducción
+</h2><p>Al gestionar un blog utilizando un Static Site Generator (SSG), la implementación de un Comment System para la interacción con los lectores es un desafío importante. Al construir una Database propia o integrar servicios externos, se debe elegir una solución que permita una gestión de datos eficiente minimizando la degradación del Performance del sitio.</p>
+<p>En este artículo, describiremos la arquitectura, el método de implementación y las principales opciones de configuración de <strong>utterances</strong>, un sistema de comentarios de código abierto que utiliza GitHub Issues como repositorio de datos.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

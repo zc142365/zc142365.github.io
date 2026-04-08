@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GameDev on JongSim's Blog</title><link>https://zc142365.github.io/en/categories/gamedev/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/categories/gamedev/index.xml" rel="self" type="application/rss+xml"/><item><title>Developing a 3D Action RPG Combining Unity and AI</title><link>https://zc142365.github.io/en/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Developing a 3D Action RPG Combining Unity and AI</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>This project, &lsquo;ElementalHunters&rsquo;, is a 3D action RPG (Role-Playing Game) developed based on Unity 2022.3 LTS. With elemental interactions as its core mechanism, the project aims to maximize development efficiency by combining procedural generation technology with an AI-driven workflow. In particular, we experimented with a new development process that automates Unity editor manipulation using the Model Context Protocol (MCP).</p>
+<h2 id="procedural-dungeon-generation-and-real-time-navigation">
+<a class="header-anchor" href="#procedural-dungeon-generation-and-real-time-navigation"></a>
+Procedural Dungeon Generation and Real-time Navigation
+</h2><p>To increase replayability, the dungeon structures were built using procedural generation algorithms. The algorithm randomly places Room and Corridor units to generate a different map structure for every playthrough.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

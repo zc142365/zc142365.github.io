@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Python on JongSim's Blog</title><link>https://zc142365.github.io/ru/tags/python/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/tags/python/index.xml" rel="self" type="application/rss+xml"/><item><title>Полный обзор моих GitHub проектов: OpenSource портфолио</title><link>https://zc142365.github.io/ru/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>Полный обзор моих GitHub проектов: OpenSource портфолио</h1><p>Автор: JongSim()</p>
+        
+          <h1 id="архив-github-проектов-записи-технических-вызовов-и-решения-задач">
+<a class="header-anchor" href="#%d0%b0%d1%80%d1%85%d0%b8%d0%b2-github-%d0%bf%d1%80%d0%be%d0%b5%d0%ba%d1%82%d0%be%d0%b2-%d0%b7%d0%b0%d0%bf%d0%b8%d1%81%d0%b8-%d1%82%d0%b5%d1%85%d0%bd%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d1%85-%d0%b2%d1%8b%d0%b7%d0%be%d0%b2%d0%be%d0%b2-%d0%b8-%d1%80%d0%b5%d1%88%d0%b5%d0%bd%d0%b8%d1%8f-%d0%b7%d0%b0%d0%b4%d0%b0%d1%87"></a>
+Архив GitHub проектов: Записи технических вызовов и решения задач
+</h1><p>Репозитории на GitHub — это не просто хранилища кода, это летопись инженерного процесса: от определения конкретных технических проблем до их решения. В этом посте я систематизирую техническую архитектуру и детали реализации моих основных проектов, сосредоточенных на оптимизации LLM (Large Language Model), автоматизации инфраструктуры и разработке системных утилит.</p>
+<h2 id="1-ai-и-llm-оптимизация-моделей-и-кастомизация-библиотек">
+<a class="header-anchor" href="#1-ai-%d0%b8-llm-%d0%be%d0%bf%d1%82%d0%b8%d0%bc%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d1%8f-%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d0%b5%d0%b9-%d0%b8-%d0%ba%d0%b0%d1%81%d1%82%d0%be%d0%bc%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d1%8f-%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba"></a>
+1. AI и LLM: Оптимизация моделей и кастомизация библиотек
+</h2><p>Ключевой фокус моих последних проектов направлен на запуск LLM в локальной среде и максимизацию эффективности инференса. Это выходит за рамки простого вызова API и включает в себя прямой контроль весов моделей и модификацию внутренней логики библиотек.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Portfolio</category></item><item><title>От веб-краулинга до автоматизации безопасности</title><link>https://zc142365.github.io/ru/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>От веб-краулинга до автоматизации безопасности</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>В данной статье описывается процесс построения конвейера автоматизации, который начинается с простого сбора веб-данных (Web Scraping) и переходит к автоматизации браузера (Browser Automation), обходу блокировок IP с помощью анонимных сетей, а также сканированию уязвимостей и AI-анализу на базе MCP (Model Context Protocol). Основное внимание уделяется архитектуре, в которой простые скрипты расширяются до комплексной системы автоматизации безопасности.</p>
+<h2 id="технологии-статического-и-динамического-сбора-веб-данных">
+<a class="header-anchor" href="#%d1%82%d0%b5%d1%85%d0%bd%d0%be%d0%bb%d0%be%d0%b3%d0%b8%d0%b8-%d1%81%d1%82%d0%b0%d1%82%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%be%d0%b3%d0%be-%d0%b8-%d0%b4%d0%b8%d0%bd%d0%b0%d0%bc%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%be%d0%b3%d0%be-%d1%81%d0%b1%d0%be%d1%80%d0%b0-%d0%b2%d0%b5%d0%b1-%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85"></a>
+Технологии статического и динамического сбора веб-данных
+</h2><p>Сбор веб-данных делится на два подхода в зависимости от способа рендеринга целевого веб-сайта.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Security</category></item><item><title>Создание экосистемы AI-агентов с помощью MCP</title><link>https://zc142365.github.io/ru/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>Создание экосистемы AI-агентов с помощью MCP</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Производительность AI-агента (AI Agent) зависит не только от способности языковой модели (LLM) к рассуждению. Чтобы агент мог выполнять реальные задачи, взаимодействуя с внешней средой, необходима интеграция с различными инструментами (Tool), такими как доступ к файловой системе, выполнение кода и веб-браузинг. Раньше приходилось проектировать отдельные API-интерфейсы для каждого сервиса и подключать их к агенту, что было трудоемким процессом. Однако с появлением MCP (Model Context Protocol) от Anthropic эту проблему можно решить стандартизированным способом.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

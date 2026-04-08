@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/ai/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/ai/index.xml" rel="self" type="application/rss+xml"/><item><title>Desarrollo de un RPG de acción 3D combinando Unity e IA</title><link>https://zc142365.github.io/es/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Desarrollo de un RPG de acción 3D combinando Unity e IA</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>El proyecto &lsquo;ElementalHunters&rsquo; es un RPG (Role-Playing Game) de acción 3D desarrollado sobre Unity 2022.3 LTS. Su mecánica central se basa en la interacción entre elementos, y tiene como objetivo maximizar la eficiencia del desarrollo combinando técnicas de Procedural Generation con un Workflow basado en IA. En particular, hemos experimentado con un nuevo proceso de desarrollo que automatiza la manipulación del editor de Unity utilizando el Model Context Protocol (MCP).</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>GameDev</category></item><item><title>Hosting Local de LLM: Construyendo tu propio servidor de IA con llama.cpp</title><link>https://zc142365.github.io/es/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>Hosting Local de LLM: Construyendo tu propio servidor de IA con llama.cpp</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="descripción-general">
+<a class="header-anchor" href="#descripci%c3%b3n-general"></a>
+Descripción general
+</h2><p>Al utilizar Large Language Models (LLM) mediante API comerciales, surge el problema de que los Operating Cost aumentan exponencialmente a medida que crece la frecuencia de las llamadas. Además, los problemas de Security al transferir datos internos de la empresa o información personal sensible a servidores en la nube externos, junto con la dependencia del entorno de red, son desafíos que deben abordarse.</p>
+<p>En este artículo, describiremos cómo alojar un LLM utilizando únicamente recursos de hardware local mediante <code>llama.cpp</code>, así como el proceso de Fine-tuning eficiente con <code>Unsloth</code> y la conversión al formato GGUF.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Construyendo un ecosistema de agentes de IA con MCP</title><link>https://zc142365.github.io/es/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>Construyendo un ecosistema de agentes de IA con MCP</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>El rendimiento de un AI Agent no depende únicamente de la capacidad de razonamiento del LLM. Para que un agente pueda interactuar con el entorno externo y realizar tareas reales, es esencial la integración con diversas herramientas (Tools), como el acceso al sistema de archivos, la ejecución de código y la navegación web. Los métodos tradicionales requerían el diseño de interfaces API individuales para cada servicio y su conexión manual al agente, lo cual resultaba tedioso. Sin embargo, con la llegada de MCP (Model Context Protocol) 발표 por Anthropic, este problema puede resolverse de una manera estandarizada.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>C# on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/c%23/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/c%23/index.xml" rel="self" type="application/rss+xml"/><item><title>Desarrollo de un RPG de acción 3D combinando Unity e IA</title><link>https://zc142365.github.io/es/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Desarrollo de un RPG de acción 3D combinando Unity e IA</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>El proyecto &lsquo;ElementalHunters&rsquo; es un RPG (Role-Playing Game) de acción 3D desarrollado sobre Unity 2022.3 LTS. Su mecánica central se basa en la interacción entre elementos, y tiene como objetivo maximizar la eficiencia del desarrollo combinando técnicas de Procedural Generation con un Workflow basado en IA. En particular, hemos experimentado con un nuevo proceso de desarrollo que automatiza la manipulación del editor de Unity utilizando el Model Context Protocol (MCP).</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

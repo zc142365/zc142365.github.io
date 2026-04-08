@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MCP on JongSim's Blog</title><link>https://zc142365.github.io/ru/tags/mcp/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/tags/mcp/index.xml" rel="self" type="application/rss+xml"/><item><title>Разработка 3D Action RPG с использованием Unity и AI</title><link>https://zc142365.github.io/ru/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Разработка 3D Action RPG с использованием Unity и AI</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Данный проект «ElementalHunters» представляет собой 3D Action RPG (Role-Playing Game), разработанную на базе Unity 2022.3 LTS. Основной механикой игры является взаимодействие стихий, а целью разработки стало максимизация эффективности за счет сочетания технологий процедурной генерации (Procedural Generation) и рабочих процессов (Workflow) на основе AI. В частности, мы экспериментировали с новым процессом разработки, автоматизирующим манипуляции в редакторе Unity с помощью Model Context Protocol (MCP).</p>
+<h2 id="процедурная-генерация-подземелий-и-навигация-в-реальном-времени">
+<a class="header-anchor" href="#%d0%bf%d1%80%d0%be%d1%86%d0%b5%d0%b4%d1%83%d1%80%d0%bd%d0%b0%d1%8f-%d0%b3%d0%b5%d0%bd%d0%b5%d1%80%d0%b0%d1%86%d0%b8%d1%8f-%d0%bf%d0%be%d0%b4%d0%b7%d0%b5%d0%bc%d0%b5%d0%bb%d0%b8%d0%b9-%d0%b8-%d0%bd%d0%b0%d0%b2%d0%b8%d0%b3%d0%b0%d1%86%d0%b8%d1%8f-%d0%b2-%d1%80%d0%b5%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%bc-%d0%b2%d1%80%d0%b5%d0%bc%d0%b5%d0%bd%d0%b8"></a>
+Процедурная генерация подземелий и навигация в реальном времени
+</h2><p>Чтобы повысить реиграбельность (Replayability) игры, структура подземелий строится с помощью алгоритмов процедурной генерации (Procedural Generation). Алгоритм случайным образом размещает модули комнат (Room) и коридоров (Corridor), создавая уникальную карту при каждом прохождении.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>GameDev</category></item><item><title>Создание экосистемы AI-агентов с помощью MCP</title><link>https://zc142365.github.io/ru/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>Создание экосистемы AI-агентов с помощью MCP</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>Производительность AI-агента (AI Agent) зависит не только от способности языковой модели (LLM) к рассуждению. Чтобы агент мог выполнять реальные задачи, взаимодействуя с внешней средой, необходима интеграция с различными инструментами (Tool), такими как доступ к файловой системе, выполнение кода и веб-браузинг. Раньше приходилось проектировать отдельные API-интерфейсы для каждого сервиса и подключать их к агенту, что было трудоемким процессом. Однако с появлением MCP (Model Context Protocol) от Anthropic эту проблему можно решить стандартизированным способом.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

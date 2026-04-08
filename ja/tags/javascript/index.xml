@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JavaScript on JongSim's Blog</title><link>https://zc142365.github.io/ja/tags/javascript/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ja</language><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ja/tags/javascript/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Pagesでブラウザ言語に基づいた自動ルーティングを実装する</title><link>https://zc142365.github.io/ja/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>GitHub Pagesでブラウザ言語に基づいた自動ルーティングを実装する</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>多言語サイト（Multilingual Site）の運用において、ユーザーエクスペリエンス（User Experience, UX）を最適化するためには、アクセス者の言語設定に合わせたパスへ自動的にリダイレクト（Redirection）する機能が不可欠です。本記事では、サーバー側のロジックを変更できないGitHub Pagesのような静的ホスティング（Static Hosting）環境において、JavaScriptとブラウザAPIを活用し、クライアントサイド（Client-side）ベースの自動ルーティングを実装する技術的な手法について解説します。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>Web</category></item><item><title>JavaScriptによる国別の多言語化</title><link>https://zc142365.github.io/ja/post/2023-09-20-languageization-for-each-country-with-javascript/</link><pubDate>Wed, 20 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2023-09-20-languageization-for-each-country-with-javascript/</guid><description>
+<![CDATA[<h1>JavaScriptによる国別の多言語化</h1><p>著者: JongSim()</p>
+        
+          JavaScriptで多言語翻訳機能を追加
+        
+        <hr><p>この記事は2023-09-20に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2023-09-20です</p>]]></description><category>Blog</category></item></channel></rss>

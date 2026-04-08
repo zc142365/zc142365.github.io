@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Portfolio on JongSim's Blog</title><link>https://zc142365.github.io/categories/portfolio/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/categories/portfolio/index.xml" rel="self" type="application/rss+xml"/><item><title>내 GitHub 프로젝트 총정리: 오픈소스 포트폴리오</title><link>https://zc142365.github.io/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>내 GitHub 프로젝트 총정리: 오픈소스 포트폴리오</h1><p>작성자: JongSim()</p>
+        
+          <h1 id="github-프로젝트-아카이브-기술적-도전과-문제-해결의-기록">
+<a class="header-anchor" href="#github-%ed%94%84%eb%a1%9c%ec%a0%9d%ed%8a%b8-%ec%95%84%ec%b9%b4%ec%9d%b4%eb%b8%8c-%ea%b8%b0%ec%88%a0%ec%a0%81-%eb%8f%84%ec%a0%84%ea%b3%bc-%eb%ac%b8%ec%a0%9c-%ed%95%b4%ea%b2%b0%ec%9d%98-%ea%b8%b0%eb%a1%9d"></a>
+GitHub 프로젝트 아카이브: 기술적 도전과 문제 해결의 기록
+</h1><p>GitHub 저장소는 단순한 코드의 저장소를 넘어, 특정 기술적 문제를 정의하고 이를 해결하기 위해 수행한 엔지니어링 과정의 기록물이다. 본 포스팅에서는 LLM(Large Language Model) 최적화, 인프라 자동화, 그리고 시스템 유틸리티 개발을 중심으로 진행한 주요 프로젝트들의 기술적 아키텍처와 구현 상세를 정리한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Portfolio</category></item></channel></rss>

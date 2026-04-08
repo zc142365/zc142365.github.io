@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Portfolio on JongSim's Blog</title><link>https://zc142365.github.io/ar/categories/portfolio/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/categories/portfolio/index.xml" rel="self" type="application/rss+xml"/><item><title>ملخص مشاريع GitHub الخاصة بي: معرض أعمال مفتوح المصدر</title><link>https://zc142365.github.io/ar/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>ملخص مشاريع GitHub الخاصة بي: معرض أعمال مفتوح المصدر</h1><p>الكاتب: JongSim()</p>
+        
+          <h1 id="أرشيف-مشاريع-github-سجل-التحديات-التقنية-وحل-المشكلات">
+<a class="header-anchor" href="#%d8%a3%d8%b1%d8%b4%d9%8a%d9%81-%d9%85%d8%b4%d8%a7%d8%b1%d9%8a%d8%b9-github-%d8%b3%d8%ac%d9%84-%d8%a7%d9%84%d8%aa%d8%ad%d8%af%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d9%88%d8%ad%d9%84-%d8%a7%d9%84%d9%85%d8%b4%d9%83%d9%84%d8%a7%d8%aa"></a>
+أرشيف مشاريع GitHub: سجل التحديات التقنية وحل المشكلات
+</h1><p>تعد مستودعات GitHub أكثر من مجرد مخازن للأكواد؛ فهي سجلات للعمليات الهندسية التي تم تنفيذها لتحديد مشكلات تقنية معينة وحلها. في هذا المنشور، سأقوم بتلخيص البنية التقنية وتفاصيل التنفيذ للمشاريع الرئيسية التي عملت عليها، مع التركيز على تحسين LLM، وأتمتة البنية التحتية، وتطوير أدوات النظام المساعدة.</p>
+<h2 id="1-الذكاء-الاصطناعي-و-llm-تحسين-النماذج-وتخصيص-المكتبات">
+<a class="header-anchor" href="#1-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%88-llm-%d8%aa%d8%ad%d8%b3%d9%8a%d9%86-%d8%a7%d9%84%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%88%d8%aa%d8%ae%d8%b5%d9%8a%d8%b5-%d8%a7%d9%84%d9%85%d9%83%d8%aa%d8%a8%d8%a7%d8%aa"></a>
+1. الذكاء الاصطناعي و LLM: تحسين النماذج وتخصيص المكتبات
+</h2><p>يركز جوهر مشاريعي الأخيرة على تشغيل LLM في بيئات محلية وتعظيم كفاءة الاستدلال (Inference). يتجاوز الأمر مجرد استدعاء API، ليشمل التحكم المباشر في أوزان النماذج وتعديل المنطق الداخلي للمكتبات.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Portfolio</category></item></channel></rss>

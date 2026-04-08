@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>React on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/tags/react/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:40:36 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/tags/react/index.xml" rel="self" type="application/rss+xml"/><item><title>使用 Electron 构建跨平台桌面应用</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>使用 Electron 构建跨平台桌面应用</h1><p>作者：JongSim（）</p>
+        
+          <h2 id="概述">
+<a class="header-anchor" href="#%e6%a6%82%e8%bf%b0"></a>
+概述
+</h2><p>随着利用 Web 技术开发桌面应用 (Desktop Application) 变得日益普及，结合 Electron、Vite、React 和 TypeScript 的开发栈效率正受到越来越多的关注。过去在构建 Electron 环境时，Webpack 的配置以及进程分离过程带来的复杂性往往会阻碍开发效率。然而，通过引入 <code>electron-vite</code>，我们可以在 Electron 环境中同样享受到 Vite 的 HMR (Hot Module Replacement) 功能，从而缩短开发环境的搭建时间，并构建出能够专注于代码编写的结构。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>Desktop</category></item></channel></rss>

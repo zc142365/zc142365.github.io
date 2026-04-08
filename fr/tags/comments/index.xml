@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Comments on JongSim's Blog</title><link>https://zc142365.github.io/fr/tags/comments/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>fr</language><copyright>Sauf indication contraire, tous les articles de ce blog sont sous licence BY-NC-SA. Veuillez citer la source !</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/fr/tags/comments/index.xml" rel="self" type="application/rss+xml"/><item><title>Mise en œuvre de utterances, un système de commentaires basé sur GitHub Issues pour mon blog</title><link>https://zc142365.github.io/fr/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Mise en œuvre de utterances, un système de commentaires basé sur GitHub Issues pour mon blog</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="présentation">
+<a class="header-anchor" href="#pr%c3%a9sentation"></a>
+Présentation
+</h2><p>Lors de la gestion d&rsquo;un blog utilisant un Static Site Generator (SSG), l&rsquo;introduction d&rsquo;un système de commentaires (Comment System) pour l&rsquo;interaction avec les lecteurs est un défi majeur. Que l&rsquo;on construise sa propre Database ou que l&rsquo;on intègre un service externe, il est crucial de choisir une solution capable de gérer efficacement les données tout en minimisant la dégradation des performances (Performance) du site.</p>
+<p>Dans cet article, nous décrivons l&rsquo;architecture, la méthode d&rsquo;implémentation et les principales options de configuration de <strong>utterances</strong>, un système de commentaires open source qui utilise GitHub Issues comme dépôt de données.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

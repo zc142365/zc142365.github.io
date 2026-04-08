@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Expo on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/tags/expo/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:57 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/tags/expo/index.xml" rel="self" type="application/rss+xml"/><item><title>使用 React Native 和 Expo 开发移动应用</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>使用 React Native 和 Expo 开发移动应用</h1><p>作者：JongSim（）</p>
+        
+          <h2 id="概述">
+<a class="header-anchor" href="#%e6%a6%82%e8%bf%b0"></a>
+概述
+</h2><p>本文将描述在将 Web 环境实现的 AI VTuber 项目转换为移动应用程序的过程中遇到的技术差异，以及为解决这些差异而采用的基于 React Native 和 Expo 的开发策略。与 Web 环境不同，移动环境存在网络延迟 (Latency)、后台执行限制 (Background Execution Constraints) 以及由于操作系统 (OS) 电源管理策略导致的资源限制。本文将详细介绍为了克服这些限制而选择的技术栈和实现方式。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>移动端</category></item></channel></rss>

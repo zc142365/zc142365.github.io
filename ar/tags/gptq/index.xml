@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GPTQ on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/gptq/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/gptq/index.xml" rel="self" type="application/rss+xml"/><item><title>كمية نماذج LLM ومشاركة مجموعات البيانات على HuggingFace</title><link>https://zc142365.github.io/ar/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>كمية نماذج LLM ومشاركة مجموعات البيانات على HuggingFace</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مع زيادة عدد معاملات (parameters) النماذج اللغوية الكبيرة (Large Language Model, LLM)، تزداد مشكلة استهلاك ذاكرة الفيديو (Video RAM, VRAM) عند إجراء الاستدلال (inference) في البيئات المحلية. ولحل هذه المشكلة، أصبحت تقنية الكمية (Quantization)، التي تقوم بضغط أوزان النموذج إلى بتات (Bits) أقل، ضرورة ملحة. في هذا المقال، سنشرح عملية بناء 13 نموذجاً مكمماً و8 مجموعات بيانات تدريبية تم نشرها على HuggingFace، بالإضافة إلى الخصائص التقنية لكل تنسيق كمية.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

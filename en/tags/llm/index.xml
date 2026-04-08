@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLM on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/llm/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/llm/index.xml" rel="self" type="application/rss+xml"/><item><title>A Comprehensive Summary of My HuggingFace Models and Datasets</title><link>https://zc142365.github.io/en/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>A Comprehensive Summary of My HuggingFace Models and Datasets</h1><p>Author: JongSim()</p>
+        
+          <h1 id="from-llm-quantization-to-data-distillation-an-archive-of-huggingface-models-and-datasets">
+<a class="header-anchor" href="#from-llm-quantization-to-data-distillation-an-archive-of-huggingface-models-and-datasets"></a>
+From LLM Quantization to Data Distillation: An Archive of HuggingFace Models and Datasets
+</h1><p>In this technical blog post, I provide a technical overview of the various Large Language Models (LLMs) and datasets uploaded to my HuggingFace (<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>) account, including their construction purposes, quantization strategies, and data distillation processes.</p>
+<h2 id="1-model-lineup-and-architecture-characteristics">
+<a class="header-anchor" href="#1-model-lineup-and-architecture-characteristics"></a>
+1. Model Lineup and Architecture Characteristics
+</h2><p>The uploaded models are primarily categorized into Llama 3-based models and the Qwen series. Each model possesses weights optimized for specific purposes.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Quantizing LLM Models and Sharing Datasets on HuggingFace</title><link>https://zc142365.github.io/en/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Quantizing LLM Models and Sharing Datasets on HuggingFace</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>As the parameter counts of Large Language Models (LLMs) continue to grow, the issue of VRAM (Video RAM) consumption for local inference is becoming increasingly severe. To address this, quantization techniques—which compress model weights into lower bit depths—have become essential. In this post, I will explain the process of building 13 types of quantized models and 8 types of training datasets deployed on HuggingFace, as well as the technical characteristics of each quantization format.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Local LLM Hosting: Building Your Own AI Server with llama.cpp</title><link>https://zc142365.github.io/en/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>Local LLM Hosting: Building Your Own AI Server with llama.cpp</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>When using Large Language Models (LLM) via commercial APIs, operating costs tend to rise exponentially as the frequency of calls increases. Additionally, security issues arising from transmitting internal corporate data or sensitive personal information to external cloud servers, along with dependencies on network environments, are challenges that must be addressed.</p>
+<p>In this post, we describe how to host an LLM using only local hardware resources with <code>llama.cpp</code>, as well as the process of efficient fine-tuning using <code>Unsloth</code> and conversion to the GGUF format.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

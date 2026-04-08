@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Crawler on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/crawler/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:13 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/crawler/index.xml" rel="self" type="application/rss+xml"/><item><title>From Web Crawling to Security Automation</title><link>https://zc142365.github.io/en/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>From Web Crawling to Security Automation</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>This post describes the process of building an automation pipeline that starts from simple Web Scraping and evolves into Browser Automation, IP blocking evasion using anonymous networks, and MCP (Model Context Protocol)-based security vulnerability scanning and AI analysis. We focus on an architecture where simple script-based tools expand into an integrated security automation system.</p>
+<h2 id="static-and-dynamic-web-data-collection-techniques">
+<a class="header-anchor" href="#static-and-dynamic-web-data-collection-techniques"></a>
+Static and Dynamic Web Data Collection Techniques
+</h2><p>Web data collection is divided into two approaches depending on how the target website renders its content.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Security</category></item></channel></rss>

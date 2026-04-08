@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Crawler on JongSim's Blog</title><link>https://zc142365.github.io/tags/crawler/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:13 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/crawler/index.xml" rel="self" type="application/rss+xml"/><item><title>웹 크롤링부터 보안 자동화까지</title><link>https://zc142365.github.io/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>웹 크롤링부터 보안 자동화까지</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>본 글에서는 단순한 웹 데이터 수집(Web Scraping)에서 시작하여, 브라우저 자동화(Browser Automation), 익명 네트워크를 활용한 IP 차단 회피, 그리고 MCP(Model Context Protocol) 기반의 보안 취약점 스캐닝 및 AI 분석으로 이어지는 자동화 파이프라인의 구축 과정을 기술한다. 단순 스크립트 형태의 도구가 통합적인 보안 자동화 시스템으로 확장되는 아키텍처를 중심으로 설명한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Security</category></item></channel></rss>

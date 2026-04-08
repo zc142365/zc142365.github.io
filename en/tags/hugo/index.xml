@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/hugo/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/hugo/index.xml" rel="self" type="application/rss+xml"/><item><title>Implementing utterances: A GitHub Issues-based Blog Comment System</title><link>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementing utterances: A GitHub Issues-based Blog Comment System</h1><p>Author: JongSim()</p>
+        
+          <h2 id="implementing-the-utterances-comment-system-on-a-hugo-blog">
+<a class="header-anchor" href="#implementing-the-utterances-comment-system-on-a-hugo-blog"></a>
+Implementing the utterances Comment System on a Hugo Blog
+</h2><p>When running a blog with Hugo, there comes a point where you start feeling a certain sense of thirst. After finishing a post, you find yourself wondering, &ldquo;Is this content correct?&rdquo; or &ldquo;What do others think?&rdquo; But without a comment feature, it feels more like a private diary where you&rsquo;re just talking to yourself. However, I didn&rsquo;t want to compromise the &ldquo;lightweight&rdquo; nature of a Static Site Generator (SSG) by adding a heavy comment system.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Implementing Browser Language-Based Automatic Routing on GitHub Pages</title><link>https://zc142365.github.io/en/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Implementing Browser Language-Based Automatic Routing on GitHub Pages</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>When operating a multilingual site, an automatic redirection feature that directs users to a path matching their language settings is essential for optimizing User Experience (UX). In this post, we describe a technical method for implementing client-side automatic routing using JavaScript and browser APIs in static hosting environments like GitHub Pages, where server-side logic cannot be modified.</p>
+<h2 id="constraints-of-static-hosting-environments">
+<a class="header-anchor" href="#constraints-of-static-hosting-environments"></a>
+Constraints of Static Hosting Environments
+</h2><p>In typical web server environments (Nginx, Node.js, etc.), you can perform immediate redirection on the server side by analyzing the <code>Accept-Language</code> value in the HTTP Request Header. However, GitHub Pages is a hosting service that uses Static Site Generation (SSG), meaning it is not an environment where you can control server-side behavior.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Building an 8-Language Multilingual Blog with Hugo</title><link>https://zc142365.github.io/en/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Building an 8-Language Multilingual Blog with Hugo</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>As global traffic analysis revealed influxes from various countries, the need to move beyond a single-language blog and build a multilingual support environment became apparent. In this post, I describe the technical process of building a multilingual blog supporting a total of eight languages—including Korean, English, Japanese, Chinese, French, Spanish, Russian, and Arabic—using the Static Site Generator (SSG) Hugo.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>
