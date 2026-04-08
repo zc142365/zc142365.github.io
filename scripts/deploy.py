@@ -36,7 +36,9 @@ def get_repo_info() -> str:
             ["git", "config", "--get", "remote.origin.url"],
             capture_output=True, text=True, check=True, cwd=SITE_DIR,
         ).stdout.strip()
-        url = url.rstrip("/").replace(".git", "")
+        url = url.rstrip("/")
+        if url.endswith(".git"):
+            url = url[:-4]
         if ":" in url and "@" in url:
             return url.split(":")[-1]
         return "/".join(url.split("/")[-2:])
