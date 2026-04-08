@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JongSim's Blog</title><link>https://zc142365.github.io/en/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/index.xml" rel="self" type="application/rss+xml"/><item><title>A Comprehensive Summary of My HuggingFace Models and Datasets</title><link>https://zc142365.github.io/en/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>A Comprehensive Summary of My HuggingFace Models and Datasets</h1><p>Author: JongSim()</p>
+        
+          <h1 id="from-llm-quantization-to-data-distillation-an-archive-of-huggingface-models-and-datasets">
+<a class="header-anchor" href="#from-llm-quantization-to-data-distillation-an-archive-of-huggingface-models-and-datasets"></a>
+From LLM Quantization to Data Distillation: An Archive of HuggingFace Models and Datasets
+</h1><p>In this technical blog post, I provide a technical overview of the various Large Language Models (LLMs) and datasets uploaded to my HuggingFace (<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>) account, including their construction purposes, quantization strategies, and data distillation processes.</p>
+<h2 id="1-model-lineup-and-architecture-characteristics">
+<a class="header-anchor" href="#1-model-lineup-and-architecture-characteristics"></a>
+1. Model Lineup and Architecture Characteristics
+</h2><p>The uploaded models are primarily categorized into Llama 3-based models and the Qwen series. Each model possesses weights optimized for specific purposes.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>My GitHub Project Roundup: An Open Source Portfolio</title><link>https://zc142365.github.io/en/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>My GitHub Project Roundup: An Open Source Portfolio</h1><p>Author: JongSim()</p>
+        
+          <h1 id="github-project-archive-a-record-of-technical-challenges-and-problem-solving">
+<a class="header-anchor" href="#github-project-archive-a-record-of-technical-challenges-and-problem-solving"></a>
+GitHub Project Archive: A Record of Technical Challenges and Problem Solving
+</h1><p>A GitHub repository is more than just a storage for code; it is a record of the engineering process undertaken to define and solve specific technical problems. In this post, I summarize the technical architectures and implementation details of my major projects, focusing on LLM (Large Language Model) optimization, infrastructure automation, and system utility development.</p>
+<h2 id="1-ai--llm-model-optimization-and-library-customization">
+<a class="header-anchor" href="#1-ai--llm-model-optimization-and-library-customization"></a>
+1. AI &amp; LLM: Model Optimization and Library Customization
+</h2><p>My recent projects have focused on running LLMs in local environments and maximizing inference efficiency. This goes beyond simply calling APIs; it involves directly controlling model weights and modifying the internal logic of libraries.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Portfolio</category></item><item><title>Quantizing LLM Models and Sharing Datasets on HuggingFace</title><link>https://zc142365.github.io/en/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Quantizing LLM Models and Sharing Datasets on HuggingFace</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>As the parameter counts of Large Language Models (LLMs) continue to grow, the issue of VRAM (Video RAM) consumption for local inference is becoming increasingly severe. To address this, quantization techniques—which compress model weights into lower bit depths—have become essential. In this post, I will explain the process of building 13 types of quantized models and 8 types of training datasets deployed on HuggingFace, as well as the technical characteristics of each quantization format.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Implementing utterances: A GitHub Issues-based Blog Comment System</title><link>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementing utterances: A GitHub Issues-based Blog Comment System</h1><p>Author: JongSim()</p>
+        
+          <h2 id="implementing-the-utterances-comment-system-on-a-hugo-blog">
+<a class="header-anchor" href="#implementing-the-utterances-comment-system-on-a-hugo-blog"></a>
+Implementing the utterances Comment System on a Hugo Blog
+</h2><p>When running a blog with Hugo, there comes a point where you start feeling a certain sense of thirst. After finishing a post, you find yourself wondering, &ldquo;Is this content correct?&rdquo; or &ldquo;What do others think?&rdquo; But without a comment feature, it feels more like a private diary where you&rsquo;re just talking to yourself. However, I didn&rsquo;t want to compromise the &ldquo;lightweight&rdquo; nature of a Static Site Generator (SSG) by adding a heavy comment system.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Implementing Browser Language-Based Automatic Routing on GitHub Pages</title><link>https://zc142365.github.io/en/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Implementing Browser Language-Based Automatic Routing on GitHub Pages</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>When operating a multilingual site, an automatic redirection feature that directs users to a path matching their language settings is essential for optimizing User Experience (UX). In this post, we describe a technical method for implementing client-side automatic routing using JavaScript and browser APIs in static hosting environments like GitHub Pages, where server-side logic cannot be modified.</p>
+<h2 id="constraints-of-static-hosting-environments">
+<a class="header-anchor" href="#constraints-of-static-hosting-environments"></a>
+Constraints of Static Hosting Environments
+</h2><p>In typical web server environments (Nginx, Node.js, etc.), you can perform immediate redirection on the server side by analyzing the <code>Accept-Language</code> value in the HTTP Request Header. However, GitHub Pages is a hosting service that uses Static Site Generation (SSG), meaning it is not an environment where you can control server-side behavior.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Developing Mobile Apps with React Native and Expo</title><link>https://zc142365.github.io/en/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>Developing Mobile Apps with React Native and Expo</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>This post describes the technical differences encountered when transitioning an AI VTuber project implemented in a web environment to a mobile application, and the development strategies based on React Native and Expo used to resolve them. Unlike web environments, mobile environments involve network latency, background execution constraints, and resource limitations due to OS power management policies. This article details the technology stack and implementation methods chosen to overcome these constraints.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Mobile</category></item><item><title>From Web Crawling to Security Automation</title><link>https://zc142365.github.io/en/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>From Web Crawling to Security Automation</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>This post describes the process of building an automation pipeline that starts from simple Web Scraping and evolves into Browser Automation, IP blocking evasion using anonymous networks, and MCP (Model Context Protocol)-based security vulnerability scanning and AI analysis. We focus on an architecture where simple script-based tools expand into an integrated security automation system.</p>
+<h2 id="static-and-dynamic-web-data-collection-techniques">
+<a class="header-anchor" href="#static-and-dynamic-web-data-collection-techniques"></a>
+Static and Dynamic Web Data Collection Techniques
+</h2><p>Web data collection is divided into two approaches depending on how the target website renders its content.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Security</category></item><item><title>Building Cross-Platform Desktop Apps with Electron</title><link>https://zc142365.github.io/en/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Building Cross-Platform Desktop Apps with Electron</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>As developing desktop applications using web technologies becomes increasingly common, the efficiency of a development stack combining Electron, Vite, React, and TypeScript is being emphasized. In the past, the complexity involved in Webpack configuration and process separation when setting up an Electron environment was a major factor hindering development productivity. However, by introducing <code>electron-vite</code>, we can utilize Vite&rsquo;s HMR (Hot Module Replacement) features within the Electron environment just as we would in a web environment. This allows us to shorten environment setup time and establish a structure where we can focus on writing code.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Desktop</category></item><item><title>VRM and VTuber Tech Stack: Implementing 3D Avatars on the Web</title><link>https://zc142365.github.io/en/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM and VTuber Tech Stack: Implementing 3D Avatars on the Web</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>Recently, VTuber technology has expanded beyond simple broadcasting software to include interactive systems that combine web-based real-time rendering with Artificial Intelligence (AI). This post analyzes the tech stack used to implement 3D avatars in a web browser environment based on the VRM format and build intelligent virtual characters by integrating Large Language Models (LLM) and Text-to-Speech (TTS) technologies.</p>
+<h2 id="understanding-the-vrm-standard-format">
+<a class="header-anchor" href="#understanding-the-vrm-standard-format"></a>
+Understanding the VRM Standard Format
+</h2><p>The core of 3D avatar implementation lies in the utilization of the VRM (Virtual Reality Model) format. VRM is a 3D avatar standard format established by Pixiv, providing interoperability that is not dependent on specific software. It solves the problem of 3D model data being fragmented across different platforms and supports consistent use of the same model data across various environments, such as web viewers, desktop applications, and metaverse platforms.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item><item><title>Developing a 3D Action RPG Combining Unity and AI</title><link>https://zc142365.github.io/en/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Developing a 3D Action RPG Combining Unity and AI</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>This project, &lsquo;ElementalHunters&rsquo;, is a 3D action RPG (Role-Playing Game) developed based on Unity 2022.3 LTS. With elemental interactions as its core mechanism, the project aims to maximize development efficiency by combining procedural generation technology with an AI-driven workflow. In particular, we experimented with a new development process that automates Unity editor manipulation using the Model Context Protocol (MCP).</p>
+<h2 id="procedural-dungeon-generation-and-real-time-navigation">
+<a class="header-anchor" href="#procedural-dungeon-generation-and-real-time-navigation"></a>
+Procedural Dungeon Generation and Real-time Navigation
+</h2><p>To increase replayability, the dungeon structures were built using procedural generation algorithms. The algorithm randomly places Room and Corridor units to generate a different map structure for every playthrough.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

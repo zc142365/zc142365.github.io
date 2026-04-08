@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GameDev on JongSim's Blog</title><link>https://zc142365.github.io/ar/categories/gamedev/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/categories/gamedev/index.xml" rel="self" type="application/rss+xml"/><item><title>تطوير لعبة 3D Action RPG باستخدام Unity و AI</title><link>https://zc142365.github.io/ar/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>تطوير لعبة 3D Action RPG باستخدام Unity و AI</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مشروع &lsquo;ElementalHunters&rsquo; هو لعبة 3D Action RPG تم تطويرها باستخدام Unity 2022.3 LTS. تعتمد اللعبة على التفاعل بين العناصر كميكانيكية أساسية، وتهدف إلى تعظيم كفاءة التطوير من خلال دمج تقنيات الـ Procedural Generation مع سير عمل (Workflow) يعتمد على الـ AI. وبشكل خاص، قمنا بتجربة عملية تطوير جديدة لأتمتة عمليات Unity Editor باستخدام Model Context Protocol (MCP).</p>
+<h2 id="إنشاء-الزنزانات-إجرائيا-والملاحة-في-الوقت-الفعلي">
+<a class="header-anchor" href="#%d8%a5%d9%86%d8%b4%d8%a7%d8%a1-%d8%a7%d9%84%d8%b2%d9%86%d8%b2%d8%a7%d9%86%d8%a7%d8%aa-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a6%d9%8a%d8%a7-%d9%88%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%ad%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%88%d9%82%d8%aa-%d8%a7%d9%84%d9%81%d8%b9%d9%84%d9%8a"></a>
+إنشاء الزنزانات إجرائياً والملاحة في الوقت الفعلي
+</h2><p>لزيادة قيمة إعادة اللعب (Replayability)، تم بناء هيكل الزنزانات باستخدام خوارزمية Procedural Generation. تقوم الخوارزمية بتوزيع وحدات الغرف (Rooms) والممرات (Corridors) بشكل عشوائي لإنشاء خرائط بهياكل مختلفة في كل مرة يتم فيها اللعب.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

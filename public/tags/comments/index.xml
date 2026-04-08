@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Comments on JongSim's Blog</title><link>https://zc142365.github.io/tags/comments/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/comments/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Issues 기반 블로그 댓글 시스템 utterances 적용기</title><link>https://zc142365.github.io/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>GitHub Issues 기반 블로그 댓글 시스템 utterances 적용기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>정적 사이트 생성기(Static Site Generator, SSG)를 활용한 블로그 운영 시, 독자와의 상호작용을 위한 댓글 시스템(Comment System) 도입은 중요한 과제이다. 데이터베이스(Database)를 직접 구축하거나 외부 서비스를 연동할 때, 사이트의 성능(Performance) 저하를 최소화하면서도 효율적인 데이터 관리가 가능한 솔루션을 선택해야 한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item><item><title>Add comment function (Giscus) to blog</title><link>https://zc142365.github.io/post/2023-10-04-add-comment-function-giscus-to-blog/</link><pubDate>Wed, 04 Oct 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-10-04-add-comment-function-giscus-to-blog/</guid><description>
+<![CDATA[<h1>Add comment function (Giscus) to blog</h1><p>작성자: JongSim()</p>
+        
+          블로그에 Giscus 댓글 기능 추가하기
+        
+        <hr><p>2023-10-04에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-10-04</p>]]></description><category>Blog</category></item></channel></rss>

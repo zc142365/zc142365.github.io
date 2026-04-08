@@ -12,42 +12,99 @@ categories:
   - Security
 ---
 
-Lately, I've been deeply immersed in automation, building all sorts of things. It started simply with making basic crawlers to scrape product information from websites or extract URLs from specific pages, but it has gradually grown into the realm of security testing automation.
+## Overview
 
-When I first started crawling, I thought the combination of BeautifulSoup and requests was the gold standard. As the official documentation suggests, sending basic requests and parsing HTML was simpler than I expected.
+This post describes the process of building an automation pipeline that starts from simple Web Scraping and evolves into Browser Automation, IP blocking evasion using anonymous networks, and MCP (Model Context Protocol)-based security vulnerability scanning and AI analysis. We focus on an architecture where simple script-based tools expand into an integrated security automation system.
+
+## Static and Dynamic Web Data Collection Techniques
+
+Web data collection is divided into two approaches depending on how the target website renders its content.
+
+### 1. Static Page Parsing
+
+For static pages where data is included within the HTML source, we send HTTP requests via the `requests` library and parse the DOM (Document Object Model) structure using `BeautifulSoup`. This method is advantageous due to its low resource consumption and high speed.
 
 ```python
 import requests
 from bs4 import BeautifulSoup
 
-response = requests.get('https://example.com')
-soup = BeautifulSoup(response.text, 'html.parser')
-print(soup.title.text)
+# Set target URL
+url = 'https://example.com'
+
+# Perform HTTP GET request
+response = requests.get(url)
+
+# Check response code (200 OK)
+if response.status_code == 200:
+    # Parse HTML
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Extract page title
+    print(f"Page Title: {soup.title.text}")
+else:
+    print(f"Error: {response.status_code}")
+
+# [Input Example] URL: https://example.com
+# [Output Example] Page Title: Example Domain
 ```
 
-However, as the web became increasingly complex, I felt the limitations of simply fetching HTML. Many modern sites load data later using JavaScript, so a standard HTTP request often results in seeing nothing but a blank screen. That's when I started studying Playwright. Since Playwright can control an actual browser, it was incredibly powerful for handling dynamic pages. Following the examples in the official documentation and launching a browser myself, I found it fascinating that I could automate various actions occurring within the browser, going far beyond simple crawling.
+### 2. Dynamic Page Control
+
+Websites with SPA (Single Page Application) structures, where data is loaded post-render via JavaScript, cannot be scraped using standard HTTP requests alone. To solve this, we implement browser automation using `Playwright`. Playwright controls actual browser engines (Chromium, Firefox, WebKit), allowing access to the final DOM after JavaScript execution is complete.
 
 ```python
 from playwright.sync_api import sync_playwright
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=False)
-    page = browser.new_page()
-    page.goto("https://example.com")
-    print(page.title())
-    browser.close()
+def run_browser_automation(url):
+    with sync_playwright() as p:
+        # Launch browser instance (set headless=False to visualize the browser)
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        
+        # Navigate to page and wait for network
+        page.goto(url)
+        
+        # Print page title (result after JS execution)
+        print(f"Dynamic Page Title: {page.title()}")
+        
+        browser.close()
+
+# Execution example
+run_browser_automation("https://example.com")
+
+# [Input Example] URL: https://example.com
+# [Output Example] Dynamic Page Title: Example Domain
 ```
 
-While utilizing Playwright, my focus shifted toward security testing automation. Since I could manipulate web pages directly through a browser, it became possible to design scenarios where I could input values into specific fields or click buttons to test for security vulnerabilities.
+## Network Anonymity and IP Blocking Mitigation
 
-In particular, when crawling, you often run into IP blocking issues. To solve this, I implemented anonymous crawling by routing through the Tor network. Using Tor allows you to constantly rotate IPs, enabling much freer data collection while avoiding blocks. It seems like there's no better way to scrape large amounts of data while maintaining anonymity.
+To resolve IP Blocking issues that occur during large-scale data collection, we adopt a method that routes traffic through the Tor (The Onion Router) network. By utilizing the Tor network, we can perform IP Rotation for every request, allowing us to distribute traffic load that would otherwise concentrate on a single IP and ensure anonymity. This enables stable data collection by bypassing web server Rate Limiting policies.
 
-Taking it a step further, I moved beyond simple data collection to the stage of scanning for actual security vulnerabilities. For this, I used a tool called VulnHunter, a security vulnerability scanner designed based on MCP (Model Context Protocol). This thing is truly impressive; it allowed me to manage and integrate over 70 different security tools in one place. The massive advantage was being able to run scans in an integrated environment without having to manually install each tool and type out individual commands.
+## MCP-based Security Vulnerability Scanning and AI Analysis
 
-It doesn't just dump scan results; I built a structure that automates analysis by integrating AI. I feed the vast amount of security logs found by the scanner into an AI model and have it summarize what the actual risks are and how to remediate them. In the past, a security expert would have had to pore over these logs for hours, but now the AI performs the primary analysis in an instant, completely transforming the workflow.
+In the stage of detecting security vulnerabilities based on the collected data, we utilize `VulnHunter`. VulnHunter is designed based on MCP (Model Context Protocol), standardizing the interface between different security tools.
 
-Of course, crawling and automation aren't always easy. If you blindly send requests too quickly, you're likely to overload the server or get blocked. Because of this, I've made it a habit to always check `robots.txt` first. Moving within the scope permitted by the site owner is fundamental. It is also essential to incorporate appropriate delays between requests, considering `rate limiting`. Finally, legal considerations such as copyright and terms of use for the collected data cannot be overlooked. I learned the hard way that just because something is technically perfect doesn't mean you can use it freely.
+### 1. Integrated Scanning Architecture
+VulnHunter manages over 70 security tools through a single protocol. This allows users to perform scans in a consistent manner within an integrated environment without needing to master the individual commands of every tool.
 
-I felt it was a bit of a waste to only view these automation tools I built as black text in a terminal. So, I used a framework called Flet to create a GUI. Flet was incredibly convenient because it allows you to create clean, Flutter-like UIs using only Python. Adding features like a "Start Crawling" button, a progress bar to monitor status, and a function to display the result report directly on the screen made it feel like a real "tool."
+### 2. AI-based Automated Log Analysis
+To efficiently process the vast amount of Security Logs generated during the scanning process, we integrate LLM (Large Language Model) capabilities. When vulnerability data detected by the scanner is passed as input to the AI model, the AI performs the following tasks:
+- Classification of vulnerability Severity
+- Contextual analysis of log data
+- Generation of summarized Remediation Steps
 
-Ultimately, what started as a simple script evolved into a complete system involving browser control, anonymous networking, security scanning, AI analysis, and a GUI. What began as a simple attempt to scrape some data has shown me that the charm of automation is truly endless. I'm excited to see what other tools I can weave together to build even more efficient systems in the future.
+This structure drastically reduces the time security experts spend on primary log analysis and contributes to maintaining consistency in analysis.
+
+## System Operational Stability and GUI Implementation
+
+### 1. Ensuring Operational Stability
+To ensure the stable operation of the automation system, we adhere to the following three elements:
+- **Compliance with Robots.txt**: Prioritize checking the crawling permissions defined by the website owner.
+- **Applying Rate Limiting**: Set appropriate delays between requests to prevent server overload.
+- **Legal Regulatory Review**: Consider data copyrights and Terms of Service during the technical implementation stage.
+
+### 2. GUI (Graphical User Interface) Implementation
+To go beyond a terminal-based interface and increase user convenience, we use the `Flet` framework. Flet allows for the construction of desktop-application-level UIs in a Python environment by utilizing the Flutter engine. This enables an integrated control environment where crawling progress can be visualized via a Progress Bar and final security reports can be reviewed immediately on the GUI.
+
+## Conclusion
+
+This system has evolved from a simple data collection script into an integrated automation pipeline encompassing browser control, anonymous network utilization, MCP-based security scanning, AI analysis, and GUI-based control. This modular architecture provides a structural advantage, allowing for flexible expansion even when new security tools or analysis models are added in the future.

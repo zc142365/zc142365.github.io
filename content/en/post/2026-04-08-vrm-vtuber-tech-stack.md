@@ -13,13 +13,20 @@ categories:
   - 3D
 ---
 
-# Building a Web-Based VRM Avatar and VTuber Tech Stack
+## Overview
 
-VTuber technology is incredibly hot right now. Beyond just using broadcasting software, I felt a desire to build a system from scratch—one that renders avatars using only web technologies and interacts with AI. So, I began building a tech stack to run VRM models on the web and combine them with AI to make them move like living characters.
+Recently, VTuber technology has expanded beyond simple broadcasting software to include interactive systems that combine web-based real-time rendering with Artificial Intelligence (AI). This post analyzes the tech stack used to implement 3D avatars in a web browser environment based on the VRM format and build intelligent virtual characters by integrating Large Language Models (LLM) and Text-to-Speech (TTS) technologies.
 
-The first thing I had to understand was the VRM format. VRM is a 3D avatar standard format created by Pixiv, and I believe it was a stroke of genius. In the past, using 3D models often meant being dependent on specific software, but thanks to VRM, a common standard emerged that can be used across the web and various platforms. This allowed me to freely use a single model for everything from web viewers to desktop apps.
+## Understanding the VRM Standard Format
 
-When implementing 3D on the web, the first tool I reached for was Three.js. It is the gold standard for web 3D, offering abundant resources and a robust library ecosystem. However, simply loading a VRM model wasn't enough. The `@pixiv/three-vrm` library was essential; you need it to properly handle VRM-specific expression controls and bone structures. Following the recommended approach in the official documentation, I registered the `VRMLoaderPlugin` with the `GLTFLoader` to load the model.
+The core of 3D avatar implementation lies in the utilization of the VRM (Virtual Reality Model) format. VRM is a 3D avatar standard format established by Pixiv, providing interoperability that is not dependent on specific software. It solves the problem of 3D model data being fragmented across different platforms and supports consistent use of the same model data across various environments, such as web viewers, desktop applications, and metaverse platforms.
+
+## Web-Based 3D Rendering Architecture
+
+### Three.js and @pixiv/three-vrm
+To implement 3D graphics in a web environment, we use the WebGL (Web Graphics Library) based Three.js library. However, a standard GLTF (GL Transmission Format) loader alone makes it difficult to control the specialized data structures of VRM models. To control the VRM model's Bone structure, access Expression data, and perform Mesh deformation, the `@pixiv/three-vrm` library is essential.
+
+When loading a model, you must configure a parser capable of interpreting VRM data by registering the `VRMLoaderPlugin` with the `GLTFLoader`.
 
 ```javascript
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -27,7 +34,7 @@ import { VRMLoaderPlugin } from '@pixiv/three-vrm/lib/loaders/GLTFLoaderVRMPlugi
 
 const loader = new GLTFLoader();
 
-// Register VRMLoaderPlugin to enable interpretation of VRM data
+// Register VRMLoaderPlugin to define the VRM data interpretation process
 loader.register((parser) => {
   return new VRMLoaderPlugin(parser);
 });
@@ -35,24 +42,55 @@ loader.register((parser) => {
 loader.load(
   'path/to/model.vrm',
   (gltf) => {
+    // Access the loaded VRM object via gltf.userData
     const vrm = gltf.userData.vrm;
-    // Add the model to the scene once loaded
+    
+    // Add the model to the scene
     scene.add(vrm.scene);
+    
+    /**
+     * I/O Example
+     * Input: 'path/to/model.vrm' (VRM file path)
+     * Output: vrm object (Object capable of controlling Expression, Bone, and BlendShape)
+     */
     console.log('VRM model loaded:', vrm);
   },
-  (progress) => console.log('Loading progress:', progress),
-  (error) => console.error('An error happened:', error)
+  (progress) => {
+    console.log(`Loading progress: ${progress.loaded / progress.total * 100}%`);
+  },
+  (error) => {
+    console.error('An error occurred during loading:', error);
+  }
 );
 ```
 
-After successfully displaying the model with Three.js, I wanted to try implementing a viewer with Babylon.js as well. It was fun to compare them since each engine has different rendering and physics calculation methods. Babylon.js felt closer to a game engine compared to Three.js, which provided a clear advantage when constructing complex scenes.
+### Engine Comparison using Babylon.js
+In addition to Three.js, implementation is possible using Babylon.js. Compared to Three.js, Babylon.js has a stronger Game Engine character and provides features optimized for Physics Engines and complex scene composition. You should choose an engine that fits your project's requirements, considering the differences in each engine's rendering pipeline and resource management methods.
 
-A model that just stands still lacks vitality. Therefore, I put a lot of effort into implementing animations. Moving beyond simply playing motions, I utilized the VRMA (VRM Animation) format. Since VRMA is a format that stores animation data separately, its biggest advantage is that it can be managed independently from the model file. To ensure natural transitions—such as the character greeting, laughing, or dancing depending on the situation—I prepared about 11 preset animations, which ended up being the most labor-intensive part of the entire project.
+## Implementing Animation and Interaction
 
-The crowning achievement of the project was integrating Open-LLM-VTuber. My goal was to create a "virtual character" that does more than just look pretty—it should converse with the user. I created the character's "brain" using an LLM and gave it a "voice" via TTS (Text-to-Speech). By linking this with VRM's lip-sync data, I made the avatar's mouth move in real-time to match the timing of the AI's speech. The experience of connecting the brain, voice, and body into one entity was truly thrilling.
+### Animation Management with VRMA
+For character movement implementation, we apply the VRMA (VRM Animation) format. VRMA is a standard that stores animation data separately from the model file, providing the flexibility to swap animation data without changing the model. In this system, we built 11 types of preset animations, such as bowing, laughing, and dancing, to implement natural motion transitions according to the situation.
 
-Although I implemented everything using web technologies, I eventually concluded that a standalone program would be better than a browser tab in terms of usability. Thus, I packaged it as a desktop app using Electron. This allowed me to maintain the web tech stack while enabling users to install and run it just like typical broadcasting software.
+### AI Integration: Open-LLM-VTuber Architecture
+To implement intelligent characters that go beyond simple rendering, we combine the following tech stack:
 
-Finally, since many people likely struggle with choosing between Live2D and VRM, I did a quick comparison. Live2D's strength lies in its unique 2D aesthetic sensibility and sophisticated expression changes, making it the best choice if you prefer an anime-style look. On the other hand, because VRM is a 3D model, it has the overwhelming advantage of free camera movement and the ability to create scenes with a sense of spatial depth. I felt that VRM is much more advantageous when considering resource optimization and scalability in a web environment.
+1.  **Brain:** Interprets user questions through an LLM (Large Language Model) and generates responses that fit the character's persona.
+2.  **Voice:** Converts the generated text into audio data via a TTS (Text-to-Speech) engine.
+3.  **Body:** Synchronizes the TTS audio output data with the VRM lip-sync data in real-time, ensuring the avatar's mouth movements change in time with the voice output.
 
-In the end, this was a time that confirmed you can build a powerful and immersive VTuber system using only web technologies. I want to continue evolving this stack to create even smarter avatars in the future.
+## Deployment and Optimization
+
+Although it is a web-based system, we use Electron to package it as a desktop application for user convenience and an independent execution environment. This allows us to overcome browser limitations and provide a User Experience (UX) similar to standard broadcasting software.
+
+### Tech Comparison: Live2D vs VRM
+| Comparison Item | Live2D | VRM (3D) |
+| :--- | :--- | :--- |
+| **Dimension** | 2D (Emphasizes planar aesthetics) | 3D (Emphasizes sense of space) |
+| **Camera Work** | Limited (No Z-axis movement) | Free (Multi-angle rendering possible) |
+| **Scalability** | Requires sophisticated 2D drawing | Easy to reuse 3D assets and apply physics |
+| **Web Optimization** | Advantageous for lightweight resources | Requires high-performance WebGL rendering |
+
+## Conclusion
+
+By combining a web tech stack (Three.js, VRM, LLM, Electron), it is possible to build a virtual character system with high immersion even in a browser environment. The VRM format increases development efficiency through the standardization of 3D models, and its combination with AI technology evolves the avatar from a simple visual object into an active agent of interaction.

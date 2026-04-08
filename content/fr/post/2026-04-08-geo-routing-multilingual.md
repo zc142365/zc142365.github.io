@@ -1,5 +1,5 @@
 ---
-title: "Implémenter un routage automatique basé sur la langue du navigateur avec GitHub Pages"
+title: "Implémenter le routage automatique basé sur la langue du navigateur sur GitHub Pages"
 date: 2026-04-08T14:49:27+09:00
 draft: false
 tags:
@@ -12,55 +12,55 @@ categories:
   - Web
 ---
 
-## Implémenter une redirection automatique basée sur la langue du navigateur pour un site multilingue sur GitHub Pages
+## Aperçu
 
-Lorsque l'on gère un blog multilingue, une question revient sans cesse : "Comment puis-je afficher immédiatement le contenu dans la langue la plus confortable pour l'utilisateur dès qu'il arrive sur le site ?"
+Pour optimiser l'expérience utilisateur (User Experience, UX) lors de la gestion d'un site multilingue (Multilingual Site), une fonctionnalité de redirection automatique vers le chemin correspondant aux paramètres linguistiques du visiteur est essentielle. Cet article décrit une méthode technique pour implémenter un routage automatique côté client (Client-side) en utilisant JavaScript et les API du navigateur dans un environnement d'hébergement statique (Static Hosting) tel que GitHub Pages, où la logique côté serveur ne peut pas être modifiée.
 
-Mon site est un site statique construit avec Hugo et hébergé sur GitHub Pages. Si un utilisateur japonais accède à la racine de mon site (`example.com/`) et tombe soudainement sur une page en coréen, l'expérience utilisateur (UX) en pâtira, peu importe la qualité du contenu. Comme on ne peut pas forcer chaque utilisateur à chercher un menu de sélection de langue, j'ai décidé d'implémenter une fonctionnalité qui lit les paramètres du navigateur pour rediriger automatiquement l'utilisateur vers le bon chemin linguistique (par exemple `/ja/`).
+## Contraintes des environnements d'hébergement statique
 
-### Un environnement où la redirection côté serveur est impossible
+Dans un environnement de serveur web classique (Nginx, Node.js, etc.), il est possible d'effectuer une redirection immédiate côté serveur en analysant la valeur `Accept-Language` de l'en-tête de la requête HTTP (Request Header). Cependant, GitHub Pages est un service d'hébergement utilisant la génération de sites statiques (Static Site Generation, SSG), ce qui signifie qu'il ne permet pas de contrôler les opérations côté serveur.
 
-Habituellement, ce type de fonctionnalité est traité de manière standard en lisant l'en-tête `Accept-Language` via une configuration Nginx ou un environnement serveur comme Node.js. Cependant, GitHub Pages est, par définition, un service d'hébergement "statique". Cela signifie que nous ne pouvons pas manipuler la logique serveur à notre guise.
+Par conséquent, au lieu d'une redirection côté serveur, il faut adopter une approche de routage côté client où le script chargé dans le navigateur détecte l'environnement client et modifie le chemin.
 
-Finalement, la seule option qui s'offrait à moi était de **traiter cela côté client (navigateur) avec JavaScript**. Il s'agit de faire faire au navigateur ce que le serveur aurait normalement fait.
+## Mécanisme de mise en œuvre clé
 
-### La stratégie clé : `navigator.language` et `sessionStorage`
+Pour résoudre les problèmes de redirection infinie (Infinite Redirection) et de non-respect de l'intention de l'utilisateur lors de l'implémentation du routage automatique, nous utilisons les trois stratégies suivantes.
 
-Comme on peut le voir dans la documentation MDN, il est très facile de savoir quelle est la langue par défaut du navigateur grâce à l'API `navigator.language`. Il suffit de lire cette valeur et de la comparer à la liste des langues que je prends en charge.
+### 1. Détection de la langue du navigateur
+Nous utilisons l'API `navigator.language` pour identifier la langue configurée dans le navigateur de l'utilisateur. Comme cette valeur contient un code de langue conforme à la norme ISO 639-1, nous la parseons pour la comparer à notre liste de langues supportées.
 
-Cependant, il y a un point de vigilance important. Si l'on se contente de détecter la langue pour rediriger, on risque de tomber dans le piège de la "redirection infinie" ou de la "redirection forcée" lorsqu'un utilisateur change manuellement de langue. Par exemple, si un utilisateur coréen souhaite lire du contenu en anglais et se rend sur la page anglaise, mais que le site le renvoie systématiquement vers le coréen à chaque chargement de page, cela deviendra vite agaçant.
+### 2. Gestion de l'état de session
+Pour éviter qu'une redirection automatique ne se déclenche à nouveau si l'utilisateur change manuellement la langue, nous utilisons `sessionStorage`. Une fois la redirection effectuée avec succès, un flag spécifique est enregistré dans le stockage de session, empêchant le script de s'exécuter à nouveau tant que la session est active.
 
-C'est pourquoi j'ai choisi d'utiliser `sessionStorage`. L'idée est de laisser une trace indiquant que "la redirection basée sur la langue a déjà été effectuée durant cette session". Ainsi, la redirection automatique ne s'exécutera qu'une seule fois, tant que l'utilisateur ne ferme pas son onglet de navigateur.
+### 3. Optimisation du périmètre d'exécution
+L'exécution du script sur toutes les pages entraînerait des calculs inutiles. Nous utilisons donc la variable `.IsHome` du moteur de template Hugo pour limiter l'exécution du script uniquement lors de l'accès au chemin racine (`/`).
 
-### Processus d'implémentation
+## Implémentation détaillée
 
-Je prends en charge un total de 8 langues : `ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, `ar`. J'ai créé une table de correspondance pour ces langues et conçu la logique pour qu'elle ne s'active que si le code de langue du navigateur correspond à l'un d'entre eux.
-
-De plus, ce script n'a pas besoin de tourner sur l'ensemble du site. Il doit s'exécuter uniquement lors de l'accès à la page racine (la page d'accueil). Comme j'utilise des templates Hugo, je peux gérer cela très proprement en utilisant la variable intégrée `.IsHome`. De cette façon, le script ne s'exécute pas inutilement lorsque l'utilisateur navigue sur d'autres pages linguistiques (par exemple `/en/about/`), ce qui est bénéfique pour les performances.
-
-Voici le code réellement appliqué :
+La liste des langues supportées comprend 8 codes : `ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, `ar`. Voici le code JavaScript pour l'implémenter.
 
 ```html
 {{ if .IsHome }}
 <script>
   (function() {
-    // 1. Vérifier dans le sessionStorage si une redirection a déjà été effectuée
+    // 1. 세션 스토리지 내 리디렉션 수행 여부 확인
     const redirected = sessionStorage.getItem('languageRedirected');
     if (redirected) return;
 
-    // 2. Mapping des langues supportées
+    // 2. 지원 가능한 언어 코드 목록 (ISO 639-1 기반)
     const supportedLanguages = ['ko', 'en', 'ja', 'zh-cn', 'fr', 'es', 'ru', 'ar'];
     
-    // 3. Détection de la langue du navigateur (MDN: navigator.language)
+    // 3. navigator.language를 통한 브라우저 언어 정보 추출
+    // 예: 'ko-KR' 또는 'en-US' -> 'ko' 또는 'en' 추출
     const userLang = navigator.language || navigator.userLanguage;
-    const shortLang = userLang.split('-')[0]; // 'ko-KR' -> 'ko'
+    const shortLang = userLang.split('-')[0];
 
-    // 4. Vérifier si la langue est supportée, puis rediriger
+    // 4. 지원 언어 포함 여부 검증 및 리디렉션 수행
     if (supportedLanguages.includes(shortLang)) {
-      // Redirection vers le chemin linguistique (ex: /ja/)
+      // 해당 언어 경로로 이동 (예: /ja/)
       window.location.pathname = '/' + shortLang + '/';
       
-      // 5. Enregistrer pour ne pas rediriger à nouveau durant cette session
+      // 5. 현재 세션 동안 리디렉션 재실행 방지를 위한 플래그 저장
       sessionStorage.setItem('languageRedirected', 'true');
     }
   })();
@@ -68,10 +68,19 @@ Voici le code réellement appliqué :
 {{ end }}
 ```
 
-### Réflexions après application
+**Exemple d'entrée/sortie (I/O Example) :**
 
-Après avoir testé l'implémentation, les résultats sont très satisfaisants. En accédant au site avec un navigateur configuré en anglais, j'ai pu constater la redirection immédiate vers `/en/`. Surtout, grâce à `sessionStorage`, le fait de revenir à l'accueil depuis une page en anglais n'entraîne pas de redirection inutile et répétitive.
+| Type | Valeur de donnée | Remarques |
+| :--- | :--- | :--- |
+| **Input (navigator.language)** | `"ja-JP"` | Langue configurée du navigateur |
+| **Input (sessionStorage)** | `null` | Aucun historique de redirection |
+| **Action** | `window.location.pathname = '/ja/'` | Exécution du changement de chemin |
+| **Output (sessionStorage)** | `"languageRedirected": "true"` | Enregistrement de l'état terminé |
 
-Bien sûr, ce n'est pas parfait. Pour les utilisateurs utilisant un VPN ou dont la langue préférée diffère de la configuration du navigateur, cela peut rester inconfortable. C'est pourquoi je pense qu'il est impératif de placer un **"Language Switcher" (menu de sélection manuelle de la langue)** de manière claire dans la barre latérale ou l'en-tête. La redirection automatique doit être une "aide", et non une "contrainte".
+## Performance et considérations
 
-Malgré les contraintes liées au site statique, ce fut une expérience enrichissante qui m'a permis de réfléchir en profondeur à l'utilisation des API du navigateur et du stockage de session. J'espère que cet article sera utile aux autres développenieurs qui souhaitent gérer un site multilingue avec GitHub Pages.
+### Aspect performance
+Comme ce script ne s'exécute qu'une seule fois sur la page racine, son impact sur la performance de chargement de la page (Page Load Performance) est minime. En particulier, l'utilisation des templates conditionnels de Hugo permet d'éviter la création inutile d'éléments DOM (Document Object Model).
+
+### Aspect UX
+La redirection automatique est un outil d'assistance pour le confort de l'utilisateur. Pour pallier l'utilisation d'un VPN ou le cas où la langue configurée dans le navigateur ne correspond pas à la langue réellement préférée, il est impératif de placer un menu de sélection de langue (Language Switcher) explicite dans l'en-tête (Header) ou la barre latérale (Sidebar) du site. L'essentiel est de concevoir le système de manière à ce que la redirection automatique ne porte pas atteinte au libre choix de l'utilisateur.

@@ -1,13 +1,13 @@
 ---
-title: "Localización por país con JavaScript"
+title: "Languageization for each country with JavaScript"
 date: 2023-09-20T00:00:00+09:00
 draft: false
 tags: ["blog", "javascript", "i18n"]
 categories: ["Blog"]
-summary: "Añadiendo funciones de traducción multiidioma con JavaScript"
+summary: "Añadir funciones de traducción multiidioma con JavaScript"
 ---
 
-Intenté aplicar i18n para traducir el idioma de cada país, pero resultaba inconveniente porque tenía que escribir otro artículo en un idioma extranjero incluso si ya se había aplicado i18n, así que realicé la traducción añadiendo un script de traducción al layout.
+Intenté aplicar i18n para traducir el idioma de cada país, pero resultaba inconveniente porque tenía que escribir otro artículo en un idioma extranjero incluso si se aplicaba i18n, así que realicé la traducción añadiendo un script de traducción al layout.
 
 # Script utilizado
 

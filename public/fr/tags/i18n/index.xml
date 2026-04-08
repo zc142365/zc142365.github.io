@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>I18n on JongSim's Blog</title><link>https://zc142365.github.io/fr/tags/i18n/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>fr</language><copyright>Sauf indication contraire, tous les articles de ce blog sont sous licence BY-NC-SA. Veuillez citer la source !</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/fr/tags/i18n/index.xml" rel="self" type="application/rss+xml"/><item><title>Implémenter le routage automatique basé sur la langue du navigateur sur GitHub Pages</title><link>https://zc142365.github.io/fr/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>Implémenter le routage automatique basé sur la langue du navigateur sur GitHub Pages</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="aperçu">
+<a class="header-anchor" href="#aper%c3%a7u"></a>
+Aperçu
+</h2><p>Pour optimiser l&rsquo;expérience utilisateur (User Experience, UX) lors de la gestion d&rsquo;un site multilingue (Multilingual Site), une fonctionnalité de redirection automatique vers le chemin correspondant aux paramètres linguistiques du visiteur est essentielle. Cet article décrit une méthode technique pour implémenter un routage automatique côté client (Client-side) en utilisant JavaScript et les API du navigateur dans un environnement d&rsquo;hébergement statique (Static Hosting) tel que GitHub Pages, où la logique côté serveur ne peut pas être modifiée.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>Web</category></item><item><title>Construire un blog multilingue en 8 langues avec Hugo</title><link>https://zc142365.github.io/fr/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Construire un blog multilingue en 8 langues avec Hugo</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="aperçu">
+<a class="header-anchor" href="#aper%c3%a7u"></a>
+Aperçu
+</h2><p>Suite à l&rsquo;analyse du trafic mondial, une augmentation des utilisateurs provenant de divers pays a été constatée, rendant nécessaire la mise en place d&rsquo;un environnement multilingue (Multilingual) dépassant le simple blog monolingue. Dans cet article, nous détaillons le processus technique de construction d&rsquo;un blog multilingue prenant en charge un total de 8 langues, dont le coréen, l&rsquo;anglais, le japonais, le chinois, le français, l&rsquo;espagnol, le russe et l&rsquo;arabe, en utilisant le générateur de sites statiques (Static Site Generator, SSG) Hugo.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>Web</category></item><item><title>Internationalisation par pays avec JavaScript</title><link>https://zc142365.github.io/fr/post/2023-09-20-languageization-for-each-country-with-javascript/</link><pubDate>Wed, 20 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2023-09-20-languageization-for-each-country-with-javascript/</guid><description>
+<![CDATA[<h1>Internationalisation par pays avec JavaScript</h1><p>Auteur : JongSim()</p>
+        
+          Ajout d&rsquo;une fonctionnalité de traduction multilingue avec JavaScript
+        
+        <hr><p>Publié le 2023-09-20 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2023-09-20</p>]]></description><category>Blog</category></item></channel></rss>

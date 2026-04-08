@@ -1,5 +1,5 @@
 ---
-title: "VRM et la stack technique VTuber : implémenter un avatar 3D sur le Web"
+title: "Stack technologique VRM et VTuber : implémenter des avatars 3D sur le Web"
 date: 2026-04-08T14:39:58+09:00
 draft: false
 tags:
@@ -13,13 +13,20 @@ categories:
   - 3D
 ---
 
-# Construire une stack technique pour avatars VRM et VTuber basés sur le Web
+## Aperçu
 
-La technologie VTuber est en pleine effervescence ces derniers temps. Au-delà de la simple utilisation de logiciels de streaming, j'ai eu envie de construire moi-même un système capable de rendre un avatar et d'interagir avec lui en combinant des technologies Web et de l'IA. J'ai donc progressivement assemblé une stack technique pour faire tourner des modèles VRM sur le Web et les animer comme de véritables personnages vivants grâce à l'IA.
+Récemment, la technologie VTuber a dépassé le simple usage de logiciels de streaming pour s'étendre vers des systèmes interactifs combinant le rendu en temps réel basé sur les technologies Web et l'intelligence artificielle (AI). Cet article analyse la stack technologique permettant de construire des personnages virtuels intelligents en implémentant des avatars 3D dans un environnement de navigateur Web basés sur le format VRM, tout en intégrant des Large Language Models (LLM) et des technologies de synthèse vocale (TTS).
 
-La première étape a été de comprendre le format VRM. Créé par Pixiv, le format VRM est un standard pour les avatars 3D, et je pense que c'est un coup de génie. Auparavant, l'utilisation de modèles 3D dépendait souvent de logiciels spécifiques, mais grâce au VRM, un standard commun est apparu, utilisable sur le Web et diverses plateformes. Cela m'a permis de passer librement d'un viewer Web à une application de bureau avec un seul et même modèle.
+## Comprendre le format standard VRM
 
-Pour implémenter la 3D sur le Web, mon premier réflexe a été Three.js. C'est la référence absolue de la 3D Web, avec une documentation abondante et un écosystème de bibliothèques très solide. Cependant, charger simplement un modèle VRM ne suffisait pas. La bibliothèque `@pixiv/three-vrm` était indispensable pour gérer correctement les expressions faciales et la structure des bones (os) propres au format VRM. En suivant les recommandations de la documentation officielle, j'ai chargé le modèle en enregistrant le `VRMLoaderPlugin` dans le `GLTFLoader`.
+La clé de l'implémentation d'avatars 3D réside dans l'utilisation du format VRM (Virtual Reality Model). VRM est un format standard pour les avatars 3D établi par Pixiv, offrant une interopérabilité qui ne dépend pas d'un logiciel spécifique. Il résout le problème de la fragmentation des données de modèles 3D par plateforme et permet d'utiliser les mêmes données de modèle de manière cohérente dans divers environnements tels que les visionneuses Web, les applications de bureau et les plateformes de métavers.
+
+## Architecture de rendu 3D basée sur le Web
+
+### Three.js et @pixiv/three-vrm
+Pour implémenter des graphismes 3D dans un environnement Web, nous utilisons la bibliothèque Three.js basée sur WebGL (Web Graphics Library). Cependant, un chargeur GLTF (GL Transmission Format) classique ne suffit pas pour contrôler la structure de données spécifique des modèles VRM. Pour contrôler la structure des bones du modèle VRM, accéder aux données d'expressions (Expression) et effectuer des déformations de mesh, la bibliothèque `@pixiv/three-vrm` est indispensable.
+
+Lors du chargement du modèle, il est nécessaire de configurer un parser capable d'interpréter les données VRM en enregistrant un `VRMLoaderPlugin` dans le `GLTFLoader`.
 
 ```javascript
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -27,7 +34,7 @@ import { VRMLoaderPlugin } from '@pixiv/three-vrm/lib/loaders/GLTFLoaderVRMPlugi
 
 const loader = new GLTFLoader();
 
-// On enregistre le VRMLoaderPlugin pour permettre l'interprétation des données VRM
+// Enregistrement du VRMLoaderPlugin pour définir le processus d'interprétation des données VRM
 loader.register((parser) => {
   return new VRMLoaderPlugin(parser);
 });
@@ -35,24 +42,55 @@ loader.register((parser) => {
 loader.load(
   'path/to/model.vrm',
   (gltf) => {
+    // Accès à l'objet VRM chargé via gltf.userData
     const vrm = gltf.userData.vrm;
-    // Une fois le modèle chargé, on l'ajoute à la scène
+    
+    // Ajout du modèle à la scène (Scene)
     scene.add(vrm.scene);
+    
+    /**
+     * Exemple d'E/S
+     * Input: 'path/to/model.vrm' (chemin du fichier VRM)
+     * Output: vrm object (objet permettant de contrôler Expression, Bone, BlendShape)
+     */
     console.log('VRM model loaded:', vrm);
   },
-  (progress) => console.log('Loading progress:', progress),
-  (error) => console.error('An error happened:', error)
+  (progress) => {
+    console.log(`Loading progress: ${progress.loaded / progress.total * 100}%`);
+  },
+  (error) => {
+    console.error('An error occurred during loading:', error);
+  }
 );
 ```
 
-Une fois que j'ai réussi à afficher le modèle avec Three.js, j'ai voulu tester l'implémentation d'un viewer avec Babylon.js. Il était intéressant de comparer les deux, car les méthodes de rendu et de calcul physique diffèrent selon le moteur. Babylon.js donne une impression plus proche d'un moteur de jeu, ce qui est un avantage certain lors de la configuration de scènes complexes.
+### Comparaison des moteurs avec Babylon.js
+En plus de Three.js, une implémentation via Babylon.js est possible. Babylon.js possède une nature plus proche d'un moteur de jeu (Game Engine) que Three.js, offrant des fonctionnalités optimisées pour les calculs physiques (Physics Engine) et la configuration de scènes complexes. Il est crucial de choisir le moteur adapté aux spécifications de votre projet en tenant compte des différences entre leurs pipelines de rendu et leurs méthodes de gestion des ressources.
 
-Un modèle qui reste immobile manque forcément de vie. J'ai donc consacré beaucoup d'efforts à l'implémentation des animations. Au lieu de simplement jouer des mouvements, j'ai utilisé le format VRMA (VRM Animation). L'avantage majeur du VRMA est qu'il stocke les données d'animation séparément, permettant de les gérer indépendamment du fichier du modèle. Pour que le personnage puisse saluer, sourire ou danser de manière fluide selon la situation, j'ai préparé une dizaine d'animations prédéfinies ; c'est l'étape qui a demandé le plus de travail sur l'ensemble du projet.
+## Implémentation de l'animation et de l'interaction
 
-La touche finale du projet a été l'intégration d'Open-LLM-VTuber. L'objectif était de dépasser le simple avatar visuel pour créer un "personnage virtuel" capable de dialoguer avec l'utilisateur. J'ai utilisé un LLM (Large Language Model) pour créer le "cerveau" du personnage, et le TTS (Text-to-Speech) pour lui donner une "voix". En y ajoutant la synchronisation labiale (Lip-sync) des données VRM, j'ai fait en sorte que la bouche de l'avatar bouge en temps réel au rythme de la parole de l'IA. L'expérience de voir le cerveau, la voix et le corps connectés en un seul être a été véritablement exaltante.
+### Gestion de l'animation avec VRMA
+Pour l'implémentation des mouvements du personnage, nous appliquons le format VRMA (VRM Animation). VRMA est une norme qui sépare les données d'animation du fichier du modèle, offrant la flexibilité de remplacer uniquement les données d'animation sans modifier le modèle. Dans ce système, nous avons construit 11 types d'animations prédéfinies (salutation, rire, danse, etc.) pour réaliser des transitions (Transition) de mouvements naturelles selon la situation.
 
-Bien que tout ait été implémenté avec des technologies Web, la réflexion sur l'expérience utilisateur m'a conduit à conclure qu'une application indépendante serait préférable à un simple onglet de navigateur. J'ai donc utilisé Electron pour packager le tout sous forme d'application de bureau. Cela permet de conserver toute la stack technique Web tout en offrant à l'utilisateur une expérience d'installation et d'exécution similaire à celle d'un logiciel de streaming classique.
+### Intégration de l'IA : Architecture Open-LLM-VTuber
+Pour implémenter un personnage intelligent dépassant le simple rendu, nous combinons la stack technologique suivante :
 
-Enfin, j'ai effectué une comparaison pour ceux qui hésiteraient entre Live2D et VRM. Live2D excelle par son esthétique 2D unique et la précision de ses expressions faciales, ce qui en fait le meilleur choix pour un style animation. En revanche, comme VRM est un modèle 3D, il offre l'avantage écrasant d'une liberté totale de mouvement de caméra et d'une mise en scène spatiale. Pour l'optimisation des ressources et l'évolutivité dans un environnement Web, j'ai trouvé que VRM était bien plus avantageux.
+1.  **Le Cerveau (Brain) :** Utilise un LLM (Large Language Model) pour interpréter les questions de l'utilisateur et générer des réponses conformes à la personnalité du personnage.
+2.  **La Voix (Voice) :** Convertit le texte généré en données vocales via un moteur TTS (Text-to-Speech).
+3.  **Le Corps (Body) :** Synchronise en temps réel les données de sortie audio du TTS avec les données de mouvement des lèvres (Lip-sync) du VRM, afin que la bouche de l'avatar bouge en accord avec la sortie vocale.
 
-En conclusion, ce projet m'a permis de confirmer qu'il est tout à fait possible de construire un système VTuber puissant et immersif en utilisant uniquement des technologies Web. Je souhaite désormais faire évoluer cette stack pour créer des avatars encore plus intelligents.
+## Déploiement et optimisation
+
+Bien qu'il s'agisse d'un système basé sur des technologies Web, nous utilisons Electron pour le packager en tant qu'application de bureau afin d'assurer le confort de l'utilisateur et un environnement d'exécution indépendant. Cela permet de surmonter les contraintes du navigateur et d'offrir une expérience utilisateur (UX) similaire aux logiciels de streaming classiques.
+
+### Comparaison technique : Live2D vs VRM
+| Critère de comparaison | Live2D | VRM (3D) |
+| :--- | :--- | :--- |
+| **Dimension** | 2D (accent sur l'esthétique plane) | 3D (accent sur la sensation d'espace) |
+| **Mouvement de caméra** | Limité (déplacement sur l'axe Z impossible) | Libre (rendu multi-angle possible) |
+| **Extensibilité** | Nécessite des dessins 2D sophistiqués | Réutilisation d'assets 3D et effets physiques faciles |
+| **Optimisation Web** | Avantageux pour la légèreté des ressources | Nécessite un rendu haute performance via WebGL |
+
+## Conclusion
+
+En combinant une stack technologique Web (Three.js, VRM, LLM, Electron), il est possible de construire un système de personnages virtuels hautement immersif, même dans un environnement de navigateur. Le format VRM augmente l'efficacité du développement grâce à la standardisation des modèles 3D, tandis que la combinaison avec les technologies d'IA fait évoluer l'avatar d'un simple objet visuel vers un agent d'interaction actif.

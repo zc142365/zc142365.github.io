@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tor on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/tor/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:13 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/tor/index.xml" rel="self" type="application/rss+xml"/><item><title>من زحف الويب إلى أتمتة الأمن</title><link>https://zc142365.github.io/ar/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>من زحف الويب إلى أتمتة الأمن</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>تستعرض هذه المقالة عملية بناء خط أنابيب أتمتة (Automation Pipeline) يبدأ من جمع بيانات الويب البسيطة (Web Scraping)، مروراً بأتمتة المتصفح (Browser Automation)، وتجنب حظر الـ IP باستخدام الشبكات المجهولة، وصولاً إلى فحص الثغرات الأمنية والتحليل المدعوم بالذكاء الاصطناعي بناءً على بروتوكول MCP (Model Context Protocol). نركز في الشرح على البنية الهندسية التي تسمح بتوسيع الأدوات التي كانت مجرد سكربتات بسيطة لتصبح نظام أتمتة أمنياً متكاملاً.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Security</category></item></channel></rss>

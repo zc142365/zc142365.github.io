@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MCP on JongSim's Blog</title><link>https://zc142365.github.io/ja/tags/mcp/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ja</language><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ja/tags/mcp/index.xml" rel="self" type="application/rss+xml"/><item><title>UnityとAIを組み合わせた3DアクションRPG開発記</title><link>https://zc142365.github.io/ja/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>UnityとAIを組み合わせた3DアクションRPG開発記</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>本プロジェクト「ElementalHunters」は、Unity 2022.3 LTSバージョンをベースに開発された3DアクションRPG（Role-Playing Game）です。元素間の相互作用をコアメカニズムとし、プロシージャル生成（Procedural Generation）技術とAIベースのワークフロー（Workflow）を組み合わせることで、開発効率の最大化を目指しました。特に、Model Context Protocol (MCP) を活用してUnityエディタの操作を自動化する、新しい開発プロセスの実験を行いました。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>GameDev</category></item><item><title>MCPでAIエージェントのエコシステムを構築する</title><link>https://zc142365.github.io/ja/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>MCPでAIエージェントのエコシステムを構築する</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>AIエージェント（AI Agent）の性能は、単に言語モデル（LLM）の推論能力だけに依存するものではありません。エージェントが外部環境と相互作用しながら実質的なタスクを遂行するためには、ファイルシステムへのアクセス、コード実行、ウェブブラウジングなど、多様なツール（Tool）との連携が不可欠です。従来の方法では、サービスごとに個別のAPIインターフェースを設計してエージェントに接続するという手間がありましたが、Anthropicが発表したMCP（Model Context Protocol）を通じて、これらの問題を標準化された方法で解決できるようになりました。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>AI/ML</category></item></channel></rss>

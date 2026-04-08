@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blog on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/blog/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/blog/index.xml" rel="self" type="application/rss+xml"/><item><title>Implementing utterances: A GitHub Issues-based Blog Comment System</title><link>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementing utterances: A GitHub Issues-based Blog Comment System</h1><p>Author: JongSim()</p>
+        
+          <h2 id="implementing-the-utterances-comment-system-on-a-hugo-blog">
+<a class="header-anchor" href="#implementing-the-utterances-comment-system-on-a-hugo-blog"></a>
+Implementing the utterances Comment System on a Hugo Blog
+</h2><p>When running a blog with Hugo, there comes a point where you start feeling a certain sense of thirst. After finishing a post, you find yourself wondering, &ldquo;Is this content correct?&rdquo; or &ldquo;What do others think?&rdquo; But without a comment feature, it feels more like a private diary where you&rsquo;re just talking to yourself. However, I didn&rsquo;t want to compromise the &ldquo;lightweight&rdquo; nature of a Static Site Generator (SSG) by adding a heavy comment system.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Building an 8-Language Multilingual Blog with Hugo</title><link>https://zc142365.github.io/en/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Building an 8-Language Multilingual Blog with Hugo</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>As global traffic analysis revealed influxes from various countries, the need to move beyond a single-language blog and build a multilingual support environment became apparent. In this post, I describe the technical process of building a multilingual blog supporting a total of eight languages—including Korean, English, Japanese, Chinese, French, Spanish, Russian, and Arabic—using the Static Site Generator (SSG) Hugo.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Add comment function (Giscus) to blog</title><link>https://zc142365.github.io/en/post/2023-10-04-add-comment-function-giscus-to-blog/</link><pubDate>Wed, 04 Oct 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-10-04-add-comment-function-giscus-to-blog/</guid><description>
+<![CDATA[<h1>Add comment function (Giscus) to blog</h1><p>Author: JongSim()</p>
+        
+          Adding Giscus comment functionality to a blog
+        
+        <hr><p>Published on 2023-10-04 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-10-04</p>]]></description><category>Blog</category></item><item><title>Languageization for each country with JavaScript</title><link>https://zc142365.github.io/en/post/2023-09-20-languageization-for-each-country-with-javascript/</link><pubDate>Wed, 20 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-09-20-languageization-for-each-country-with-javascript/</guid><description>
+<![CDATA[<h1>Languageization for each country with JavaScript</h1><p>Author: JongSim()</p>
+        
+          Adding multi-language translation functionality with JavaScript
+        
+        <hr><p>Published on 2023-09-20 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-09-20</p>]]></description><category>Blog</category></item><item><title>How I Created a Blog</title><link>https://zc142365.github.io/en/post/2023-09-01-how-i-created-a-blog/</link><pubDate>Fri, 01 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-09-01-how-i-created-a-blog/</guid><description>
+<![CDATA[<h1>How I Created a Blog</h1><p>Author: JongSim()</p>
+        
+          From choosing the Hexo framework to theme configuration
+        
+        <hr><p>Published on 2023-09-01 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-09-01</p>]]></description><category>Blog</category></item><item><title>Reasons for writing a development blog</title><link>https://zc142365.github.io/en/post/2023-08-31-reasons-for-writing-a-development-blog/</link><pubDate>Thu, 31 Aug 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-08-31-reasons-for-writing-a-development-blog/</guid><description>
+<![CDATA[<h1>Reasons for writing a development blog</h1><p>Author: JongSim()</p>
+        
+          Why I started writing a development blog — My experiences and resolutions as a junior developer
+        
+        <hr><p>Published on 2023-08-31 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-08-31</p>]]></description><category>General</category></item><item><title>Add blog banner and avatar</title><link>https://zc142365.github.io/en/post/2023-08-30-images-add/</link><pubDate>Wed, 30 Aug 2023 12:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-08-30-images-add/</guid><description>
+<![CDATA[<h1>Add blog banner and avatar</h1><p>Author: JongSim()</p>
+        
+          Adding banner and avatar images to the blog
+        
+        <hr><p>Published on 2023-08-30 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-08-30</p>]]></description><category>General</category></item><item><title>Launching My First Blog</title><link>https://zc142365.github.io/en/post/2023-08-30-opening-the-first-blog/</link><pubDate>Wed, 30 Aug 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-08-30-opening-the-first-blog/</guid><description>
+<![CDATA[<h1>Launching My First Blog</h1><p>Author: JongSim()</p>
+        
+          Welcome to my blog — built with the Hexo framework and the Saica.go theme
+        
+        <hr><p>Published on 2023-08-30 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-08-30</p>]]></description><category>General</category></item></channel></rss>

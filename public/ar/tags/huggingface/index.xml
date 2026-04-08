@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>HuggingFace on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/huggingface/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/huggingface/index.xml" rel="self" type="application/rss+xml"/><item><title>ملخص شامل لنماذج ومجموعات بيانات HuggingFace الخاصة بي</title><link>https://zc142365.github.io/ar/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>ملخص شامل لنماذج ومجموعات بيانات HuggingFace الخاصة بي</h1><p>الكاتب: JongSim()</p>
+        
+          <h1 id="من-تقنيات-quantization-للنماذج-اللغوية-الكبيرة-إلى-تقطير-البيانات-أرشيف-نماذج-ومجموعات-بيانات-huggingface">
+<a class="header-anchor" href="#%d9%85%d9%86-%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa-quantization-%d9%84%d9%84%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d8%a7%d9%84%d9%84%d8%ba%d9%88%d9%8a%d8%a9-%d8%a7%d9%84%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d8%a5%d9%84%d9%89-%d8%aa%d9%82%d8%b7%d9%8a%d8%b1-%d8%a7%d9%84%d8%a8%d9%8a%d8%a7%d9%86%d8%a7%d8%aa-%d8%a3%d8%b1%d8%b4%d9%8a%d9%81-%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%88%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a7%d8%aa-%d8%a8%d9%8a%d8%a7%d9%86%d8%a7%d8%aa-huggingface"></a>
+من تقنيات Quantization للنماذج اللغوية الكبيرة إلى تقطير البيانات: أرشيف نماذج ومجموعات بيانات HuggingFace
+</h1><p>في هذه المدونة التقنية، سنقوم بتلخيص الأهداف التقنية لبناء نماذج اللغة الكبيرة (Large Language Model, LLM) ومجموعات البيانات المختلفة المرفوعة على حساب HuggingFace (<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>)، بالإضافة إلى استراتيجيات Quantization وعمليات تقطير البيانات (Distillation).</p>
+<h2 id="1-تشكيلة-النماذج-وخصائص-البنية-architecture">
+<a class="header-anchor" href="#1-%d8%aa%d8%b4%d9%83%d9%8a%d9%84%d8%a9-%d8%a7%d9%84%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%88%d8%ae%d8%b5%d8%a7%d8%a6%d8%b5-%d8%a7%d9%84%d8%a8%d9%86%d9%8a%d8%a9-architecture"></a>
+1. تشكيلة النماذج وخصائص البنية (Architecture)
+</h2><p>تنقسم النماذج المرفوعة بشكل أساسي إلى نماذج تعتمد على Llama 3 وسلسلة Qwen. كل نموذج يمتلك أوزانًا (Weights) محسنة لأغراض محددة.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>كمية نماذج LLM ومشاركة مجموعات البيانات على HuggingFace</title><link>https://zc142365.github.io/ar/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>كمية نماذج LLM ومشاركة مجموعات البيانات على HuggingFace</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مع زيادة عدد معاملات (parameters) النماذج اللغوية الكبيرة (Large Language Model, LLM)، تزداد مشكلة استهلاك ذاكرة الفيديو (Video RAM, VRAM) عند إجراء الاستدلال (inference) في البيئات المحلية. ولحل هذه المشكلة، أصبحت تقنية الكمية (Quantization)، التي تقوم بضغط أوزان النموذج إلى بتات (Bits) أقل، ضرورة ملحة. في هذا المقال، سنشرح عملية بناء 13 نموذجاً مكمماً و8 مجموعات بيانات تدريبية تم نشرها على HuggingFace، بالإضافة إلى الخصائص التقنية لكل تنسيق كمية.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

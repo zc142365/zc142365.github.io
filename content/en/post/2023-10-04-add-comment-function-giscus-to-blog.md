@@ -10,7 +10,7 @@ summary: "Adding Giscus comment functionality to a blog"
 # How to add Giscus comment function
 
 1. Create a repository to store comments on github
-2. Read the explanation on the Gitcus page, configure it, then copy the script and use it in html or ejs.  
+2. Read the explanation on the Giscus page, configure it, then copy the script and use it in html or ejs.  
    - Giscus Page : <https://giscus.app/>
 
 * Will be written in more detail later

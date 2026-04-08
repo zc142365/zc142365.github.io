@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>FastAPI on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/fastapi/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:36:59 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/fastapi/index.xml" rel="self" type="application/rss+xml"/><item><title>بناء نظام بيئي لوكلاء الذكاء الاصطناعي باستخدام MCP</title><link>https://zc142365.github.io/ar/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>بناء نظام بيئي لوكلاء الذكاء الاصطناعي باستخدام MCP</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>لا تعتمد أداء وكلاء الذكاء الاصطناعي (AI Agent) فقط على قدرات الاستدلال للنماذج اللغوية الكبيرة (LLM). لكي يتمكن الوكيل من التفاعل مع البيئة الخارجية وتنفيذ مهام فعلية، فإنه من الضروري الربط مع أدوات (Tool) متنوعة مثل الوصول إلى نظام الملفات، تنفيذ الكود، وتصفح الويب. كانت الطرق التقليدية تتطلب تصميم واجهة API منفصلة لكل خدمة وربطها بالوكيل، مما يسبب عبئاً كبيراً، ولكن من خلال MCP (Model Context Protocol) الذي أعلنته Anthropic، أصبح من الممكن حل هذه المشكلة بطريقة معيارية.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

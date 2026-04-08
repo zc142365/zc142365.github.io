@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Dataset on JongSim's Blog</title><link>https://zc142365.github.io/fr/tags/dataset/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>fr</language><copyright>Sauf indication contraire, tous les articles de ce blog sont sous licence BY-NC-SA. Veuillez citer la source !</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/fr/tags/dataset/index.xml" rel="self" type="application/rss+xml"/><item><title>Récapitulatif de mes modèles et datasets HuggingFace</title><link>https://zc142365.github.io/fr/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>Récapitulatif de mes modèles et datasets HuggingFace</h1><p>Auteur : JongSim()</p>
+        
+          <h1 id="de-la-quantification-de-llm-à-la-distillation-de-données--archives-de-modèles-et-datasets-huggingface">
+<a class="header-anchor" href="#de-la-quantification-de-llm-%c3%a0-la-distillation-de-donn%c3%a9es--archives-de-mod%c3%a8les-et-datasets-huggingface"></a>
+De la quantification de LLM à la distillation de données : Archives de modèles et datasets HuggingFace
+</h1><p>Ce blog technique présente de manière structurée les objectifs de construction, les stratégies de Quantization et les processus de distillation de données pour les divers Large Language Models (LLM) et datasets téléchargés sur le compte HuggingFace (<a href="https://huggingface.co/Jongsim%29">https://huggingface.co/Jongsim)</a>.</p>
+<h2 id="1-line-up-de-modèles-et-caractéristiques-darchitecture">
+<a class="header-anchor" href="#1-line-up-de-mod%c3%a8les-et-caract%c3%a9ristiques-darchitecture"></a>
+1. Line-up de modèles et caractéristiques d&rsquo;architecture
+</h2><p>Les modèles téléchargés se divisent principalement en modèles basés sur Llama 3 et en la série Qwen. Chaque modèle possède des Weights optimisés pour des objectifs spécifiques.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>Quantification de modèles LLM et partage de datasets sur HuggingFace</title><link>https://zc142365.github.io/fr/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/fr/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Quantification de modèles LLM et partage de datasets sur HuggingFace</h1><p>Auteur : JongSim()</p>
+        
+          <h2 id="présentation">
+<a class="header-anchor" href="#pr%c3%a9sentation"></a>
+Présentation
+</h2><p>À mesure que le nombre de paramètres des Large Language Models (LLM) augmente, le problème de l&rsquo;occupation de la mémoire vidéo (VRAM) pour l&rsquo;inférence en environnement local s&rsquo;intensifie. Pour y remédier, la technique de Quantization, qui consiste à compresser les poids du modèle vers un nombre de bits plus faible, devient indispensable. Cet article présente le processus de construction de 13 modèles quantifiés et de 8 datasets d&rsquo;entraînement déployés sur HuggingFace, ainsi que les caractéristiques techniques de chaque format de quantification.</p>
+        
+        <hr><p>Publié le 2026-04-08 dans <a href='https://zc142365.github.io/'>JongSim's Blog</a>, dernière modification 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

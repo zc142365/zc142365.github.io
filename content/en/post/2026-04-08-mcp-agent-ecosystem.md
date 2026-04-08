@@ -12,32 +12,65 @@ categories:
   - AI/ML
 ---
 
-Lately, while working on building AI agents, the biggest headache has been the issue of how to attach "tools." For an agent to be truly smart, it shouldn't just be good at talking; it needs to be able to actually read files, execute code, and browse the web. However, the process of implementing each of these functions as an API and handing them over to the agent was incredibly tedious. Then Anthropic released MCP (Model Context Protocol), and I realized this could be a complete game-changer as a standardized protocol.
+## Overview
 
-Simply put, MCP is an attempt to unify the communication standards between AI models and external data sources or tools. In the past, you had to design a new interface for every single service, but with MCP, it feels like plugging in a USB port—you just connect it according to the standard, and it works immediately.
+The performance of an AI Agent does not rely solely on the reasoning capabilities of the Large Language Model (LLM). For an agent to interact with the external environment and perform practical tasks, integration with various tools—such as file system access, code execution, and web browsing—is essential. Previously, the conventional approach required designing individual API interfaces for each service and connecting them to the agent, which was cumbersome. However, with the introduction of MCP (Model Context Protocol) by Anthropic, these issues can now be resolved in a standardized manner.
 
-I actually tried building an agent ecosystem based on this protocol, and the scale grew much larger than I expected. As I connected various MCP servers like Git, Docker, file systems, browsers, and Shell one by one, I eventually ended up operating over 17 MCP servers. As a result, the number of tools available to a single agent reached over 117.
+MCP is a standard protocol that unifies communication specifications between AI models, external data sources, and tools. It functions similarly to a USB (Universal Serial Bus) port for hardware, providing an environment where agent capabilities can be expanded immediately simply by connecting a compliant server.
 
-However, having too many tools created a new problem. You can't just throw information about hundreds of tools into a prompt all at once, or the context window will fill up instantly, and the model will start getting confused about which tool to use. To solve this, I developed a method called ScaleMCP.
+## Architecture and Scalability
 
-ScaleMCP introduces the concept of RAG (Retrieval-Augmented Generation) into the tool selection process. When a user's question comes in, the system analyzes the intent and first identifies which tool is most needed for the current situation among the vast array of tools. Since relying solely on Semantic Search (which only considers semantic similarity) occasionally led to picking the wrong tool, I applied a hybrid approach by mixing in about 30% Keyword Search. By combining them at a ratio of 70% semantic and 30% keyword, I saw a noticeable increase in accuracy, no matter how many tools were available.
+In this project, we built an agent ecosystem by integrating various MCP servers, including Git, Docker, File System, Browser, and Shell, based on MCP. As a result, we successfully operated a total of 17 MCP servers, expanding the number of tools available to the agent to over 117.
 
-Choosing the LLM that acts as the agent's "brain" is also crucial. If you become too dependent on a specific model, it becomes very difficult to switch when a better-performing model is released later. To prevent this, I used LiteLLM to abstract the backend. This allowed me to switch from OpenAI to local models like Ollama or llama.cpp seamlessly without changing a single line of code, which massively improved development efficiency.
+To address the "Context Window Saturation" and "Tool Selection Error" problems that arise as the number of tools grows rapidly, we designed the following hierarchical structure:
 
-As you can see in the official LiteLLM documentation, it is incredibly convenient because the calling method remains almost identical; you just change the model name.
+1.  **Protocol Layer**: Standardized connection of tools and data sources via MCP.
+2.  **Retrieval Layer (ScaleMCP)**: Dynamic tool selection based on hybrid search.
+3.  **Abstraction Layer (LiteLLM)**: Provides a model provider-independent interface.
+4.  **Memory Layer (mem0 & ChromaDB)**: Long-term memory storage to maintain user context.
+5.  **Service Layer (FastAPI)**: Provides an OpenAI-compatible API server.
+
+## Core Implementation
+
+### 1. ScaleMCP: Hybrid Search-Based Tool Selection
+
+When the number of tools becomes massive, it becomes impossible to include the specifications of every tool in the prompt. To solve this, we implemented ScaleMCP, which introduces the concept of RAG (Retrieval-Augmented Generation) into the tool selection process.
+
+Simple semantic search relies only on semantic similarity, which can lead to missing tools that contain specific keywords. To complement this, we applied a hybrid search method that combines 70% semantic search with 30% keyword search. This allowed us to maintain stable search accuracy even as the number of tools increased.
+
+### 2. Model Abstraction using LiteLLM
+
+To escape dependency on specific models, we abstracted the backend using LiteLLM. This provides the flexibility to switch between various model engines, such as OpenAI, Ollama, and llama.cpp, without modifying the code.
 
 ```python
 from litellm import completion
 
-# You can switch from OpenAI to Ollama just by changing the model name
+# You can instantly switch from OpenAI to a local Ollama environment 
+# just by changing the model name
+# input: {"content": "Hello?", "role": "user"}
+# output: LLM response object (OpenAI compliant)
 response = completion(
     model="ollama/llama3", 
     messages=[{"content": "Hello?", "role": "user"}]
 )
 ```
 
-For an agent to be truly intelligent, "memory" is essential. It shouldn't just remember the flow of a conversation; it needs to be able to store user preferences and the context of past tasks over the long term. To solve this, I built a long-term memory system by combining mem0 and ChromaDB. The system extracts characteristic information about the user, stores it in the vector database ChromaDB, and retrieves it whenever needed. I was genuinely impressed when the agent could immediately understand a prompt like, "About that project I mentioned last time..."
+### 3. Long-term Memory System
 
-Finally, to turn this agent system into an actual service, I used FastAPI. Instead of just using it internally, I built it as an OpenAI-compatible API server so that other apps or frontends could easily call it. Since it follows the OpenAI API specification, a huge advantage was that I could use various existing LLM libraries without any modifications.
+To ensure agent continuity, we built a memory system combining mem0 and ChromaDB. The system extracts user conversation context and characteristic information, stores it in the vector database ChromaDB, and reconstructs the relevant context to inject into the prompt during queries. This enables personalized responses that reflect past task history and user preferences.
 
-Ultimately, building an AI agent ecosystem seems to be a battle of how you design the integration of tools, memory, and the flexible transition between models, going beyond just using a model well. With the emergence of a standard like MCP, I could personally feel that this process is becoming much more systematic than before.
+## Performance and Results
+
+The built system was deployed as an OpenAI-compatible API server based on FastAPI. By adhering to the OpenAI API specification, we secured compatibility that allows for immediate integration with various existing LLM libraries and frameworks without modification.
+
+| Category | Applied Technology | Key Role |
+| :--- | :--- | :--- |
+| **Protocol** | MCP | Standardizing tool and data connections |
+| **Search** | Hybrid (Semantic 70% + Keyword 30%) | Optimizing tool selection accuracy |
+| **Model Interface** | LiteLLM | Ensuring model switching flexibility |
+| **Memory** | mem0 + ChromaDB | Storing user context and long-term memory |
+| **Serving** | FastAPI | Providing OpenAI-compatible API |
+
+## Conclusion
+
+The key to building an AI agent ecosystem lies beyond the performance of the model; it depends on how you design the flexible transition (Model Agnostic) between tools, memory, and models. The emergence of a standard protocol like MCP is transforming the way agents interact with the outside world into something more systematic and scalable.

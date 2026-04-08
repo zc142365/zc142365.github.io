@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Go on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/tags/go/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:38:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/tags/go/index.xml" rel="self" type="application/rss+xml"/><item><title>使用 Hugo 构建支持 8 种语言的多语言博客</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>使用 Hugo 构建支持 8 种语言的多语言博客</h1><p>作者：JongSim（）</p>
+        
+          <h2 id="概述">
+<a class="header-anchor" href="#%e6%a6%82%e8%bf%b0"></a>
+概述
+</h2><p>根据全球流量分析结果，发现有来自不同国家的访客流入，因此需要构建超越单一语言基础的多语言 (Multilingual) 支持环境。本文将详细描述利用静态网站生成器 (Static Site Generator, SSG) Hugo 构建支持韩语、英语、日语、中文、法语、西班牙语、俄语、阿拉伯语共 8 种语言的多语言博客的技术过程。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

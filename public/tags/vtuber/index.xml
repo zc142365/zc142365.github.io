@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>VTuber on JongSim's Blog</title><link>https://zc142365.github.io/tags/vtuber/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:58 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/vtuber/index.xml" rel="self" type="application/rss+xml"/><item><title>VRM과 VTuber 기술 스택: 웹에서 3D 아바타 구현하기</title><link>https://zc142365.github.io/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM과 VTuber 기술 스택: 웹에서 3D 아바타 구현하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>최근 버튜버(VTuber) 기술은 단순한 방송용 소프트웨어 활용을 넘어, 웹 기술 기반의 실시간 렌더링과 인공지능(AI)을 결합한 상호작용 시스템으로 확장되고 있다. 본 글에서는 VRM 포맷을 기반으로 웹 브라우저 환경에서 3D 아바타를 구현하고, 대규모 언어 모델(LLM) 및 음성 합성 기술(TTS)을 통합하여 지능형 가상 캐릭터를 구축하는 기술 스택을 분석한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item></channel></rss>

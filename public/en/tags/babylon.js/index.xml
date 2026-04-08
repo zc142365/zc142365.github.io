@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Babylon.js on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/babylon.js/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:58 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/babylon.js/index.xml" rel="self" type="application/rss+xml"/><item><title>VRM and VTuber Tech Stack: Implementing 3D Avatars on the Web</title><link>https://zc142365.github.io/en/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM and VTuber Tech Stack: Implementing 3D Avatars on the Web</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>Recently, VTuber technology has expanded beyond simple broadcasting software to include interactive systems that combine web-based real-time rendering with Artificial Intelligence (AI). This post analyzes the tech stack used to implement 3D avatars in a web browser environment based on the VRM format and build intelligent virtual characters by integrating Large Language Models (LLM) and Text-to-Speech (TTS) technologies.</p>
+<h2 id="understanding-the-vrm-standard-format">
+<a class="header-anchor" href="#understanding-the-vrm-standard-format"></a>
+Understanding the VRM Standard Format
+</h2><p>The core of 3D avatar implementation lies in the utilization of the VRM (Virtual Reality Model) format. VRM is a 3D avatar standard format established by Pixiv, providing interoperability that is not dependent on specific software. It solves the problem of 3D model data being fragmented across different platforms and supports consistent use of the same model data across various environments, such as web viewers, desktop applications, and metaverse platforms.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item></channel></rss>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Comments on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/comments/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/comments/index.xml" rel="self" type="application/rss+xml"/><item><title>Implementing utterances: A GitHub Issues-based Blog Comment System</title><link>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Implementing utterances: A GitHub Issues-based Blog Comment System</h1><p>Author: JongSim()</p>
+        
+          <h2 id="implementing-the-utterances-comment-system-on-a-hugo-blog">
+<a class="header-anchor" href="#implementing-the-utterances-comment-system-on-a-hugo-blog"></a>
+Implementing the utterances Comment System on a Hugo Blog
+</h2><p>When running a blog with Hugo, there comes a point where you start feeling a certain sense of thirst. After finishing a post, you find yourself wondering, &ldquo;Is this content correct?&rdquo; or &ldquo;What do others think?&rdquo; But without a comment feature, it feels more like a private diary where you&rsquo;re just talking to yourself. However, I didn&rsquo;t want to compromise the &ldquo;lightweight&rdquo; nature of a Static Site Generator (SSG) by adding a heavy comment system.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item><item><title>Add comment function (Giscus) to blog</title><link>https://zc142365.github.io/en/post/2023-10-04-add-comment-function-giscus-to-blog/</link><pubDate>Wed, 04 Oct 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/en/post/2023-10-04-add-comment-function-giscus-to-blog/</guid><description>
+<![CDATA[<h1>Add comment function (Giscus) to blog</h1><p>Author: JongSim()</p>
+        
+          Adding Giscus comment functionality to a blog
+        
+        <hr><p>Published on 2023-10-04 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2023-10-04</p>]]></description><category>Blog</category></item></channel></rss>

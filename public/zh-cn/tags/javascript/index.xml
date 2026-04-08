@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Javascript on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/tags/javascript/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/tags/javascript/index.xml" rel="self" type="application/rss+xml"/><item><title>在 GitHub Pages 上实现基于浏览器语言的自动路由</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>在 GitHub Pages 上实现基于浏览器语言的自动路由</h1><p>作者：JongSim（）</p>
+        
+          <h2 id="概述">
+<a class="header-anchor" href="#%e6%a6%82%e8%bf%b0"></a>
+概述
+</h2><p>在运营多语言网站 (Multilingual Site) 时，为了优化用户体验 (User Experience, UX)，实现根据访问者的语言设置自动重定向 (Redirection) 到相应路径的功能至关重要。本文将介绍在无法修改服务器端逻辑的 GitHub Pages 等静态托管 (Static Hosting) 环境中，如何利用 JavaScript 和浏览器 API 实现基于客户端 (Client-side) 的自动路由技术方案。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>Web</category></item><item><title>使用 JavaScript 实现各国语言本地化</title><link>https://zc142365.github.io/zh-cn/post/2023-09-20-languageization-for-each-country-with-javascript/</link><pubDate>Wed, 20 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2023-09-20-languageization-for-each-country-with-javascript/</guid><description>
+<![CDATA[<h1>使用 JavaScript 实现各国语言本地化</h1><p>作者：JongSim（）</p>
+        
+          使用 JavaScript 添加多语言翻译功能
+        
+        <hr><p>本文2023-09-20首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2023-09-20</p>]]></description><category>Blog</category></item></channel></rss>

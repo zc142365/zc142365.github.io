@@ -12,55 +12,55 @@ categories:
   - Web
 ---
 
-## 在 GitHub Pages 多语言网站中实现基于浏览器语言的自动重定向
+## 概述
 
-在运营多语言博客时，总会遇到一个难题：“当用户访问网站时，如何才能让他们直接看到最方便的语言版本呢？”
+在运营多语言网站 (Multilingual Site) 时，为了优化用户体验 (User Experience, UX)，实现根据访问者的语言设置自动重定向 (Redirection) 到相应路径的功能至关重要。本文将介绍在无法修改服务器端逻辑的 GitHub Pages 等静态托管 (Static Hosting) 环境中，如何利用 JavaScript 和浏览器 API 实现基于客户端 (Client-side) 的自动路由技术方案。
 
-我搭建的网站是使用 Hugo 构建并部署在 GitHub Pages 上的静态网站。如果一位使用日语的用户访问我的网站根目录（`example.com/`），却突然看到韩语页面，会发生什么？即便内容再好，从用户体验（UX）的角度来看，也难免会让人感到遗憾。既然不能让所有用户都费力去寻找语言选择菜单，我决定实现一个功能：读取浏览器设置，并自动跳转到相应的语言路径（如 `/ja/` 等）。
+## 静态托管环境的限制
 
-### 无法进行服务端重定向的环境
+在一般的 Web 服务器环境（如 Nginx、Node.js 等）中，可以通过分析 HTTP 请求头 (Request Header) 中的 `Accept-Language` 值，在服务器端立即执行重定向。然而，GitHub Pages 是一种使用静态网站生成 (Static Site Generation, SSG) 方式的托管服务，无法控制服务器端的行为。
 
-通常情况下，这类功能的标准做法是在 Nginx 配置或 Node.js 等服务器环境中，通过读取请求头中的 `Accept-Language` 来进行处理。然而，GitHub Pages 本质上是一个“静态（Static）”托管服务。这意味着我们无法随心所欲地修改服务器逻辑。
+因此，我们不能采用服务器端重定向，而必须采用客户端路由方式，即通过加载到浏览器中的脚本来检测客户端环境并更改路径。
 
-最终，我只有一个选择：**在客户端（浏览器）通过 JavaScript 进行处理**。这相当于让浏览器来承担原本由服务器完成的工作。
+## 核心实现机制
 
-### 核心策略：`navigator.language` 与 `sessionStorage`
+为了解决实现自动路由时可能出现的无限重定向 (Infinite Redirection) 和忽略用户意图的问题，我们采用了以下三种策略：
 
-正如 MDN 文档中所述，通过 `navigator.language` API 可以非常轻松地获取浏览器默认使用的语言。我们只需读取该值，并将其与我支持的语言列表进行比对即可。
+### 1. 浏览器语言检测
+使用 `navigator.language` API 来识别用户的浏览器设置语言。该值包含 ISO 639-1 标准语言代码，通过对其进行解析，可以与支持的语言列表进行比对。
 
-但这里有一个需要注意的地方。如果只是简单地检测语言并进行重定向，可能会陷入“无限重定向”或“强制重定向”的问题——即当用户手动切换语言后，页面又会自动跳回原来的语言。例如，一个想看英文内容的韩语用户切换到了英文页面，但每次加载页面时都被重新定向回韩语，这会非常令人烦躁。
+### 2. 会话状态管理
+为了防止用户手动更改语言后再次触发自动重定向，我们利用了 `sessionStorage`。一旦重定向成功执行，就会在 session storage 中记录一个特定的 Flag，从而在当前会话期间控制脚本不再重复执行。
 
-因此，我决定利用 `sessionStorage`。通过留下一个标记，告诉程序“在本次会话期间已经执行过基于语言的重定向了”。这样一来，在用户关闭浏览器标签页之前，自动重定向只会触发一次。
+### 3. 执行范围优化
+如果脚本在所有页面上都执行，会产生不必要的计算开销。因此，我们使用 Hugo 模板引擎的 `.IsHome` 变量，将脚本限制为仅在访问根路径 (`/`) 时运行。
 
-### 实现过程
+## 详细实现
 
-我支持的语言共有 8 种：`ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, `ar`。我创建了一个映射表，并编写了逻辑，使其仅在浏览器语言代码与其中之一匹配时才运行。
-
-此外，这个脚本不需要在整个网站运行，而应该仅在访问根页面（首页）时执行。由于我使用的是 Hugo 模板，利用 Hugo 的内置变量 `.IsHome` 可以非常优雅地处理这个问题。这样，当用户访问其他语言页面（例如 `/en/about/`）时，不会执行多余的脚本，从性能角度来看也是一种优化。
-
-实际应用的代码如下：
+支持的语言列表共有 8 个，包括 `ko`、`en`、`ja`、`zh-cn`、`fr`、`es`、`ru`、`ar`。以下是实现该功能的 JavaScript 代码：
 
 ```html
 {{ if .IsHome }}
 <script>
   (function() {
-    // 1. 从 sessionStorage 中确认是否已经执行过重定向
+    // 1. 检查 sessionStorage 中是否已执行过重定向
     const redirected = sessionStorage.getItem('languageRedirected');
     if (redirected) return;
 
-    // 2. 支持的语言列表映射
+    // 2. 支持的语言代码列表 (基于 ISO 639-1)
     const supportedLanguages = ['ko', 'en', 'ja', 'zh-cn', 'fr', 'es', 'ru', 'ar'];
     
-    // 3. 检测浏览器语言 (MDN: navigator.language)
+    // 3. 通过 navigator.language 获取浏览器语言信息
+    // 例如: 'ko-KR' 或 'en-US' -> 提取出 'ko' 或 'en'
     const userLang = navigator.language || navigator.userLanguage;
-    const shortLang = userLang.split('-')[0]; // 'ko-KR' -> 'ko'
+    const shortLang = userLang.split('-')[0];
 
-    // 4. 确认是否为支持的语言后进行重定向
+    // 4. 验证是否包含支持的语言并执行重定向
     if (supportedLanguages.includes(shortLang)) {
-      // 跳转到语言路径 (例如: /ja/)
+      // 跳转至对应语言路径 (例如: /ja/)
       window.location.pathname = '/' + shortLang + '/';
       
-      // 5. 记录本次会话不再进行重定向
+      // 5. 存储 Flag 以防止在当前会话中重复执行重定向
       sessionStorage.setItem('languageRedirected', 'true');
     }
   })();
@@ -68,10 +68,19 @@ categories:
 {{ end }}
 ```
 
-### 应用后的心得
+**输入输出示例 (I/O Example):**
 
-实际应用并进行测试后，结果令我相当满意。当我将浏览器语言设置为英文并访问时，可以清楚地看到它立即跳转到了 `/en/`。最重要的是，得益于 `sessionStorage`，即使从英文页面返回首页，也不会发生不必要的重复重定向。
+| 项目 | 数据值 | 备注 |
+| :--- | :--- | :--- |
+| **Input (navigator.language)** | `"ja-JP"` | 浏览器设置语言 |
+| **Input (sessionStorage)** | `null` | 无重定向记录 |
+| **Action** | `window.location.pathname = '/ja/'` | 执行路径变更 |
+| **Output (sessionStorage)** | `"languageRedirected": "true"` | 状态记录完成 |
 
-当然，这并非完美无缺。对于使用 VPN 或浏览器语言设置与实际偏好语言不符的用户来说，可能仍然会感到不便。因此我认为，在实现此功能时，务必在侧边栏或页眉处清晰地放置一个**“语言手动选择菜单 (Language Switcher)”**。自动重定向应该是“助手”，而不应该是“强制手段”。
+## 性能与注意事项
 
-虽然受到了静态网站的限制，但正因如此，这反而成了一次深入思考如何利用浏览器 API 和 `sessionStorage` 的宝贵经验。希望这篇文章能为其他想要在 GitHub Pages 上运营多语言网站的开发者提供一些帮助。
+### 性能方面
+由于该脚本仅在根页面单次执行，对页面加载性能 (Page Load Performance) 的影响微乎其微。特别是通过使用 Hugo 的条件模板，避免了不必要的 DOM (Document Object Model) 元素生成。
+
+### UX 方面
+自动重定向应仅作为提升用户便利性的辅助手段。考虑到用户可能使用 VPN 或浏览器设置与实际偏好语言不一致的情况，务必在网站的 Header 或 Sidebar 中配置明确的语言切换菜单 (Language Switcher)。设计的核心在于确保自动重定向不会侵犯用户的选择权。

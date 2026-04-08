@@ -19,14 +19,14 @@ Jekyll, hugo, hexo
 
 ### Framework de tu elección
 
-Hay muchos temas y elegí hexo porque contenía el tema que quería.
+Hay muchos temas y elegí hexo porque contenía el tema que yo quería.
 
 ## Proceso de instalación de hexo
 
 1. Instalar node.js y npm (requerido)
 
 * Dirección de descarga del instalador: <https://nodejs.org/>
-* Utilicé la versión 18.17.1 de node
+* Utilicé la versión de node 18.17.1
 
 2. Instalar otro gestor de paquetes (opcional)  
    Utilicé cmd en un entorno Windows
@@ -87,7 +87,7 @@ Hay muchos temas y elegí hexo porque contenía el tema que quería.
   | --- | --- |
   | ``` 1 2 3 4 ``` | ``` hexo new page about hexo clean hexo gen hexo server ``` |
 * Tras ejecutar el comando anterior, el despliegue se completa en localhost:4000 y la conexión es posible.  
-  Lo anterior debe realizarse después de crear un repositorio en github.  
+  Lo anterior debe hacerse después de crear un repositorio en github.  
   Si has confirmado que el servidor se ha desplegado correctamente, configúralo en \_config.yml para desplegar en github.
 
   |  |  |
@@ -100,7 +100,7 @@ Hay muchos temas y elegí hexo porque contenía el tema que quería.
   | ``` 1 ``` | ``` hexo deploy ``` |
 * Si has llegado hasta aquí, la distribución habrá sido exitosa.
 
-Si hay algo que no sepas sobre este artículo, por favor envía un correo electrónico a [zc142365@gmail.com](mailto:zc142365@gmail.com)
+Si hay algo que no entiendas de este artículo, por favor envía un correo electrónico a [zc142365@gmail.com](mailto:zc142365@gmail.com)
 
 ## Próximo post planeado
 

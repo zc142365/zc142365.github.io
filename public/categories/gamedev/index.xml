@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GameDev on JongSim's Blog</title><link>https://zc142365.github.io/categories/gamedev/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:08 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/categories/gamedev/index.xml" rel="self" type="application/rss+xml"/><item><title>Unity와 AI를 결합한 3D 액션 RPG 개발기</title><link>https://zc142365.github.io/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Unity와 AI를 결합한 3D 액션 RPG 개발기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>본 프로젝트 &lsquo;ElementalHunters&rsquo;는 Unity 2022.3 LTS 버전을 기반으로 개발된 3D 액션 RPG(Role-Playing Game)입니다. 원소 간 상호작용을 핵심 메커니즘으로 하며, 절차적 생성(Procedural Generation) 기술과 AI 기반의 워크플로우(Workflow)를 결합하여 개발 효율성을 극대화하는 것을 목표로 합니다. 특히 Model Context Protocol(MCP)을 활용하여 Unity 에디터 조작을 자동화하는 새로운 개발 프로세스를 실험하였습니다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

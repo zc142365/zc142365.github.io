@@ -12,20 +12,36 @@ categories:
   - Desktop
 ---
 
-요즘 웹 기술로 데스크톱 앱을 만드는 게 워낙 대세라 나도 이번에 Electron이랑 Vite, React를 조합해서 프로젝트를 몇 개 진행해봤어. 예전에는 Electron 환경을 구축하려면 Webpack 설정부터 프로세스 분리까지 신경 쓸 게 한두 개가 아니었는데, `electron-vite`를 써보니까 개발 환경 구축이 정말 말도 안 되게 빨라지더라고. Vite의 강력한 HMR(Hot Module Replacement)을 Electron에서도 그대로 누릴 수 있다는 게 진짜 큰 장점인 것 같아. 설정을 만지느라 시간을 허비하는 대신 바로 코드 작성에 집중할 수 있어서 좋았어.
+## 개요
 
-UI는 React랑 TypeScript를 사용해서 구현했는데, 데스크톱 앱 특유의 정교한 인터페이스를 만들려면 타입 안정성이 정말 중요하더라고. 특히 메인 프로세스와 렌더러 프로세스 사이에서 데이터를 주고받을 때 타입이 어긋나면 디버깅하기가 정말 까다롭거든. 디자인은 Chakra UI를 선택했는데, 이게 생각보다 데스크톱 앱 개발할 때 유용했어. 창 크기가 유동적으로 변하는 환경에서도 반응형 레이아웃을 잡기가 편하고, 시스템 테마에 맞춘 다크 모드 대응도 아주 깔끔하게 처리할 수 있었거든.
+웹 기술을 활용한 데스크톱 애플리케이션(Desktop Application) 개발이 보편화됨에 따라, Electron, Vite, React, TypeScript를 조합한 개발 스택의 효율성이 강조되고 있습니다. 과거 Electron 환경 구축 시 Webpack 설정 및 프로세스 분리 과정에서 발생하는 복잡도는 개발 생산성을 저해하는 요소였습니다. 그러나 `electron-vite`를 도입함으로써 Vite의 HMR(Hot Module Replacement) 기능을 Electron 환경에서도 동일하게 활용할 수 있게 되었으며, 이를 통해 개발 환경 구축 시간을 단축하고 코드 작성에 집중할 수 있는 구조를 확보할 수 있습니다.
 
-이번에 재미있었던 작업 중 하나는 브라우저 기반 AI 코딩 IDE인 `bolt.diy`를 Electron으로 감싸서 데스크톱 앱으로 만든 경험이야. 웹 브라우저에서 탭 하나를 차지하는 것보다, 독립된 앱 형태로 실행되니까 확실히 '도구'라는 느낌이 강하게 들더라고. 또 다른 프로젝트로는 `Open-LLM-VTuber`를 데스크톱 앱으로 빌드해봤어. AI VTuber를 화면 구석에 띄워놓고 작업하는 환경을 만들고 싶었는데, Electron을 사용하니까 웹 기술을 그대로 쓰면서도 데스크톱 앱의 독립성을 확보할 수 있어서 아주 만족스러웠어.
+## 아키텍처 및 개발 환경
 
-Electron 앱을 만들 때 가장 핵심이 되는 건 역시 메인 프로세스와 렌더러 프로세스의 구조를 이해하고 IPC(Inter-Process Communication)를 어떻게 활용하느냐인 것 같아. 메인 프로세스는 시스템의 권한을 가지고 있고, 렌더러 프로세스는 우리가 보는 UI를 담당하잖아. 이 둘 사이의 통신은 보안을 위해 `preload.js`를 거쳐서 이루어지는데, Electron 공식 문서에서 권장하는 방식대로 `contextBridge`를 사용하는 게 제일 안전하더라고.
+Electron은 멀티 프로세스 아키텍처(Multi-process Architecture)를 기반으로 동작합니다. 시스템 권한을 제어하고 OS 수준의 API에 접근하는 메인 프로세스(Main Process)와, 사용자 인터페이스(UI)를 렌더링하는 렌더러 프로세스(Renderer Process)로 명확히 구분됩니다.
 
-실제로 메인 프로세스에서 특정 요청을 처리하고 렌더러에서 그 결과를 받아오는 구조를 구현할 때, Electron 공식 가이드에 나온 레퍼런스 코드를 참고해서 작업했어.
+본 프로젝트에서는 다음과 같은 기술 스택을 사용하여 아키텍처를 구성하였습니다.
 
-```javascript
+* **Frontend Framework**: React
+* **Language**: TypeScript (타입 안정성 확보를 통한 프로세스 간 데이터 정합성 유지)
+* **Build Tool**: `electron-vite` (Vite 기반의 빠른 빌드 및 HMR 지원)
+* **UI Library**: Chakra UI (반응형 레이아웃 및 시스템 테마 기반 다크 모드(Dark Mode) 대응)
+
+특히 데스크톱 앱 특유의 정교한 인터페이스를 구현하기 위해 TypeScript의 엄격한 타입 체크를 적용하였습니다. 이는 메인 프로세스와 렌더러 프로세스 간에 데이터를 주고받을 때 발생할 수 있는 타입 불일치 문제를 사전에 방지하고 디버깅 비용을 절감하는 데 핵심적인 역할을 합니다.
+
+## 핵심 구현: 프로세스 간 통신(IPC)
+
+Electron 앱의 보안과 성능을 유지하기 위해서는 메인 프로세스와 렌더러 프로세스 간의 통신을 안전하게 설계해야 합니다. 보안을 위해 렌더러 프로세스에 직접적인 Node.js API를 노출하지 않고, `preload.js` 스크립트와 `contextBridge`를 사용하는 것이 권장됩니다.
+
+`ipcMain.handle`과 `ipcRenderer.invoke`를 이용한 비동기 통신 구현 방식은 다음과 같습니다.
+
+```typescript
 // main/index.ts (Main Process)
 import { ipcMain } from 'electron'
 
+/**
+ * 렌더러 프로세스의 요청을 수신하여 Electron 버전을 반환하는 핸들러를 등록합니다.
+ */
 ipcMain.handle('get-version', async () => {
   return process.versions.electron
 })
@@ -33,19 +49,49 @@ ipcMain.handle('get-version', async () => {
 // preload/index.ts (Preload Script)
 import { contextBridge, ipcRenderer } from 'electron'
 
+/**
+ * contextBridge를 사용하여 렌더러 프로세스의 window 객체에 
+ * 안전하게 격리된 API를 노출합니다.
+ */
 contextBridge.exposeInMainWorld('electronAPI', {
   getVersion: () => ipcRenderer.invoke('get-version')
 })
 
 // renderer/src/App.tsx (Renderer Process)
-const version = await window.electronAPI.getVersion()
-console.log(version)
+/**
+ * 노출된 API를 호출하여 비동기적으로 데이터를 수신합니다.
+ */
+const fetchVersion = async () => {
+  try {
+    const version = await window.electronAPI.getVersion()
+    console.log(`Electron Version: ${version}`) 
+    // Expected Output: "Electron Version: 25.0.0" (버전에 따라 상이)
+  } catch (error) {
+    console.error('Failed to fetch version:', error)
+  }
+}
+
+fetchVersion()
 ```
 
-이렇게 `ipcMain.handle`과 `ipcRenderer.invoke`를 사용하니까 비동기적으로 데이터를 주고받는 게 아주 자연스러웠어.
+이러한 구조를 통해 메인 프로세스의 시스템 권한을 렌더러 프로세스에 직접 노출하지 않으면서도, 비동기적(Asynchronous)으로 안전하게 데이터를 교환할 수 있습니다.
 
-프로젝트를 진행하면서 가장 도전적이었던 부분은 19개 이상의 다양한 LLM 프로바이더를 앱 안에서 자유롭게 교체할 수 있게 구현하는 거였어. 사용자가 OpenAI, Anthropic, Google Gemini 등 각기 다른 API를 선택해서 사용할 수 있어야 했거든. 이걸 구현할 때 각 프로바이더마다 API 규격이 다르니까, 공통된 인터페이스를 정의하고 이를 상속받는 구조로 설계하는 게 핵심이었어. 이렇게 추상화 계층을 만들어두니까 새로운 프로바이더가 추가되어도 기존의 UI나 로직을 건드리지 않고도 쉽게 확장할 수 있더라고.
+## 확장성 설계: 다중 LLM 프로바이더 통합
 
-마지막으로 모든 개발이 끝나고 나면 Windows, macOS, Linux를 아우르는 크로스 플랫폼 빌드 설정이 기다리고 있어. `electron-builder`를 사용해서 각 OS별로 실행 파일이 제대로 생성되는지 확인하는 과정이 꽤 신경 쓰였는데, 다행히 `electron-vite` 환경에서는 빌드 파이프라인이 잘 정돈되어 있어서 큰 어려움 없이 배포용 파일을 만들 수 있었어. OS마다 메뉴 바 위치나 창 제어 방식이 조금씩 다르긴 하지만, 기본적인 빌드 설정만 잘 잡아두면 크로스 플랫폼 앱을 만드는 게 생각보다 훨씬 수월하다는 걸 느꼈어.
+`bolt.diy` 및 `Open-LLM-VTuber`와 같은 AI 기반 애플리케이션 개발 시, 다양한 LLM(Large Language Model) 프로바이더를 지원하는 설계가 요구됩니다. OpenAI, Anthropic, Google Gemini 등 19개 이상의 서로 다른 프로바이더를 수용하기 위해 인터페이스(Interface) 기반의 추상화 계층을 설계하였습니다.
 
-결론적으로 Electron + Vite + React 조합은 생산성과 성능, 그리고 확장성까지 모두 잡을 수 있는 아주 매력적인 스택인 것 같아. 데스크톱 앱 개발을 고민 중이라면 이 조합을 꼭 한번 써보길 추천해.
+각 프로바이더는 서로 다른 API 규격(Specification)을 가지고 있으나, 공통된 인터페이스를 상속받아 구현함으로써 다음과 같은 이점을 확보하였습니다.
+
+1. **결합도 감소(Loose Coupling)**: UI 로직과 개별 API 호출 로직을 분리하여 유지보수성을 높입니다.
+2. **확장성(Scalability)**: 새로운 프로바이더가 추가되더라도 기존의 비즈니스 로직이나 UI 컴포넌트를 수정할 필요 없이 인터페이스 구현체만 추가하면 됩니다.
+3. **일관성(Consistency)**: 모든 프로바이더가 동일한 메서드 시그니처를 가지므로 호출부에서의 예측 가능성이 높아집니다.
+
+## 빌드 및 배포
+
+애플리케이션 개발 완료 후에는 Windows, macOS, Linux를 지원하는 크로스 플랫폼(Cross-platform) 빌드 과정이 수행됩니다. `electron-builder`를 활용하여 각 운영체제별 실행 파일(Executable)을 생성하며, `electron-vite`의 정돈된 빌드 파이프라인을 통해 배포용 패키징 과정을 자동화하였습니다.
+
+운영체제별로 상이한 메뉴 바(Menu Bar) 구성, 창 제어 방식(Window Control), 시스템 트레이(System Tray) 동작 등을 고려한 설정 최적화가 필요하며, 이를 통해 각 플랫폼에 최적화된 사용자 경험을 제공할 수 있습니다.
+
+## 마무리
+
+Electron, Vite, React, TypeScript 조합은 데스크톱 애플리케이션 개발에 있어 높은 생산성과 성능, 그리고 뛰어난 확장성을 제공합니다. 특히 `electron-vite`를 통한 개발 환경 최적화와 인터페이스 기반의 설계는 복잡한 기능을 가진 크로스 플랫폼 앱을 구축하는 데 있어 핵심적인 요소로 작용합니다.

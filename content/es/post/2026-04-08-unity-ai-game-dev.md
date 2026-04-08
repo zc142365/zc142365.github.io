@@ -1,5 +1,5 @@
 ---
-title: "Crónica de desarrollo de un RPG de acción 3D combinando Unity e IA"
+title: "Desarrollo de un RPG de acción 3D combinando Unity e IA"
 date: 2026-04-08T14:39:08+09:00
 draft: false
 tags:
@@ -12,42 +12,79 @@ categories:
   - GameDev
 ---
 
-Últimamente, he estado trabajando en un pequeño proyecto llamado 'ElementalHunters' utilizando Unity 2022.3 LTS. Mi objetivo era crear un RPG de acción 3D al estilo Genshin Impact. No fue fácil crear un juego de esta escala yo solo, pero al final fue una experiencia muy divertida. Lo que más marcó la diferencia esta vez es que no solo me limité a programar, sino que integré la IA profundamente en mi flujo de trabajo.
+## Resumen
 
-Lo primero que me preocupó fue la estructura de las mazmorras. Pensé que crear siempre el mismo mapa sería aburrido, así que implementé un método de Procedural Generation. Diseñé un algoritmo para colocar salas y pasillos de forma aleatoria, pero esto tuvo más variables de las que esperaba y el mapa solía corromperse con frecuencia. Además, como el mapa cambiaba en tiempo real, surgió el problema de que los monstruos no encontraban el camino. Para solucionar esto, utilicé NavMesh, pero necesité un método para realizar el Bake del NavMesh en tiempo de ejecución. Implementé la lógica para que la IA de los monstruos persiguiera al jugador basándome en el ejemplo de NavMeshAgent de la documentación oficial de Unity.
+El proyecto 'ElementalHunters' es un RPG (Role-Playing Game) de acción 3D desarrollado sobre Unity 2022.3 LTS. Su mecánica central se basa en la interacción entre elementos, y tiene como objetivo maximizar la eficiencia del desarrollo combinando técnicas de Procedural Generation con un Workflow basado en IA. En particular, hemos experimentado con un nuevo proceso de desarrollo que automatiza la manipulación del editor de Unity utilizando el Model Context Protocol (MCP).
+
+## Generación procedimental de mazmorras y navegación en tiempo real
+
+Para aumentar el valor de rejugabilidad (Replayability) del juego, la estructura de las mazmorras se construyó mediante un algoritmo de Procedural Generation. El algoritmo coloca de forma aleatoria unidades de salas (Rooms) y pasillos (Corridors), generando un mapa con una estructura diferente en cada partida.
+
+Durante este proceso, debido a que la estructura del mapa cambia en tiempo real, surgieron problemas de Pathfinding para los monstruos. Para resolver esto, implementamos el sistema NavMesh de Unity y realizamos un Runtime NavMesh Baking inmediatamente después de la generación del mapa, permitiendo que los Agent calculen rutas válidas incluso en entornos dinámicos.
 
 ```csharp
 using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>
+/// Lógica de la IA enemiga que persigue al jugador
+/// </summary>
 public class EnemyAI : MonoBehaviour
 {
-    public Transform player;
-    private NavMeshAgent agent;
+    [SerializeField] private Transform player; // Transform del jugador al que perseguir
+    private NavMeshAgent agent; // Componente Agent para el pathfinding
 
     void Start()
     {
+        // Asignación de referencia del componente
         agent = GetComponent<NavMeshAgent>();
     }
 
     void Update()
     {
+        // Si la posición del jugador es válida, actualiza el destino en tiempo real
         if (player != null)
         {
+            // Input: Player Position
+            // Output: Agent moves towards the player's current position
             agent.SetDestination(player.position);
         }
     }
 }
 ```
 
-El sistema de cámara también fue un gran desafío. En un juego de acción en tercera persona, si el movimiento de la cámara al seguir al personaje es antinatural, la inmersión se rompe por completo. Intenté escribir mi propia lógica de cámara, pero los cálculos matemáticos se volvieron demasiado complejos, así que terminé usando Cinemachine. Al utilizar la cámara `CinemachineFreeLook`, pude rotar suavemente alrededor del personaje y, en escenas de acción donde el impacto es crucial, incluso añadir efectos de Camera Shake de forma natural. Definitivamente, usar herramientas profesionales es mejor para la salud mental.
+## Cámara basada en Cinemachine y dirección visual
 
-El sistema de combate elemental, el núcleo del juego, fue la joya de este proyecto. Creé un mecanismo donde elementos como fuego, agua y electricidad interactúan entre sí para causar evaporación o electrocución, y mostrar esto visualmente era fundamental. Pasé muchísimo tiempo ajustando el Particle System. Para que el combate se sienta satisfactorio, los efectos que estallan cuando un ataque elemental impacta deben ser espectaculares.
+Para mantener la inmersión en un juego de acción en tercera persona, construimos un sistema de cámara utilizando el paquete Cinemachine. Implementamos un movimiento de cámara que rota alrededor del personaje mediante el componente `CinemachineFreeLook`, logrando un Camera Tracking suave y reduciendo la complejidad de los cálculos matemáticos.
 
-Lo más innovador de este proyecto fue el flujo de trabajo utilizando Unity-MCP. Más allá de simplemente chatear con un chatbot para escribir código, hice que la IA manipulara directamente el editor de Unity. A través de MCP, conecté unos 50 tools, lo que me permitió dar órdenes como "coloca 10 objetos de árboles en esta posición específica" o "cambia el color de todos los objetos en esta capa". Ver cómo la IA procesaba en un instante tareas tediosas que antes me obligaban a hacer clic uno por uno con el ratón me hizo pensar que realmente vivimos en un gran mundo. Al delegar la manipulación del editor a la IA, pude concentrarme más en diseñar la lógica y la diversión del juego.
+Para maximizar la sensación de impacto durante el combate, aplicamos efectos de Camera Shake. Al momento de conectar un ataque elemental, enviamos un valor de Impulse específico para controlar el temblor de la pantalla, ajustando así la intensidad del Visual Feedback. Además, utilizamos el Particle System para implementar visualmente las interacciones de cada elemento (por ejemplo: evaporación, electrificación) como fuego, agua y rayos.
 
-En la parte de modelado de personajes, utilicé activamente el formato VRM. El formato VRM tiene una excelente compatibilidad con diversas plataformas, lo que facilitó su importación y uso en Unity. Comprender la estructura de VRM fue de gran ayuda incluso en el proceso de controlar las expresiones y movimientos del personaje. Ajustar los shaders para lograr un estilo de cartoon rendering tomó bastante tiempo, pero ver al personaje terminado moviéndose en pantalla fue muy gratificante.
+## Automatización del Workflow de IA utilizando Unity-MCP
 
-Por supuesto, desarrollar con IA no tiene solo ventajas. Aunque la IA es muy rápida, a veces perdía el contexto general del proyecto y daba respuestas erróneas. Especialmente, dado que la API puede variar ligeramente según la versión de Unity, a veces perdía tiempo corrigiendo código que la IA me sugería con métodos antiguos. Al final, me di cuenta de que la IA es solo un asistente muy poderoso, y que el juicio y la revisión final deben recaer directamente en mí como desarrollador.
+El núcleo de este experimento técnico es la automatización de la manipulación del editor a través de Unity-MCP (Model Context Protocol). Yendo más allá de la simple generación de código, conectamos aproximadamente 50 Tools personalizadas para que la IA pueda acceder directamente a la API del editor de Unity y realizar tareas.
 
-En conclusión, este proyecto fue tanto un desafío técnico como un experimento con un nuevo flujo de trabajo. Fue como conducir con un motor potente llamado IA sobre la base estable de Unity 2022.3 LTS. Ya estoy pensando en cómo colaborar con la IA para resolver sistemas más complejos en el futuro.
+Gracias a esto, automatizamos las siguientes Repetitive Tasks del editor:
+1. **Automatización de colocación de objetos**: Colocar múltiples objetos en coordenadas y capas específicas siguiendo reglas predefinidas.
+2. **Cambio masivo de propiedades**: Modificar en lote las propiedades de Color o Material de todos los objetos pertenecientes a una capa específica.
+3. **Optimización de la configuración de la escena**: Organización de la Hierarchy y gestión de objetos mediante comandos.
+
+Este workflow proporciona un entorno donde el desarrollador puede concentrarse en tareas de alto nivel, como el diseño de lógica y el diseño de juego.
+
+## Modelado de personajes e implementación de Shaders
+
+Para los assets de los personajes, adoptamos el formato VRM por su alta compatibilidad. Utilizamos la estructura de VRM para controlar las expresiones (BlendShapes) y la estructura de los Bones, una elección pensada para la escalabilidad hacia diversas plataformas.
+
+El estilo gráfico se orientó hacia el Cel-shading. Personalizamos el Shader para ajustar el Outline y los bordes de la luz, logrando una textura similar a la de una animación 2D a pesar de ser un modelado 3D.
+
+## Limitaciones técnicas y consideraciones
+
+Aunque el entorno de desarrollo basado en IA ofrece una alta productividad, se observaron las siguientes limitaciones técnicas:
+
+1. **Context Loss (Pérdida de contexto)**: En proyectos de gran escala, la IA no siempre logra comprender completamente la arquitectura o las Dependency del proyecto total, lo que resulta en propuestas de código inadecuadas.
+2. **API Version Mismatch (Desajuste de versión de API)**: Con las actualizaciones de Unity, algunas APIs existentes pueden quedar Deprecated, pero se identificó que la IA a veces sugiere sintaxis de versiones antiguas.
+
+Por lo tanto, la revisión final (Code Review) y la etapa de validación por parte del desarrollador sobre los resultados generados por la IA son esenciales.
+
+## Conclusión
+
+El proyecto 'ElementalHunters' es un caso experimental que integra Procedural Generation, navegación en tiempo real y un workflow de automatización por IA en un entorno de Unity 2022.3 LTS. El control del editor mediante MCP confirmó el potencial de cambiar el paradigma del proceso de desarrollo, y será necesario sofisticar el modelo de colaboración con la IA al diseñar sistemas más complejos en el futuro.

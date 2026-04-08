@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mobile on JongSim's Blog</title><link>https://zc142365.github.io/tags/mobile/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:57 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/mobile/index.xml" rel="self" type="application/rss+xml"/><item><title>React Native와 Expo로 모바일 앱 개발하기</title><link>https://zc142365.github.io/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>React Native와 Expo로 모바일 앱 개발하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>웹 환경에서 구현된 AI VTuber 프로젝트를 모바일 애플리케이션으로 전환하는 과정에서 발생하는 기술적 차이점과 이를 해결하기 위한 React Native 및 Expo 기반의 개발 전략을 기술한다. 웹 환경과 달리 모바일 환경은 네트워크 레이턴시(Latency), 백그라운드 실행 제약(Background Execution Constraints), 그리고 운영체제(OS)의 전력 관리 정책에 따른 리소스 제한이 존재한다. 본 글에서는 이러한 제약 사항을 극복하기 위해 선택한 기술 스택과 구현 방식을 상세히 다룬다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Mobile</category></item></channel></rss>

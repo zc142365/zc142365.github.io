@@ -14,67 +14,84 @@ categories:
   - AI/ML
 ---
 
-Lately, I've been deeply immersed in the fun of running LLMs (Large Language Models) locally. As models get larger, VRAM pressure becomes intense. While tinkering with various ways to solve this, I somehow ended up uploading 13 models and 8 datasets to HuggingFace. At first, I just made them for my own use, but seeing the download counts rise has been incredibly rewarding. I decided to write this post to share some of the things I learned while organizing everything.
+## Overview
 
-### Which Quantization Format Should You Use?
+As the parameter counts of Large Language Models (LLMs) continue to grow, the issue of VRAM (Video RAM) consumption for local inference is becoming increasingly severe. To address this, quantization techniques—which compress model weights into lower bit depths—have become essential. In this post, I will explain the process of building 13 types of quantized models and 8 types of training datasets deployed on HuggingFace, as well as the technical characteristics of each quantization format.
 
-The biggest dilemma when uploading models was choosing the quantization format. Since each format has distinct pros and cons, I prepared multiple versions so users can choose what fits their situation.
+## Technical Characteristics by Quantization Format
 
-First, **GPTQ** is the most classic method. It feels like the standard for 4-bit quantization, offering high stability and great accessibility since it can be loaded directly via the `transformers` library. **AWQ** tends to yield slightly better performance (Perplexity) than GPTQ because it quantizes weights while considering their importance. I chose this when I wanted to preserve as much of the model's intelligence as possible.
+Since the optimal format varies depending on the user's hardware environment and inference engine, I have deployed models using various quantization methods.
 
-However, for local users, I believe **EXL2** and **GGUF** are the real game-changers.
+### GPTQ and AWQ
+**GPTQ (Generative Pre-trained Transformer Quantization)** is a standard method for 4-bit quantization, providing stable performance through Post-Training Quantization (PTQ). It offers excellent accessibility due to its high compatibility with the `transformers` library.
+**AWQ (Activation-aware Weight Quantization)** minimizes quantization error by considering the importance of weights. By protecting critical weights based on activation values, it maintains lower perplexity compared to GPTQ and prevents degradation in model intelligence.
 
-**EXL2** is a format for users of `exllamav2`, and it is truly impressive. Its biggest advantage is the ability to adjust the bpw (bits per weight) very finely. If you think, "Ah, I can fit up to 4.5bpw in my VRAM," you can use exactly that much. When I quantized the Qwen series this time, I uploaded them in very small increments—2.55, 4.2, 4.5, 4.7, 5.0bpw—which I think will be useful for users trying to squeeze out maximum performance right at the edge of their VRAM limits.
+### EXL2 (ExLlamaV2)
+**EXL2** is a format designed for users of the `exllamav2` engine, characterized by its ability to adjust Bits Per Weight (bpw) with extreme precision. This allows users to optimize models according to their specific VRAM limits. For example, when quantizing the Qwen series, I provide fine-grained bit settings such as 2.55, 4.2, 4.5, 4.7, and 5.0 bpw, allowing users to derive maximum performance within their available memory.
 
-**GGUF** is an essential format for `llama.cpp` users. Its greatest strength is the ability to run a hybrid setup using both CPU and RAM if GPU VRAM is insufficient. For MacBook (Apple Silicon) users or those in environments with weaker graphics cards, GGUF is practically the only viable alternative.
+### GGUF (GPT-Generated Unified Format)
+**GGUF** is a format optimized for the `llama.cpp` library. It enables hybrid inference, utilizing a mix of CPU and system RAM (RAM) even in environments where GPU VRAM is insufficient. It is particularly efficient in Mac environments based on Apple Silicon (M1/M2/M3, etc.).
 
-### The Quantized Models: Qwen and Llama-3
+## Quantized Models and Special Models
 
-The main focus of this project was the **Qwen series**. I quantized and uploaded everything from Qwen2.5-32B and 72B to the recently released Qwen3.5-35B. Because the Qwen models themselves are so smart, the intelligence degradation felt surprisingly minimal even after quantization. The satisfaction of running the 72B model with an optimized bpw via EXL2... you have to try it yourself to understand.
+### Qwen and Llama-3 Series
+Quantization was performed on the Qwen2.5-32B, 72B, and Qwen3.5-35B models. Because these models possess high parameter density, the intelligence degradation observed during quantization was relatively minimal. The Llama-3 models serve as a benchmark reference for comparing performance across different quantization formats.
 
-**Llama-3** models were also a must. Since there are so many references for the Llama series, it's great for comparing quantization results.
+### Abliterated Models
+The `heretic/abliterated` series is designed to control the model's refusal tendency. By mathematically removing specific vectors that cause the model to evade answers, these models are implemented to reduce refusal caused by ethical or formal constraints and generate more intuitive responses.
 
-I also uploaded something a bit unique: the `heretic/abliterated` series. These are models where the "refusal" tendency has been removed. You know how sometimes when you ask an LLM a question, it evades the answer by saying things like "As an AI, it is difficult to answer..." or "For ethical reasons..."? These models mathematically remove the vectors that trigger those refusal responses, allowing them to answer more honestly and directly. From a practical standpoint, the conversation feels much more fluid.
+## Dataset Construction Strategy
 
-### Building Datasets: Distillation and SFT
+To enhance model performance, I constructed datasets using the following two strategies:
 
-I didn't just upload models; I also put a lot of effort into creating training datasets.
+### Distillation Dataset
+This dataset was created by extracting sophisticated reasoning processes from high-performance models like Claude 3.5 Opus. It consists of a total of 12,000 samples, including both Korean and English, and is optimized to train the model's logical reasoning capabilities by including Chain-of-Thought (CoT) steps.
 
-The one I focused on most was the **Distillation dataset**. Using a Claude 3.5 Opus (or 4.6-level performance) model, I extracted highly sophisticated reasoning processes. I created a total of 12k samples mixing Korean and English, including step-by-step thought processes so the model can learn "how to think." I confirmed that training with this data significantly improves the model's logical reasoning.
+### SFT (Supervised Fine-Tuning) Dataset
+A large-scale SFT dataset was built to strengthen the model's foundational abilities and functional execution capabilities.
+- **stage1-reasoning**: Consists of 1.3M samples, focusing on securing the model's basic logical reasoning abilities.
+- **stage2-tools**: Consists of 350k samples, used for training tool calling and function execution capabilities.
 
-In addition, I built large-scale SFT (Supervised Fine-Tuning) datasets:
-- `stage1-reasoning`: A scale of 1.3M samples, focused on establishing the model's foundational reasoning abilities.
-- `stage2-tools`: 350k samples, intended to train the model on how well it handles external tools (Tool calling).
+## Technical Implementation Examples
 
-### Reflections on the Local Experience and Closing
-
-In truth, all of this started from a personal craving: "How can I run these massive models comfortably on my own computer?" After quantizing them myself and running them locally, the process of monitoring VRAM usage while adjusting bpw with EXL2 is quite fun. There is a huge sense of satisfaction when you load a model that perfectly fills your GPU memory and watch the text pour out.
-
-Since uploading to HuggingFace, I've been watching the community response. Seeing the download counts rise makes me realize that the datasets and models I worked hard on are actually helping someone. Since many people seem to be looking for EXL2 models with specific bpw settings, I plan to distribute models with even finer bit settings in the future.
-
-If you have used any of my models or datasets, please leave feedback via comments or Issues. Enjoy your local LLM life!
-
----
-
-**Reference Official Documentation and Usage Examples**
-
-**1. ExLlamaV2 Usage Example (Loading EXL2 Model)**
+### 1. Loading an EXL2 model using ExLlamaV2
 ```python
 from exllamav2 import ExLlamaV2ForCausalLM, ExLlamaV2Config
 
+# Load EXL2 config and create model instance
+# Model path: heretic/Qwen2.5-72B-Instruct-EXL2-4.5bpw
 config = ExLlamaV2Config(model_path="heretic/Qwen2.5-72B-Instruct-EXL2-4.5bpw")
 model = ExLlamaV2ForCausalLM.from_pretrained(config)
+
+# Input: Config object
+# Output: Loaded EXL2 model instance
 ```
 
-**2. llama.cpp Usage Example (Running GGUF Model)**
+### 2. Running a GGUF model using llama.cpp
 ```bash
+# Run CLI inference using a GGUF model
+# -m: model file path, -n: number of tokens to generate
 ./main -m heretic/Qwen2.5-32B-Instruct-GGUF/q4_k_m.gguf -n 128 --color -p "Hello, how are you?"
+
+# Input: Prompt string
+# Output: Generated text response via CPU/GPU hybrid inference
 ```
 
-**3. Transformers Usage Example (Loading GPTQ/AWQ Model)**
+### 3. Loading a GPTQ/AWQ model using Transformers
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+# GPTQ model loading setup
 model_id = "heretic/Llama-3-8B-Instruct-GPTQ"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+# Distribute model across available GPU memory via device_map="auto"
 model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto")
+
+# Input: Tokenized text
+# Output: Model prediction
+```
+
+## Conclusion
+
+This project aimed to maximize the efficiency of running LLMs in local environments by simultaneously ensuring a variety of quantization formats and high-quality datasets. In particular, the fine-grained bpw adjustment of EXL2 and the high-performance model-based Distillation datasets contribute to pushing model performance to its limit within limited resources. Moving forward, I plan to continue model deployment through even more granular bit settings and large-scale dataset updates.

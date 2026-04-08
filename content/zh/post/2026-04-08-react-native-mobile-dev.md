@@ -1,63 +1,120 @@
 ---
-title: "使用 React Native 和 Expo 进行移动应用开发"
+title: "使用 React Native 和 Expo 开发移动应用"
 date: 2026-04-08T14:41:57+09:00
 draft: false
 tags:
   - ReactNative
   - Expo
-  - Mobile
+  - 移动端
   - TypeScript
-  - CrossPlatform
+  - 跨平台
 categories:
-  - Mobile
+  - 移动端
 ---
 
-最近我尝试将之前基于 Web 开发的 AI VTuber 项目迁移到移动端应用。起初，我只是轻描淡写地想“把 Web 版本移植到移动端就行了”，但真正进入移动端环境后，发现需要考虑的事情比想象中多得多。特别是考虑到 AI 角色需要进行实时语音交互的特性，Web 端与移动端在延迟（Latency）和后台限制方面的差异，成为了不小的挑战。
+## 概述
 
-在项目启动之初，我首先纠结的是框架的选择。Flutter 是一个非常有吸引力的选项，但由于我已经非常熟悉 React 生态系统，我认为与其花时间学习新的语言 Dart，不如利用现有的技术栈来提高效率。然而，如果直接使用纯 React Native CLI，我担心在配置 Native 模块和环境搭建阶段会感到疲劳。最终我选择了 Expo，我认为这是一个非常明智的决定。Expo 在剥离了纯 React Native 复杂性的同时，还以 SDK 的形式非常简洁地提供了所需的 Native 功能。
+本文将描述在将 Web 环境实现的 AI VTuber 项目转换为移动应用程序的过程中遇到的技术差异，以及为解决这些差异而采用的基于 React Native 和 Expo 的开发策略。与 Web 环境不同，移动环境存在网络延迟 (Latency)、后台执行限制 (Background Execution Constraints) 以及由于操作系统 (OS) 电源管理策略导致的资源限制。本文将详细介绍为了克服这些限制而选择的技术栈和实现方式。
 
-在开发过程中，引入 TypeScript 是神来之笔。与 Web 不同，移动应用的页面切换或 Navigation 参数如果出现混乱，一旦发生运行时错误（Runtime Error），调试起来会更加棘手。得益于 TypeScript，我可以严格管理组件之间传递的 props 和状态值，即使应用规模扩大，也能在保持类型安全的情况下进行开发。
+## 技术栈选择与架构
+
+我们选择了 React Native 和 Expo 的组合作为移动应用开发的框架。虽然有 Flutter 等替代方案，但最终决定利用现有的 React 生态系统熟练度来最大化开发效率。
+
+之所以选择 Expo 而不是纯 React Native CLI (Command Line Interface)，是为了将 Native Module 设置的复杂性降至最低。Expo 以 SDK (Software Development Kit) 的形式提供各种原生功能，构建了一个开发人员无需直接编写 Java/Kotlin 或 Objective-C/Swift 代码即可使用高层级 API 的环境。
+
+此外，为了防止应用规模扩大时出现 Runtime Error，我们引入了 TypeScript。由于移动应用在屏幕切换和传递 Navigation Parameter 的过程中，极易因数据类型不匹配而导致 Crash，因此通过严格的类型定义来确保稳定性是必不可少的。
+
+## 核心实现：类型安全性与路由
+
+### 1. 使用 TypeScript 定义组件接口
+为了防止组件间传递数据时可能发生的错误，我们利用 Interface 显式定义 Props 的类型。
 
 ```tsx
 import React from 'react';
 import { Text, View } from 'react-native';
 
-// 使用 TypeScript 可以明确定义 props 的类型。
+// 严格定义传递给组件的 Props 类型
 interface WelcomeProps {
   name: string;
+  age?: number; // 可选属性 (Optional Property)
 }
 
-const WelcomeMessage = ({ name }: WelcomeProps) => {
+const WelcomeMessage = ({ name, age }: WelcomeProps) => {
   return (
-    <View>
-      <Text>Hello, {name}!</Text>
+    <View style={{ padding: 20 }}>
+      <Text>User Name: {name}</Text>
+      {age && <Text>User Age: {age}</Text>}
     </View>
   );
 };
 
+/**
+ * Input Example:
+ * <WelcomeMessage name="Alice" age={25} /> -> 正常运行
+ * <WelcomeMessage name={123} /> -> 在编译阶段发生类型错误
+ */
 export default WelcomeMessage;
 ```
 
-Navigation 的实现也给我留下了深刻印象。以前为了配置 React Navigation，我常常要在构建 Stack 结构和处理复杂的配置上耗费大量精力，但自从使用了 Expo Router 之后，感觉就像在用 Next.js 一样。由于它是基于文件系统的路由，只要理清文件夹结构，路径就会自动生成，开发流程可以非常自然地衔接，不会被打断。
+### 2. 通过 Expo Router 实现基于文件系统的路由
+我们脱离了传统的 React Navigation 设置方式，采用了类似于 Next.js 的基于文件系统的路由 (File-based Routing) 的 Expo Router。这种方式将目录结构直接映射为应用的路径 (Route)，提高了路径管理的直观性。
 
 ```tsx
 import { Link } from 'expo-router';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
-export default function Page() {
+export default function IndexPage() {
   return (
-    <View>
-      <Text>这是索引页面。</Text>
-      <Link href="/details">跳转到详情页</Link>
+    <View style={styles.container}>
+      <Text style={styles.title}>主页</Text>
+      {/* 实现基于文件路径的声明式导航 */}
+      <Link href="/details" style={styles.link}>
+        前往详情页
+      </Link>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 20, fontWeight: 'bold' },
+  link: { marginTop: 10, color: 'blue' },
+});
+
+/**
+ * Output:
+ * 当用户点击链接时，会立即跳转到 app/details.tsx 路径的组件
+ */
 ```
 
-然而，开发过程并不全是技术上的乐趣。在 AI VTuber 应用的核心部分——实时通信和音频处理方面，我遇到了不少麻烦。在 Web 端运行良好的 WebSocket 连接，在移动端一旦应用转入后台就会断开，或者因为操作系统的电源管理策略导致连接不稳定。音频流处理也是如此。与 Web 端的 `AudioContext` 不同，在移动端环境下，必须管理音频会话（Audio Session），并根据应用处于前台还是后台，精确地控制音频权限和输出。在这个过程中，我既要尽可能利用 Expo SDK 提供的 API，又要不断思考在功能不足时该如何组合 Native 模块。
+## 技术挑战：实时通信与音频处理
 
-Expo 最大的优点在于它在 Native 模块和 SDK 之间取得了极佳的平衡。大部分功能都已经内置在经过验证的 Expo SDK 中，无需直接操作 Native 代码就能实现高质量的功能。当然，当某些特定功能缺失时，确实需要手动连接 Native 模块，但得益于 Expo 的生态系统，这种门槛感变得低了很多。
+在实现 AI VTuber 服务核心功能——实时语音通信的过程中，遇到了移动环境特有的技术难题。
 
-最后，最让我感到惊艳的是构建和部署过程。以前为了构建 iOS 应用，我不得不让 MacBook 全力运转，或者为了配置 Android 构建环境而精疲力竭。但自从使用了 EAS (Expo Application Services) Build 之后，我不再受限于本地计算机的配置，可以在云端进行构建。只需一行命令即可开始构建，完成后便准备好部署。部署流水线竟然可以变得如此简单，实在令人惊讶。
+### 1. WebSocket 连接维持与后台限制
+与 Web 浏览器不同，移动 OS 为了电池效率，在应用转入后台时会强制限制网络连接或暂停进程。这导致了 WebSocket 连接意外中断的现象。为了解决这个问题，我们监控了应用状态 (Foreground/Background)，并优化了断开连接时的重连逻辑 (Reconnection Logic) 以及 Background Task 设置。
 
-通过这次项目，我深刻体会到工具的选择能多么戏剧性地改变开发体验。React Native 与 Expo 的组合不仅仅是提高了生产力，更提供了一个强大的基础，让开发者能够更专注于业务逻辑和用户体验。如果你正在考虑移动应用开发，Expo 确实是一个很难拒绝的选择。
+### 2. Audio Session 管理
+Web 的 `AudioContext` API 与移动环境的音频策略存在差异。在移动端，存在仅在应用处于前台状态时才允许音频输出，或者在接听电话等系统事件发生时需要控制 Audio Session 的需求。我们利用 Expo SDK 提供的音频管理 API，根据应用状态精确控制音频权限 (Permission) 的获取及输出模式 (Playback Mode)。
+
+## 构建与部署流程：EAS (Expo Application Services)
+
+为了提高应用的构建和部署效率，我们引入了 EAS (Expo Application Services)。传统的本地构建方式消耗大量的硬件资源，且配置 Android 和 iOS 各自的构建环境非常耗时。
+
+EAS Build 提供基于云的构建基础设施，具有以下优势：
+- **资源独立性**：无论本地计算机配置如何，均在云端服务器进行构建。
+- **环境一致性**：由于在相同的云端环境中进行构建，可以防止“在我的电脑上可以运行，但在服务器上不行”的环境问题。
+- **部署自动化**：易于构建从构建完成到商店部署的流水线。
+
+```bash
+# 使用 EAS 进行云端构建的命令示例
+# 执行 iOS 模拟器构建
+eas build --profile development --platform ios
+
+# 生成 Android App Bundle (AAB) 并准备部署
+eas build --profile production --platform android
+```
+
+## 总结
+
+React Native 和 Expo 的组合有效地抽象了移动应用开发过程中遇到的环境限制和复杂性。通过 TypeScript 确保类型安全性、利用 Expo Router 进行高效的导航管理，以及通过 EAS 构建云端构建体系，为开发人员提供了一个可以专注于业务逻辑和提升用户体验 (UX) 的环境。特别是在实现需要原生级控制的功能（如实时通信）时，对 Expo SDK 的运用能力成为了决定开发生产力的核心要素。

@@ -4,12 +4,12 @@ date: 2023-09-01T00:00:00+09:00
 draft: false
 tags: ["blog", "hexo", "framework"]
 categories: ["Blog"]
-summary: "Hexoフレームワークの選択からテーマ設定まで"
+summary: "Hexoフレームワークの選定からテーマ設定まで"
 ---
 
 ## なぜフレームワークを使うのか？
 
-素早くブログを作成するために、静的サイトを簡単に構築できるフレームワークを探しました。
+素早くブログを作成するために、静的サイトを簡単に作成できるフレームワークを探しました。
 
 ## フレームワークの選定
 
@@ -19,19 +19,19 @@ Jekyll, hugo, hexo
 
 ### 選んだフレームワーク
 
-多くのテーマが存在しており、その中から自分が求めていたテーマが含まれていたため、hexoを選択しました。
+多くのテーマが存在しており、その中から自分が求めていたテーマが含まれていたため、hexoを選びました。
 
 ## hexoのインストールプロセス
 
 1. node.js と npm のインストール (必須)
 
 * インストーラーのダウンロード先 : <https://nodejs.org/>
-* 私は node 18.17.1 バージョンを使用しました
+* node 18.17.1 バージョンを使用しました
 
 2. 他のパッケージマネージャーのインストール (任意)  
    Windows環境のcmdを使用しました
 
-* コマンドを入力
+* コマンドの入力
 
   |  |  |
   | --- | --- |
@@ -45,7 +45,7 @@ Jekyll, hugo, hexo
 
 3. hexoのインストールと使用
 
-* pnpmをインストールしたため、pnpmベースで説明します。
+* pnpmをインストールしたため、pnpmに基づいた説明を行います。
 * hexoの公式ドキュメント : <https://hexo.io/docs/index.html>
 
   |  |  |
@@ -70,12 +70,12 @@ Jekyll, hugo, hexo
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 ``` | ``` git clone https://github.com/saicaca/hexo-theme-vivia themes/vivia cd themes pnpm install cd ../ ``` |
-* テーマの設定は、プロジェクト内の \_config.yml に記述する必要があります。
+* プロジェクト内の \_config.yml にテーマの設定を記述する必要があります。
 
   |  |  |
   | --- | --- |
   | ``` 1 ``` | ``` theme: vivia ``` |
-* viviaテーマには他の設定も必要なため、\_config.vivia.yml も記述しなければなりません。
+* viviaテーマは他の設定も必要なため、\_config.vivia.yml も記述する必要があります。
 
   |  |  |
   | --- | --- |
@@ -87,18 +87,18 @@ Jekyll, hugo, hexo
   | --- | --- |
   | ``` 1 2 3 4 ``` | ``` hexo new page about hexo clean hexo gen hexo server ``` |
 * 上記のコマンドを実行した後、localhost:4000 でデプロイが完了し、接続が可能になります。  
-  これを行う前に、必ずGitHub上でリポジトリを作成しておく必要があります。  
-  サーバーが正常にデプロイされていることを確認したら、\_config.yml を設定してGitHubへデプロイできるようにします。
+  これは、事前にgithubでリポジトリを作成しておく必要があります。  
+  サーバーが正常にデプロイされていることを確認したら、\_config.yml を設定してgithubへデプロイできるようにします。
 
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 5 6 ``` | ``` url: https://Myname.github.io  deploy:     type: 'git'     repo: https://github.com/Myname/myname.github.io     branch: main ``` |
-* このコマンドはデプロイ用のhexoコマンドであり、\_config.yml の設定とGitHubアカウントの設定が完了していることを前提としています。
+* このコマンドはデプロイ用のhexoコマンドであり、\_config.yml の設定とgithubアカウントのセットアップが完了していることを前提としています。
 
   |  |  |
   | --- | --- |
   | ``` 1 ``` | ``` hexo deploy ``` |
-* ここまで到達していれば、配信は成功しているはずです。
+* ここまで辿り着けば、配信は成功です。
 
 この記事について不明な点があれば、[zc142365@gmail.com](mailto:zc142365@gmail.com) までメールでお問い合わせください。
 
@@ -107,5 +107,5 @@ Jekyll, hugo, hexo
 次回の記事は、ブログの言語ローカライズ、またはクラウドエンジニアリングについて書く予定です。
 
 
-[JavaScriptによる各国のローカライズ](/2023/09/20/Languageization%20for%20each%20country%20with%20javascript/ "JavaScriptによる各国のローカライズ")
+[JavaScriptによる各国へのローカライズ](/2023/09/20/Languageization%20for%20each%20country%20with%20javascript/ "JavaScriptによる各国へのローカライズ")
 [開発ブログを書く理由](/2023/08/31/Reasons%20for%20writing%20a%20development%20blog/ "開発ブログを書く理由")

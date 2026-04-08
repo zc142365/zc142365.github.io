@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Utterances on JongSim's Blog</title><link>https://zc142365.github.io/ru/tags/utterances/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/tags/utterances/index.xml" rel="self" type="application/rss+xml"/><item><title>Внедрение системы комментариев utterances на базе GitHub Issues для блога</title><link>https://zc142365.github.io/ru/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>Внедрение системы комментариев utterances на базе GitHub Issues для блога</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>При ведении блога с использованием Static Site Generator (SSG), внедрение системы комментариев (Comment System) для взаимодействия с читателями является важной задачей. При самостоятельном развертывании Database или интеграции внешних сервисов необходимо выбирать решение, которое обеспечивает эффективное управление данными при минимальном снижении производительности (Performance) сайта.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

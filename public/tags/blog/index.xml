@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blog on JongSim's Blog</title><link>https://zc142365.github.io/tags/blog/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/blog/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Issues 기반 블로그 댓글 시스템 utterances 적용기</title><link>https://zc142365.github.io/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>GitHub Issues 기반 블로그 댓글 시스템 utterances 적용기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>정적 사이트 생성기(Static Site Generator, SSG)를 활용한 블로그 운영 시, 독자와의 상호작용을 위한 댓글 시스템(Comment System) 도입은 중요한 과제이다. 데이터베이스(Database)를 직접 구축하거나 외부 서비스를 연동할 때, 사이트의 성능(Performance) 저하를 최소화하면서도 효율적인 데이터 관리가 가능한 솔루션을 선택해야 한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item><item><title>Hugo로 8개 언어 다국어 블로그 구축하기</title><link>https://zc142365.github.io/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Hugo로 8개 언어 다국어 블로그 구축하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>글로벌 트래픽 분석 결과, 다양한 국가의 사용자 유입이 확인됨에 따라 단일 언어 기반의 블로그를 넘어 다국어(Multilingual) 지원 환경 구축이 필요해졌다. 본 포스팅에서는 정적 사이트 생성기(Static Site Generator, SSG)인 Hugo를 활용하여 한국어, 영어, 일본어, 중국어, 프랑스어, 스페인어, 러시아어, 아랍어 등 총 8개 국어를 지원하는 다국어 블로그를 구축한 기술적 과정을 기술한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item><item><title>Add comment function (Giscus) to blog</title><link>https://zc142365.github.io/post/2023-10-04-add-comment-function-giscus-to-blog/</link><pubDate>Wed, 04 Oct 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-10-04-add-comment-function-giscus-to-blog/</guid><description>
+<![CDATA[<h1>Add comment function (Giscus) to blog</h1><p>작성자: JongSim()</p>
+        
+          블로그에 Giscus 댓글 기능 추가하기
+        
+        <hr><p>2023-10-04에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-10-04</p>]]></description><category>Blog</category></item><item><title>Languageization for each country with JavaScript</title><link>https://zc142365.github.io/post/2023-09-20-languageization-for-each-country-with-javascript/</link><pubDate>Wed, 20 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-09-20-languageization-for-each-country-with-javascript/</guid><description>
+<![CDATA[<h1>Languageization for each country with JavaScript</h1><p>작성자: JongSim()</p>
+        
+          JavaScript로 다국어 번역 기능 추가
+        
+        <hr><p>2023-09-20에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-09-20</p>]]></description><category>Blog</category></item><item><title>How I Created a Blog</title><link>https://zc142365.github.io/post/2023-09-01-how-i-created-a-blog/</link><pubDate>Fri, 01 Sep 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-09-01-how-i-created-a-blog/</guid><description>
+<![CDATA[<h1>How I Created a Blog</h1><p>작성자: JongSim()</p>
+        
+          Hexo 프레임워크 선택부터 테마 설정까지
+        
+        <hr><p>2023-09-01에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-09-01</p>]]></description><category>Blog</category></item><item><title>Reasons for writing a development blog</title><link>https://zc142365.github.io/post/2023-08-31-reasons-for-writing-a-development-blog/</link><pubDate>Thu, 31 Aug 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-08-31-reasons-for-writing-a-development-blog/</guid><description>
+<![CDATA[<h1>Reasons for writing a development blog</h1><p>작성자: JongSim()</p>
+        
+          개발 블로그를 쓰기 시작한 이유 — 주니어 개발자로서의 경험과 다짐
+        
+        <hr><p>2023-08-31에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-08-31</p>]]></description><category>General</category></item><item><title>Add blog banner and avatar</title><link>https://zc142365.github.io/post/2023-08-30-images-add/</link><pubDate>Wed, 30 Aug 2023 12:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-08-30-images-add/</guid><description>
+<![CDATA[<h1>Add blog banner and avatar</h1><p>작성자: JongSim()</p>
+        
+          블로그에 배너와 아바타 이미지를 추가
+        
+        <hr><p>2023-08-30에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-08-30</p>]]></description><category>General</category></item><item><title>Opening the first blog</title><link>https://zc142365.github.io/post/2023-08-30-opening-the-first-blog/</link><pubDate>Wed, 30 Aug 2023 00:00:00 +0900</pubDate><guid>https://zc142365.github.io/post/2023-08-30-opening-the-first-blog/</guid><description>
+<![CDATA[<h1>Opening the first blog</h1><p>작성자: JongSim()</p>
+        
+          Welcome to my blog — created using the Hexo framework with Saica.go theme
+        
+        <hr><p>2023-08-30에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2023-08-30</p>]]></description><category>General</category></item></channel></rss>

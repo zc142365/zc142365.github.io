@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI/ML on JongSim's Blog</title><link>https://zc142365.github.io/ja/categories/ai/ml/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ja</language><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ja/categories/ai/ml/index.xml" rel="self" type="application/rss+xml"/><item><title>私のHuggingFaceモデルとデータセットまとめ</title><link>https://zc142365.github.io/ja/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>私のHuggingFaceモデルとデータセットまとめ</h1><p>著者: JongSim()</p>
+        
+          <h1 id="llmの量子化からデータ蒸留までhuggingfaceモデルおよびデータセットアーカイブ">
+<a class="header-anchor" href="#llm%e3%81%ae%e9%87%8f%e5%ad%90%e5%8c%96%e3%81%8b%e3%82%89%e3%83%87%e3%83%bc%e3%82%bf%e8%92%b8%e7%95%99%e3%81%be%e3%81%a7huggingface%e3%83%a2%e3%83%87%e3%83%ab%e3%81%8a%e3%82%88%e3%81%b3%e3%83%87%e3%83%bc%e3%82%bf%e3%82%bb%e3%83%83%e3%83%88%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96"></a>
+LLMの量子化からデータ蒸留まで：HuggingFaceモデルおよびデータセットアーカイブ
+</h1><p>本技術ブログでは、HuggingFace(<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>)アカウントにアップロードされた様々な大規模言語モデル(Large Language Model, LLM)とデータセットの構築目的、Quantization戦略、およびデータ蒸留(Distillation)プロセスを技術的に整理する。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>AI/ML</category></item><item><title>HuggingFaceにLLMモデルを量子化してデータセットを共有する</title><link>https://zc142365.github.io/ja/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>HuggingFaceにLLMモデルを量子化してデータセットを共有する</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>大規模言語モデル（Large Language Model, LLM）のパラメータ数が増加するにつれ、ローカル環境での推論におけるビデオメモリ（Video RAM, VRAM）占有率の問題が深刻化しています。これを解決するために、モデルの重みを低いビット（Bit）に圧縮する量子化（Quantization）技術が不可欠となっています。本記事では、HuggingFaceに公開した13種類の量子化モデルと8種類の学習データセットの構築プロセス、および各量子化フォーマットの技術的特性について説明します。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>AI/ML</category></item><item><title>ローカルLLMホスティング: llama.cppで自分専用のAIサーバーを構築する</title><link>https://zc142365.github.io/ja/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>ローカルLLMホスティング: llama.cppで自分専用のAIサーバーを構築する</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>大規模言語モデル(Large Language Model, LLM)を商用APIとして利用する場合、呼び出し頻度が増加するにつれて運用コスト(Operating Cost)が指数関数的に上昇するという問題が発生します。また、企業の内部データや機密性の高い個人情報を外部のクラウドサーバーへ送信する際に生じるセキュリティ(Security)上の懸念や、ネットワーク環境への依存性といった課題も解決しなければなりません。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>AI/ML</category></item><item><title>MCPでAIエージェントのエコシステムを構築する</title><link>https://zc142365.github.io/ja/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>MCPでAIエージェントのエコシステムを構築する</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>AIエージェント（AI Agent）の性能は、単に言語モデル（LLM）の推論能力だけに依存するものではありません。エージェントが外部環境と相互作用しながら実質的なタスクを遂行するためには、ファイルシステムへのアクセス、コード実行、ウェブブラウジングなど、多様なツール（Tool）との連携が不可欠です。従来の方法では、サービスごとに個別のAPIインターフェースを設計してエージェントに接続するという手間がありましたが、Anthropicが発表したMCP（Model Context Protocol）を通じて、これらの問題を標準化された方法で解決できるようになりました。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>AI/ML</category></item></channel></rss>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>React on JongSim's Blog</title><link>https://zc142365.github.io/ja/tags/react/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ja</language><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:40:36 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ja/tags/react/index.xml" rel="self" type="application/rss+xml"/><item><title>Electronでクロスプラットフォーム・デスクトップアプリを作る</title><link>https://zc142365.github.io/ja/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Electronでクロスプラットフォーム・デスクトップアプリを作る</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>Web技術を活用したデスクトップアプリケーション（Desktop Application）開発が一般的になるにつれ、Electron、Vite、React、TypeScriptを組み合わせた開発スタックの効率性が注目されています。かつてElectron環境を構築する際は、Webpackの設定やプロセスの分離プロセスに伴う複雑さが開発生産性を低下させる要因となっていました。しかし、<code>electron-vite</code>を導入することで、ViteのHMR（Hot Module Replacement）機能をElectron環境でも同様に活用できるようになり、開発環境の構築時間を短縮し、コード作成に集中できる構造を確保できるようになりました。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>Desktop</category></item></channel></rss>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>TypeScript on JongSim's Blog</title><link>https://zc142365.github.io/ja/tags/typescript/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ja</language><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ja/tags/typescript/index.xml" rel="self" type="application/rss+xml"/><item><title>私のGitHubプロジェクトまとめ：オープンソース・ポートフォリオ</title><link>https://zc142365.github.io/ja/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>私のGitHubプロジェクトまとめ：オープンソース・ポートフォリオ</h1><p>著者: JongSim()</p>
+        
+          <h1 id="githubプロジェクトアーカイブ技術的挑戦と問題解決の記録">
+<a class="header-anchor" href="#github%e3%83%97%e3%83%ad%e3%82%b8%e3%82%a7%e3%82%af%e3%83%88%e3%82%a2%e3%83%bc%e3%82%ab%e3%82%a4%e3%83%96%e6%8a%80%e8%a1%93%e7%9a%84%e6%8c%91%e6%88%a6%e3%81%a8%e5%95%8f%e9%a1%8c%e8%a7%a3%e6%b1%ba%e3%81%ae%e8%a8%98%e9%8c%b2"></a>
+GitHubプロジェクトアーカイブ：技術的挑戦と問題解決の記録
+</h1><p>GitHubリポジトリは、単なるコードの保管場所ではありません。特定の技術的課題を定義し、それを解決するために遂行したエンジニアリングプロセスの記録です。本記事では、LLM (Large Language Model) の最適化、インフラの自動化、そしてシステムユーティリティの開発を中心に進めてきた主要プロジェクトの技術的アーキテクチャと実装の詳細をまとめます。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>Portfolio</category></item><item><title>React NativeとExpoによるモバイルアプリ開発</title><link>https://zc142365.github.io/ja/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>React NativeとExpoによるモバイルアプリ開発</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>Web環境で実装されたAI VTuberプロジェクトをモバイルアプリケーションへと移行する過程で発生する技術的な差異と、それを解決するためのReact NativeおよびExpoベースの開発戦略について記述する。Web環境とは異なり、モバイル環境にはネットワークレイテンシ（Latency）、バックグラウンド実行の制約（Background Execution Constraints）、そしてOSの電力管理ポリシーによるリソース制限が存在する。本記事では、これらの制約を克服するために選択した技術スタックと実装方法について詳細に扱う。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>Mobile</category></item><item><title>Electronでクロスプラットフォーム・デスクトップアプリを作る</title><link>https://zc142365.github.io/ja/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/ja/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Electronでクロスプラットフォーム・デスクトップアプリを作る</h1><p>著者: JongSim()</p>
+        
+          <h2 id="概要">
+<a class="header-anchor" href="#%e6%a6%82%e8%a6%81"></a>
+概要
+</h2><p>Web技術を活用したデスクトップアプリケーション（Desktop Application）開発が一般的になるにつれ、Electron、Vite、React、TypeScriptを組み合わせた開発スタックの効率性が注目されています。かつてElectron環境を構築する際は、Webpackの設定やプロセスの分離プロセスに伴う複雑さが開発生産性を低下させる要因となっていました。しかし、<code>electron-vite</code>を導入することで、ViteのHMR（Hot Module Replacement）機能をElectron環境でも同様に活用できるようになり、開発環境の構築時間を短縮し、コード作成に集中できる構造を確保できるようになりました。</p>
+        
+        <hr><p>この記事は2026-04-08に<a href='https://zc142365.github.io/'>JongSim's Blog</a>で公開され、最終更新日は2026-04-08です</p>]]></description><category>Desktop</category></item></channel></rss>

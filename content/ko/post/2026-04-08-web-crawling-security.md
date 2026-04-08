@@ -12,42 +12,99 @@ categories:
   - Security
 ---
 
-요즘 자동화에 푹 빠져서 이것저것 만들어보고 있다. 처음엔 단순히 웹사이트에서 상품 정보를 긁어오거나 특정 페이지의 URL을 추출하는 단순한 크롤러를 만드는 것부터 시작했는데, 이게 점점 커지더니 이제는 보안 테스트 자동화 영역까지 발을 들였다. 
+## 개요
 
-처음 크롤링을 시작했을 때는 BeautifulSoup이랑 requests 조합이 최고인 줄 알았다. 공식 문서에 나온 대로 기본적인 요청을 보내고 HTML을 파싱하는 건 생각보다 간단했다.
+본 글에서는 단순한 웹 데이터 수집(Web Scraping)에서 시작하여, 브라우저 자동화(Browser Automation), 익명 네트워크를 활용한 IP 차단 회피, 그리고 MCP(Model Context Protocol) 기반의 보안 취약점 스캐닝 및 AI 분석으로 이어지는 자동화 파이프라인의 구축 과정을 기술한다. 단순 스크립트 형태의 도구가 통합적인 보안 자동화 시스템으로 확장되는 아키텍처를 중심으로 설명한다.
+
+## 정적 및 동적 웹 데이터 수집 기술
+
+웹 데이터 수집은 대상 웹사이트의 렌더링 방식에 따라 두 가지 접근법으로 구분된다.
+
+### 1. 정적 페이지 파싱(Static Parsing)
+
+HTML 소스 내에 데이터가 포함된 정적 페이지의 경우, `requests` 라이브러리를 통해 HTTP 요청을 보내고 `BeautifulSoup`을 사용하여 DOM(Document Object Model) 구조를 파싱한다. 이 방식은 리소스 소모가 적고 속도가 빠르다는 장점이 있다.
 
 ```python
 import requests
 from bs4 import BeautifulSoup
 
-response = requests.get('https://example.com')
-soup = BeautifulSoup(response.text, 'html.parser')
-print(soup.title.text)
+# 대상 URL 설정
+url = 'https://example.com'
+
+# HTTP GET 요청 수행
+response = requests.get(url)
+
+# 응답 코드 확인 (200 OK)
+if response.status_code == 200:
+    # HTML 파싱
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # 페이지 제목 추출
+    print(f"Page Title: {soup.title.text}")
+else:
+    print(f"Error: {response.status_code}")
+
+# [Input Example] URL: https://example.com
+# [Output Example] Page Title: Example Domain
 ```
 
-그런데 웹이 점점 복잡해지니까 단순히 HTML만 가져와서는 한계가 느껴졌다. 요즘 사이트들은 자바스크립트로 데이터를 나중에 로드하는 경우가 많아서, 일반적인 HTTP 요청으로는 빈 화면만 보일 때가 많았다. 그래서 Playwright를 공부하기 시작했다. Playwright는 실제 브라우저를 제어할 수 있어서 동적인 페이지를 다루기에 정말 강력했다. 공식 문서 예제를 따라 하면서 브라우저를 직접 띄워보니, 단순 크롤링을 넘어 브라우저 내에서 일어나는 다양한 동작을 자동화할 수 있다는 점이 매력적이었다.
+### 2. 동적 페이지 제어(Dynamic Control)
+
+자바스크립트(JavaScript)를 통해 데이터가 사후 로드되는 SPA(Single Page Application) 구조의 웹사이트는 일반적인 HTTP 요청만으로는 데이터 수집이 불가능하다. 이를 해결하기 위해 `Playwright`를 활용한 브라우저 자동화를 도입한다. Playwright는 실제 브라우저 엔진(Chromium, Firefox, WebKit)을 제어하여 자바스크립트 실행 결과가 반영된 최종 DOM에 접근할 수 있게 한다.
 
 ```python
 from playwright.sync_api import sync_playwright
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=False)
-    page = browser.new_page()
-    page.goto("https://example.com")
-    print(page.title())
-    browser.close()
+def run_browser_automation(url):
+    with sync_playwright() as p:
+        # 브라우저 인스턴스 실행 (headless=False 설정 시 브라우저 시각화 가능)
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        
+        # 페이지 이동 및 네트워크 대기
+        page.goto(url)
+        
+        # 페이지 타이틀 출력 (JS 실행 완료 후의 결과값)
+        print(f"Dynamic Page Title: {page.title()}")
+        
+        browser.close()
+
+# 실행 예시
+run_browser_automation("https://example.com")
+
+# [Input Example] URL: https://example.com
+# [Output Example] Dynamic Page Title: Example Domain
 ```
 
-이 Playwright를 활용하면서 눈을 돌린 게 바로 보안 테스트 자동화였다. 웹 페이지를 브라우저로 직접 조작할 수 있으니, 특정 입력창에 값을 넣어보거나 버튼을 클릭하며 보안 취약점이 있는지 테스트하는 시나리오를 짜는 게 가능해졌다. 
+## 네트워크 익명성 및 IP 차단 대응
 
-특히 크롤링을 하다 보면 IP 차단 문제에 부딪히는 경우가 많은데, 이걸 해결하려고 Tor 네트워크를 경유해서 익명 크롤링을 구현해봤다. Tor를 사용하면 IP를 계속 순환시킬 수 있어서 차단을 피하면서도 훨씬 자유롭게 데이터를 수집할 수 있었다. 익명성을 유지하면서 대량의 데이터를 긁어올 때 이만한 방법이 없는 것 같다.
+대량의 데이터를 수집하는 과정에서 발생하는 IP 차단(IP Blocking) 문제를 해결하기 위해 Tor(The Onion Router) 네트워크를 경유하는 방식을 채택한다. Tor 네트워크를 활용하면 요청 시마다 IP 주소를 순환(IP Rotation)시킬 수 있어, 단일 IP에 집중되는 트래픽 부하를 분산하고 익명성을 확보할 수 있다. 이는 웹 서버의 Rate Limiting(요청 제한) 정책을 우회하여 안정적인 데이터 수집을 가능하게 한다.
 
-여기서 한 발 더 나아가서, 단순한 데이터 수집을 넘어 보안 취약점 자체를 스캐닝하는 단계로 넘어갔다. 이때 활용한 게 VulnHunter라는 녀석인데, MCP(Model Context Protocol) 기반으로 설계된 보안 취약점 스캐너다. 이게 정말 물건인 게, 무려 70개가 넘는 보안 도구들을 하나로 엮어서 관리할 수 있었다. 일일이 도구를 설치하고 명령어를 입력할 필요 없이, 통합된 환경에서 스캔을 돌릴 수 있다는 게 엄청난 장점이었다.
+## MCP 기반 보안 취약점 스캐닝 및 AI 분석
 
-단순히 스캔 결과만 쏟아지는 게 아니라, 여기서 AI를 결합해서 분석까지 자동화하는 구조를 만들었다. 스캐너가 찾아낸 수많은 보안 로그를 AI 모델에게 던져주고, 이게 실제로 어떤 위험이 있는지, 어떻게 조치해야 하는지 요약하게 시켰다. 예전 같으면 보안 전문가가 몇 시간 동안 들여다봐야 했을 로그들을 AI가 순식간에 1차 분석을 해주니까 업무 흐름이 완전히 달라졌다.
+수집된 데이터를 바탕으로 보안 취약점을 탐지하는 단계에서는 `VulnHunter`를 활용한다. VulnHunter는 MCP(Model Context Protocol)를 기반으로 설계되어, 서로 다른 보안 도구 간의 인터페이스를 표준화한다.
 
-물론 크롤링과 자동화가 마냥 쉽지만은 않았다. 무턱대고 빠르게 요청을 보내면 서버에 부하를 주거나 차단당하기 십상이다. 그래서 항상 `robots.txt`를 먼저 확인하는 습관을 들였다. 사이트 운영자가 허용한 범위 내에서 움직이는 게 기본이니까. 또 `rate limiting`을 고려해서 요청 사이에 적절한 지연 시간을 넣는 것도 필수적이다. 마지막으로 수집한 데이터의 저작권이나 이용 약관 같은 법적인 고려사항도 빼놓을 수 없다. 기술적으로 완벽하다고 해서 다 쓸 수 있는 건 아니라는 걸 뼈저리게 느꼈다.
+### 1. 통합 스캐닝 아키텍처
+VulnHunter는 70개 이상의 보안 도구(Security Tools)를 하나의 프로토콜로 통합 관리한다. 이를 통해 사용자는 개별 도구의 명령어를 숙지할 필요 없이, 통합된 환경에서 일관된 방식으로 스캔을 수행할 수 있다.
 
-이렇게 만든 자동화 도구들을 나 혼자 터미널에서 검은 글씨로만 보기에는 좀 아쉬웠다. 그래서 Flet이라는 프레임워크를 써서 GUI를 만들어봤다. Flet은 Python만으로 Flutter 느낌의 깔끔한 UI를 만들 수 있어서 정말 편했다. 크롤링 시작 버튼을 누르고, 진행 상황을 프로그레스 바로 확인하고, 결과 리포트를 화면에 바로 띄워주는 기능을 넣으니 확실히 '도구'라는 느낌이 확 살았다.
+### 2. AI 기반 로그 분석 자동화
+스캐닝 과정에서 생성되는 방대한 양의 보안 로그(Security Logs)를 효율적으로 처리하기 위해 LLM(Large Language Model)을 결합한다. 스캐너가 탐지한 취약점 데이터를 AI 모델에 입력값으로 전달하면, AI는 다음과 같은 작업을 수행한다.
+- 취약점의 위험도(Severity) 분류
+- 로그 데이터의 문맥적 분석
+- 조치 방안(Remediation Steps) 요약 생성
 
-결국 단순한 스크립트 하나에서 시작한 게 브라우저 제어, 익명 네트워크 활용, 보안 스캔, 그리고 AI 분석과 GUI까지 이어지는 하나의 시스템이 되었다. 처음엔 그냥 데이터 좀 긁어보려고 시작한 일이었는데, 파고들수록 자동화의 매력이 끝이 없다는 생각이 든다. 앞으로는 또 어떤 도구들을 엮어서 더 효율적인 시스템을 만들 수 있을지 기대된다.
+이러한 구조는 보안 전문가가 수행하던 1차 로그 분석 시간을 획기적으로 단축하며, 분석의 일관성을 유지하는 데 기여한다.
+
+## 시스템 운영 안정성 및 GUI 구현
+
+### 1. 운영 안정성 확보
+자동화 시스템의 안정적인 운영을 위해 다음 세 가지 요소를 준수한다.
+- **Robots.txt 준수**: 웹사이트 운영자가 정의한 크롤링 허용 범위를 우선적으로 확인한다.
+- **Rate Limiting 적용**: 서버 부하를 방지하기 위해 요청 간 적절한 지연 시간(Delay)을 설정한다.
+- **법적 규제 검토**: 수집 데이터의 저작권 및 이용 약관(Terms of Service)을 기술적 구현 단계에서 고려한다.
+
+### 2. GUI(Graphical User Interface) 구현
+터미널 기반의 인터페이스를 넘어 사용자 편의성을 높이기 위해 `Flet` 프레임워크를 사용한다. Flet은 Python 환경에서 Flutter 엔진을 활용하여 데스크톱 애플리케이션 수준의 UI를 구축할 수 있게 한다. 이를 통해 크롤링 진행 상태를 프로그레스 바(Progress Bar)로 시각화하고, 최종 보안 리포트를 GUI 상에서 즉시 확인할 수 있는 통합 제어 환경을 구축한다.
+
+## 마무리
+
+본 시스템은 단순 데이터 수집 스크립트에서 시작하여 브라우저 제어, 익명 네트워크 활용, MCP 기반 보안 스캔, AI 분석, 그리고 GUI 기반 제어까지 아우르는 통합 자동화 파이프라인으로 진화하였다. 이러한 모듈형 아키텍처는 향후 새로운 보안 도구나 분석 모델이 추가되더라도 유연하게 확장될 수 있는 구조적 이점을 가진다.

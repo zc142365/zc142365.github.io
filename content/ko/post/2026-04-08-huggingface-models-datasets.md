@@ -14,129 +14,117 @@ categories:
   - AI/ML
 ---
 
-# LLM 양자화부터 데이터 증류까지: 내가 HuggingFace에 모델과 데이터셋을 올리는 이유
+# LLM 양자화부터 데이터 증류까지: HuggingFace 모델 및 데이터셋 아카이브
 
-최근 LLM(Large Language Model)을 로컬 환경에서 돌려보거나, 특정 목적에 맞게 튜닝하는 작업에 푹 빠져있다. 단순히 남이 만든 모델을 가져다 쓰는 걸 넘어, 직접 데이터를 정제하고 양자화해서 공유해보니 생각보다 배울 게 정말 많았다. 
+본 기술 블로그에서는 HuggingFace(https://huggingface.co/Jongsim) 계정에 업로드된 다양한 대규모 언어 모델(Large Language Model, LLM)과 데이터셋의 구축 목적, 양자화(Quantization) 전략, 그리고 데이터 증류(Distillation) 프로세스를 기술적으로 정리한다.
 
-내 HuggingFace 계정([Jongsim](https://huggingface.co/Jongsim))에 하나둘씩 쌓여가는 모델과 데이터셋들을 정리하면서, 내가 어떤 고민을 하며 작업했는지 기록을 남겨보려고 한다.
+## 1. 모델 라인업 및 아키텍처 특성
 
----
-
-## 1. 어떤 모델들을 만들었나?
-
-내가 올린 모델들을 쭉 보면 크게 두 가지 줄기로 나뉜다. 하나는 Llama 3 기반이고, 다른 하나는 최근 가장 핫한 Qwen 시리즈다.
+업로드된 모델은 크게 Llama 3 기반 모델과 Qwen 시리즈로 구분된다. 각 모델은 특정 목적에 최적화된 가중치(Weights)를 보유하고 있다.
 
 ### Llama 3 시리즈
-Llama 3 기반으로는 `Llama-3-MAAL-8B-Instruct` 모델이 있다. 이건 특정 목적을 위해 튜닝된 버전인데, EXL2 포맷과 GPTQ 포맷 두 가지로 배포했다. Llama 3 70B 모델도 EXL2로 양자화해서 올려두었는데, 이건 고사양 GPU를 가진 유저들이 테스트해볼 수 있게 의도했다.
+`Llama-3-MAAL-8B-Instruct` 모델은 특정 태스크 수행을 위해 미세 조정(Fine-tuning)된 모델이다. 사용자 환경에 따라 선택할 수 있도록 GPTQ(Post-Training Quantization) 및 EXL2(ExLlamaV2) 포맷으로 배포된다. 또한, 고사양 GPU(VRAM 80GB 이상) 환경에서의 테스트를 위해 Llama 3 70B 모델의 EXL2 버전도 포함되어 있다.
 
-### Qwen 3.5 & Heretic 시리즈 (Main Focus)
-사실 내 계정에서 가장 반응이 뜨거운 건 Qwen 3.5 기반의 `heretic` 시리즈다. `Qwen3.5-35B-A3B-heretic` 모델은 Qwen 3.5 MoE(Mixture of Experts) 모델을 베이스로 한다. 
+### Qwen 3.5 & Heretic 시리즈
+가장 높은 활용도를 보이는 `heretic` 시리즈는 Qwen 3.5 MoE(Mixture of Experts) 아키텍처를 기반으로 한다. 
 
-여기서 'heretic'이나 'abliterated'라는 이름이 붙은 이유는 모델의 '검열(Censorship)'을 완화했기 때문이다. 요즘 모델들은 너무 안전함만 추구하다 보니 답변이 지나치게 교과서적이거나, 특정 질문에 "AI로서 답변하기 어렵습니다"라며 회피하는 경우가 많다. 이를 해결하기 위해 모델의 가중치에서 특정 거부 반응을 유도하는 성분을 제거(abliteration)하거나, 더 자유로운 답변을 하도록 튜닝한 모델들이 바로 이 시리즈다.
+* **Abliteration(거부 성분 제거) 기술**: 모델의 과도한 검열(Censorship)을 완화하기 위해 가중치 공간(Weight Space)에서 거부 반응을 유도하는 특정 성분을 제거하는 기법이 적용되었다. 이를 통해 모델이 "AI로서 답변하기 어렵습니다"와 같은 회피형 답변을 줄이고, 보다 자유롭고 직관적인 답변을 생성하도록 설계되었다.
+* **Opus-4.6-Distilled**: Claude 3.5/4.6 Opus 모델의 추론 능력을 이식하기 위해 지식 증류(Knowledge Distillation) 기법을 적용한 모델이다.
 
-특히 `Opus-4.6-Distilled` 버전은 Claude 3.5/4.6 Opus 급의 추론 능력을 이식하려고 노력한 결과물이다.
+## 2. 양자화(Quantization) 포맷별 기술 비교
 
----
-
-## 2. 양자화(Quantization)의 세계: EXL2, GGUF, GPTQ
-
-모델을 만들 때 가장 고민되는 게 바로 '어떤 포맷으로 배포할 것인가'다. 성능과 메모리 사이의 줄타기가 핵심이다.
+모델 배포 시 메모리 점유율(Memory Footprint)과 추론 성능(Inference Performance) 사이의 최적점을 찾기 위해 세 가지 주요 포맷을 사용한다.
 
 ### GPTQ (Post-Training Quantization)
-`Llama-3-MAAL-8B-Instruct-v0.1-GPTQ`처럼 사용하는 방식이다. 4비트 정도로 모델을 압축할 때 가장 대중적이다. 구현이 쉽고 `transformers` 라이브러리와 궁합이 아주 좋다. 하지만 비트 수를 아주 세밀하게 조절하기는 어렵다는 단점이 있다.
+`transformers` 라이브러리와의 호환성이 가장 높으며, 4비트 단위의 압축에 최적화되어 있다. 구현이 표준화되어 있어 범용적인 사용이 가능하지만, 비트(Bit) 수를 세밀하게 조정하기 어렵다는 특징이 있다.
 
 ### GGUF (llama.cpp)
-`Qwen3.5-35B-A3B-heretic-GGUF` 모델들이 여기에 해당한다. `llama.cpp` 프로젝트에서 사용하는 포맷인데, CPU나 Apple Silicon(M1/M2/M3) 환경에서 LLM을 돌릴 때 독보적이다. 메모리 효율이 엄청나고, VRAM이 부족할 때 시스템 RAM을 끌어다 쓰는 능력이 탁월하다.
+`llama.cpp` 프레임워크에서 사용하는 포맷으로, CPU 추론 및 Apple Silicon(M1/M2/M3) 환경에서 높은 효율을 보인다. 메모리 맵핑(Memory Mapping, mmap) 기술을 통해 VRAM 부족 시 시스템 RAM을 활용하는 능력이 탁월하다.
 
 ### EXL2 (ExLlamaV2)
-내가 가장 애정하는 포맷이다. `Qwen2.5-32B-AGI-4.5bpw-exl2` 같은 모델들이 이 포맷이다. EXL2의 최대 장점은 **'비트 단위의 세밀한 조절'**이 가능하다는 것이다. 
+GPU 환경에서 가장 정밀한 제어가 가능한 포맷이다. EXL2의 핵심은 **비트 단위의 세밀한 조절(Fractional Bit-rate Control)**이다.
 
-GPTQ는 보통 4비트 단위로 딱딱 끊기지만, EXL2는 4.2bpw, 4.5bpw, 4.7bpw처럼 소수점 단위로 비트 수를 정할 수 있다. 내 GPU VRAM이 24GB인데 모델이 25GB라면, 4.7bpw로 살짝 깎아서 딱 맞게 올인원(All-in-one) 세팅을 할 수 있다는 뜻이다.
+* **비트 정밀도**: GPTQ가 정수 단위 비트를 사용하는 것과 달리, EXL2는 4.2bpw, 4.5bpw, 4.7bpw와 같이 소수점 단위의 비트(bits per weight, bpw) 설정을 지원한다.
+* **VRAM 최적화**: 예를 들어, 사용 가능한 VRAM이 24GB인 환경에서 모델 크기가 25GB일 경우, bpw를 4.7에서 4.5로 미세 조정하여 모델을 VRAM 내에 완전히 적재(All-in-one loading)할 수 있다.
 
-### bpw(bits per weight)와 성능 트레이드오프
-작업을 하면서 느낀 건데, bpw가 낮아질수록 메모리 점유율은 드라마틱하게 줄어들지만, 지능(Perplexity)도 같이 떨어진다. 
+### bpw에 따른 성능 트레이드오프(Trade-off) 분석
 
-- **4.0bpw 이하**: 모델이 가벼워지긴 하지만, 복잡한 논리 추론에서 '멍청해지는' 게 눈에 보인다.
-- **4.5bpw ~ 5.0bpw**: 내가 가장 추천하는 스윗 스팟(Sweet Spot)이다. 원본 모델과 비교해도 체감 성능 차이가 거의 없으면서 메모리는 절반 가까이 아낄 수 있다.
-- **6.0bpw 이상**: 거의 원본(FP16)에 근접하지만, 굳이 이 정도까지 써야 하나 싶은 생각이 들 때가 있다.
+| bpw 범위 | 메모리 효율 | 추론 성능(Perplexity) | 권장 용도 |
+| :--- | :--- | :--- | :--- |
+| **4.0 이하** | 매우 높음 | 급격한 성능 저하 발생 | 저사양 디바이스 테스트용 |
+| **4.5 ~ 5.0** | 높음 | 원본(FP16) 대비 미미한 차이 | **최적의 스윗 스팟(Sweet Spot)** |
+| **6.0 이상** | 낮음 | 원본과 거의 동일 | 고정밀 연구 및 벤치마크용 |
 
----
+## 3. 데이터셋 구축: 추론 능력의 증류(Distillation)
 
-## 3. 데이터셋: Claude의 지능을 증류(Distillation)하다
-
-모델만큼 공을 들인 게 데이터셋이다. 단순히 인터넷 데이터를 긁어온 게 아니라, 고성능 모델의 '사고 과정'을 학습시키는 데 집중했다.
+모델의 지능은 학습 데이터의 품질에 직결된다. 단순 텍스트 수집이 아닌, 고성능 모델의 사고 과정을 학습시키는 데 집중하였다.
 
 ### Claude Opus Reasoning 데이터셋
-`claude-opus-4.6-reasoning-12k` 시리즈는 내가 가장 공들인 작업이다. Claude 3.5/4.6 Opus 같은 최상급 모델이 문제를 풀 때 보여주는 '단계별 사고 과정(Chain of Thought)'을 추출해서 정리했다. 
+`claude-opus-4.6-reasoning-12k` 시리즈는 최상위 모델의 **단계별 사고 과정(Chain of Thought, CoT)**을 추출하여 구축되었다.
 
-단순히 정답만 있는 게 아니라, "왜 이런 결론에 도달했는지"에 대한 논리적 흐름이 포함되어 있다. 이걸 영어(`en`) 버전과 한국어(`ko`) 버전으로 나누고, 품질을 높이기 위해 필터링(`filtered`) 작업까지 거쳤다. 
+1. **데이터 추출**: Claude 3.5/4.6 Opus가 복잡한 문제를 해결할 때 생성하는 논리적 흐름을 캡처한다.
+2. **언어별 분리**: 영어(`en`)와 한국어(`ko`) 데이터셋을 독립적으로 구성한다.
+3. **필터링(Filtering)**: 논리적 비약이 있거나 품질이 낮은 데이터를 제거하는 정제 과정을 거친다.
 
-이 데이터셋을 통해 모델을 학습시키면, 모델이 단순히 다음 단어를 예측하는 게 아니라 '생각하며 말하는 법'을 배우게 된다. 이게 바로 `heretic-Opus-4.6-Distilled` 모델이 높은 다운로드 수를 기록한 비결이라고 생각한다.
+이 데이터셋을 통해 학습된 모델은 단순한 단어 예측을 넘어, 논리적 인과 관계를 바탕으로 답변을 생성하는 능력을 갖추게 된다.
 
-### SFT(Supervised Fine-Tuning) 데이터셋
-`sft-stage1-reasoning`과 `sft-stage2-tools` 데이터셋은 모델의 기본기를 다지는 용도다. 
-- **Stage 1**: 논리적 추론 능력을 강화한다.
-- **Stage 2**: 모델이 외부 도구(Tool/Function Calling)를 사용하는 법을 익히게 한다.
+### SFT(Supervised Fine-Tuning) 단계별 구성
+모델의 에이전트(Agent) 기능을 강화하기 위해 단계별 SFT 데이터셋을 구축한다.
 
-이런 단계별 데이터셋을 구축해야 모델이 단순 챗봇을 넘어 '에이전트'로서 동작할 수 있다.
+* **Stage 1 (Reasoning)**: 논리적 추론 및 문제 해결 능력 강화.
+* **Stage 2 (Tools)**: 함수 호출(Function Calling) 및 외부 도구 활용 능력 학습.
 
----
+## 4. 실전 활용 가이드 (Quick Start)
 
-## 4. 커뮤니티의 반응과 공유의 의미
-
-결과적으로 `Qwen3.5-35B-A3B-heretic-GGUF` 모델은 다운로드 수가 800회를 넘겼고, 여러 모델이 수백 회 이상의 다운로드를 기록하고 있다. 특히 `abliterated` 모델들에 대해 "답변이 훨씬 시원시원하다"거나 "검열 때문에 답답했는데 이건 다르다"라는 피드백을 받을 때 정말 뿌듯하다.
-
-내가 이런 모델과 데이터셋을 만드는 이유는 명확하다. 
-1. **로컬 LLM의 한계 돌파**: 고가의 클라우드 API 없이도 내 컴퓨터에서 최고 수준의 성능을 내고 싶었다.
-2. **데이터의 가치 증명**: 좋은 모델은 결국 좋은 데이터에서 나온다는 걸 직접 보여주고 싶었다.
-3. **오픈소스 기여**: 내가 고생해서 만든 최적화 포맷(EXL2 등)이 다른 개발자들에게 실질적인 도움이 되길 바랐다.
-
----
-
-## 5. 실전 활용 팁 (Quick Start)
-
-내가 만든 모델들을 사용해보고 싶은 사람들을 위해 간단한 가이드를 적어둔다.
-
-### EXL2 모델 사용하기 (ExLlamaV2)
-EXL2 모델은 `exllamav2` 라이브러리를 써야 제 성능이 나온다.
+### EXL2 모델 추론 (ExLlamaV2)
+EXL2 모델은 `exllamav2` 라이브러리를 사용하여 로드한다.
 
 ```python
 from exllamav2 import ExLlamaV2, ExLlamaV2Config, ExLlamaV2Cache
 
-# 모델 설정
+# 모델 경로 및 설정 로드
 config = ExLlamaV2Config(model_path="Jongsim/Qwen2.5-32B-AGI-4.5bpw-exl2")
 model = ExLlamaV2(config)
 cache = ExLlamaV2Cache(model)
 
-# 추론 루프는 공식 문서를 참고하는 게 가장 정확하다
-# https://github.com/turboderp/exllamav2
+# 추론 프로세스 수행
+# 상세 구현은 공식 문서(https://github.com/turboderp/exllamav2) 참조
 ```
 
-### GGUF 모델 사용하기 (llama.cpp)
-GGUF는 터미널에서 바로 실행해볼 수 있어 간편하다.
+### GGUF 모델 실행 (llama.cpp)
+터미널 환경에서 `llama.cpp`를 통해 즉시 실행 가능하다.
 
 ```bash
-# llama.cpp 빌드 후 실행 예시
+# GGUF 모델 실행 예시
 ./main -m Jongsim/Qwen3.5-35B-A3B-heretic-GGUF/ggml-model-Q4_K_M.gguf \
-       -p "Why is the sky blue?" \
+       -p "Explain the concept of quantum entanglement." \
        -n 512 --color
 ```
 
-### Transformers로 데이터셋 로드하기
-내가 만든 데이터셋을 학습에 써보고 싶다면 이렇게 하면 된다.
+**입출력 예시:**
+* **Input**: `Explain the concept of quantum entanglement.`
+* **Output**: (모델의 논리적 설명 출력)
+
+### 데이터셋 로드 (HuggingFace Datasets)
+구축된 데이터셋은 `datasets` 라이브러리를 통해 즉시 학습에 활용할 수 있다.
 
 ```python
 from datasets import load_dataset
 
 # 한국어 추론 데이터셋 로드
 dataset = load_dataset("Jongsim/claude-opus-4.6-reasoning-12k-ko-filtered-v2")
-print(dataset['train'][0]['instruction'])
+
+# 데이터 샘플 확인
+print(f"Instruction: {dataset['train'][0]['instruction']}")
+print(f"Response: {dataset['train'][0]['response']}")
 ```
 
----
+**출력 예시:**
+```text
+Instruction: [수학 문제 또는 논리 퀴즈]
+Response: [단계별 사고 과정(CoT)이 포함된 정답]
+```
 
-## 마치며
+## 5. 결론
 
-LLM 분야는 정말 빠르게 변한다. 어제의 최신 모델이 오늘의 구형 모델이 되기도 한다. 하지만 모델을 양자화하고, 데이터를 정제하며 얻은 '감각'은 변하지 않는 것 같다. 
-
-앞으로도 더 정교한 데이터셋과, 더 효율적인 양자화 모델로 내 HuggingFace 페이지를 채워나갈 생각이다. 혹시 사용해보고 불편한 점이나 아이디어가 있다면 언제든 피드백을 부탁한다. 즐거운 로컬 LLM 생활 되길!
+LLM 기술의 발전 속도에 대응하기 위해 양자화 효율화와 고품질 데이터셋 구축은 필수적이다. 본 저장소의 모델과 데이터셋은 로컬 환경에서의 LLM 활용도를 극대화하고, 고성능 모델의 추론 능력을 효율적으로 배포하는 것을 목표로 한다. 지속적인 업데이트를 통해 최적화된 모델 아키텍처를 공유할 예정이다.

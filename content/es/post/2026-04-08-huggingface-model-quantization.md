@@ -1,5 +1,5 @@
 ---
-title: "Cómo cuantizar modelos LLM y compartir datasets en HuggingFace"
+title: "Cuantización de modelos LLM y compartir datasets en HuggingFace"
 date: 2026-04-08T14:49:27+09:00
 draft: false
 tags:
@@ -14,67 +14,84 @@ categories:
   - AI/ML
 ---
 
-Últimamente estoy totalmente enganchado a la idea de ejecutar modelos LLM (Large Language Model) de forma local. A medida que los modelos crecen, la presión sobre la VRAM se vuelve más intensa, y de tanto experimentar para solucionar esto, sin darme cuenta he terminado subiendo 13 modelos y 8 datasets a HuggingFace. Al principio solo lo hacía para mi propio uso, pero ver cómo aumentan las descargas me llena de orgullo y me ha motivado a escribir este post para compartir lo que he aprendido en el proceso.
+## Resumen
 
-### ¿Qué formato de cuantización debería usar?
+A medida que el número de parámetros de los Large Language Models (LLM) aumenta, el problema del consumo de memoria de video (VRAM) para la inferencia en entornos locales se vuelve más crítico. Para solucionar esto, es esencial aplicar técnicas de Quantization que compriman los pesos del modelo a un menor número de bits. En este artículo, explicamos el proceso de construcción de 13 modelos cuantizados y 8 datasets de entrenamiento publicados en HuggingFace, así como las características técnicas de cada formato de cuantización.
 
-Al subir modelos, mi mayor dilema fue el formato de cuantización. Como cada formato tiene ventajas y desventajas muy marcadas, decidí preparar varias versiones para que los usuarios puedan elegir según su situación.
+## Características técnicas por formato de cuantización
 
-Primero, **GPTQ** es el método más clásico. Se siente como el estándar de la cuantización de 4bit, por lo que su estabilidad es alta y su accesibilidad es excelente, ya que se puede cargar directamente con la librería `transformers`. **AWQ**, por otro lado, cuantiza considerando la importancia de los pesos, por lo que tiende a ofrecer un mejor rendimiento (Perplexity) que GPTQ. Por eso, lo elegí cuando quería preservar al máximo la inteligencia del modelo.
+Dado que el formato óptimo varía según el hardware del usuario y el motor de inferencia, distribuimos los modelos aplicando diversos métodos de Quantization.
 
-Sin embargo, creo que para los usuarios locales, lo realmente importante es **EXL2** y **GGUF**.
+### GPTQ y AWQ
+**GPTQ (Generative Pre-trained Transformer Quantization)** es un método estándar para la cuantización de 4 bits que ofrece un rendimiento estable mediante Post-Training Quantization (PTQ). Tiene una excelente accesibilidad debido a su alta compatibilidad con la librería `transformers`.
+**AWQ (Activation-aware Weight Quantization)** minimiza el error de cuantización considerando la importancia de los pesos. Al proteger los pesos críticos basados en los valores de activación (Activation), mantiene una Perplexity más baja en comparación con GPTQ, evitando la degradación de la inteligencia del modelo.
 
-**EXL2** es el formato para los usuarios de `exllamav2`, y es una auténtica maravilla. Su mayor ventaja es que permite ajustar el bpw (bits per weight) de forma muy precisa. Si según mi capacidad de VRAM pienso: "Ah, creo que hasta 4.5bpw cabe", puedo usar exactamente esa cantidad. Al cuantizar la serie Qwen esta vez, subí versiones con fragmentos muy pequeños como 2.55, 4.2, 4.5, 4.7 y 5.0bpw; creo que será muy útil para aquellos usuarios que intentan exprimir el máximo rendimiento justo en el límite de su VRAM.
+### EXL2 (ExLlamaV2)
+**EXL2** es un formato diseñado para usuarios que utilizan el motor `exllamav2`, cuya característica principal es la capacidad de ajustar con gran precisión los bits por peso (Bits Per Weight, bpw). Esto permite optimizar el modelo según el límite de capacidad de la VRAM. Por ejemplo, al cuantizar la serie Qwen, se ofrecen configuraciones de bits en unidades finas como 2.55, 4.2, 4.5, 4.7 o 5.0 bpw, permitiendo extraer el máximo rendimiento dentro de la memoria disponible.
 
-**GGUF** es el formato imprescindible para los usuarios de `llama.cpp`. Su mayor fortaleza es que, incluso si la VRAM de la GPU es insuficiente, se puede ejecutar de forma híbrida utilizando la CPU y la RAM. Para los usuarios de MacBook (Apple Silicon) o entornos con tarjetas gráficas limitadas, considero que GGUF es, de hecho, la única alternativa viable.
+### GGUF (GPT-Generated Unified Format)
+**GGUF** es un formato optimizado para la librería `llama.cpp`. Permite realizar una inferencia híbrida (Hybrid Inference) utilizando una combinación de CPU y memoria del sistema (RAM) incluso en entornos con poca VRAM de GPU. Es especialmente eficiente en entornos Mac basados en Apple Silicon (M1/M2/M3, etc.).
 
-### Los modelos cuantizados: Qwen y Llama-3
+## Construcción de modelos cuantizados y modelos especiales
 
-El plato fuerte de este trabajo fue la **serie Qwen**. He cuantizado y subido desde Qwen2.5-32B y 72B hasta el reciente Qwen3.5-35B. Como Qwen es un modelo intrínsecamente inteligente, la pérdida de capacidad tras la cuantización fue menor de lo esperado. Especialmente la sensación de ejecutar el modelo 72B con un bpw adecuado en EXL2... es algo que hay que experimentar en persona.
+### Series Qwen y Llama-3
+Se realizó la cuantización de los modelos Qwen2.5-32B, 72B y Qwen3.5-35B. Debido a que estos modelos poseen una alta densidad de parámetros, la degradación de la inteligencia observada durante la cuantización fue relativamente baja. En el caso de los modelos Llama-3, se utilizan como referencia de benchmark para comparar el rendimiento entre los distintos formatos de cuantización.
 
-Los modelos **Llama-3** tampoco podían faltar. Al haber tantos referentes de la serie Llama, es muy fácil comparar los resultados de la cuantización.
+### Modelos Abliterated
+La serie `heretic/abliterated` ha sido diseñada para controlar la tendencia de rechazo (Refusal tendency) del modelo. Al eliminar matemáticamente ciertos vectores (Vector) que causan que el modelo evite responder, se logra reducir el fenómeno de rechazo de respuestas debido a restricciones éticas o formales, permitiendo generar respuestas más intuitivas.
 
-También he subido algo un poco peculiar: la serie `heretic/abliterated`. Estos son modelos a los que se les ha eliminado la tendencia al "rechazo" (refusal). ¿No les pasa que a veces, al preguntar a un LLM, responde evasivamente con frases como "Es difícil responder como IA" o "Por razones éticas..."? Estos modelos utilizan vectores matemáticos para eliminar esas respuestas de rechazo, logrando que el modelo sea más directo y honesto. Desde un punto de vista práctico, la conversación fluye mucho mejor.
+## Estrategia de construcción de datasets
 
-### Construcción de Datasets: Distillation y SFT
+Para elevar el rendimiento del modelo, hemos construido los datasets siguiendo estas dos estrategias:
 
-No solo he subido modelos; también he dedicado mucho esfuerzo a crear datasets para entrenamiento.
+### Dataset de Distillation
+Es un dataset que utiliza modelos de alto rendimiento, como Claude 3.5 Opus, para extraer de manera sofisticada el proceso de razonamiento (Reasoning Process). Consta de un total de 12,000 muestras que incluyen tanto coreano como inglés, y está optimizado para entrenar la capacidad de razonamiento lógico del modelo mediante procesos de pensamiento paso a paso (Chain-of-Thought, CoT).
 
-En lo que más me he centrado es en el **dataset de Distillation**. Utilizando modelos como Claude 3.5 Opus (o de rendimiento similar a 4.6), he extraído procesos de reasoning (razonamiento) muy sofisticados. He creado un total de 12k muestras mezclando coreano e inglés, incluyendo procesos de pensamiento paso a paso para que el modelo aprenda "cómo pensar". Al entrenar con estos datos, he confirmado que la capacidad lógica del modelo mejora notablemente.
+### Dataset de SFT (Supervised Fine-Tuning)
+Hemos construido un dataset de SFT a gran escala para fortalecer las capacidades básicas y funcionales del modelo.
+- **stage1-reasoning**: Compuesto por 1.3M (1.3 millones) de muestras, se enfoca en asegurar las capacidades fundamentales de razonamiento lógico del modelo.
+- **stage2-tools**: Compuesto por 350k (350 mil) muestras, se utiliza para entrenar la capacidad de ejecución de funciones y Tool Calling (llamada a herramientas externas).
 
-Además, he construido datasets de SFT (Supervised Fine-Tuning) a gran escala:
-- `stage1-reasoning`: Con un volumen de 1.3M de muestras, enfocado en establecer la capacidad de razonamiento básico del modelo.
-- `stage2-tools`: Con 350k muestras, destinado a entrenar al modelo en el manejo de herramientas externas (Tool calling).
+## Ejemplos de implementación técnica
 
-### Experiencia local y conclusiones
-
-En realidad, el inicio de todo este trabajo fue una necesidad personal: "¿Cómo puedo ejecutar estos modelos tan grandes en mi ordenador de forma fluida?". Al cuantizarlos y probarlos localmente, el proceso de monitorear el uso de VRAM mientras ajusto el bpw con EXL2 resulta bastante divertido. Hay una gran satisfacción al cargar un modelo que ocupa justo el límite de mi memoria GPU y ver cómo empieza a generar texto sin problemas.
-
-Desde que los subí a HuggingFace, he estado observando la reacción de la comunidad. Ver cómo suben las descargas me hace sentir que los datasets y modelos en los que tanto he trabajado están siendo útiles para alguien. Especialmente porque hay mucha gente buscando modelos EXL2 con configuraciones de bpw específicas, así que tengo pensado distribuir modelos con ajustes de bits aún más detallados en el futuro.
-
-Si alguien ha probado mis modelos o datasets, me encantaría recibir feedback a través de comentarios o Issues. ¡Espero que todos disfruten de su vida con LLM locales!
-
----
-
-**Documentación oficial y ejemplos de uso de referencia**
-
-**1. Ejemplo de uso de ExLlamaV2 (Carga de modelo EXL2)**
+### 1. Carga de un modelo EXL2 usando ExLlamaV2
 ```python
 from exllamav2 import ExLlamaV2ForCausalLM, ExLlamaV2Config
 
+# Carga de la configuración EXL2 y creación de la instancia del modelo
+# Ruta del modelo: heretic/Qwen2.5-72B-Instruct-EXL2-4.5bpw
 config = ExLlamaV2Config(model_path="heretic/Qwen2.5-72B-Instruct-EXL2-4.5bpw")
 model = ExLlamaV2ForCausalLM.from_pretrained(config)
+
+# Input: Config object
+# Output: Loaded EXL2 model instance
 ```
 
-**2. Ejemplo de uso de llama.cpp (Ejecución de modelo GGUF)**
+### 2. Ejecución de un modelo GGUF usando llama.cpp
 ```bash
+# Ejecución de inferencia por CLI usando un modelo GGUF
+# -m: ruta del archivo del modelo, -n: número de tokens a generar
 ./main -m heretic/Qwen2.5-32B-Instruct-GGUF/q4_k_m.gguf -n 128 --color -p "Hello, how are you?"
+
+# Input: Prompt string
+# Output: Generated text response via CPU/GPU hybrid inference
 ```
 
-**3. Ejemplo de uso de Transformers (Carga de modelo GPTQ/AWQ)**
+### 3. Carga de un modelo GPTQ/AWQ usando Transformers
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+# Configuración de carga del modelo GPTQ
 model_id = "heretic/Llama-3-8B-Instruct-GPTQ"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+# Distribución del modelo en la VRAM de GPU disponible mediante device_map="auto"
 model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto")
+
+# Input: Tokenized text
+# Output: Model prediction
+```
+
+## Conclusión
+
+Este proyecto tiene como objetivo maximizar la eficiencia de la ejecución de LLM en entornos locales, asegurando simultáneamente la diversidad de los formatos de cuantización y la calidad de los datasets. En particular, la función de ajuste detallado de bpw de EXL2 y los datasets de Distillation basados en modelos de alto rendimiento contribuyen a extraer el máximo rendimiento del modelo dentro de recursos limitados. En el futuro, planeamos continuar con la distribución de modelos mediante configuraciones de bits más granulares y actualizaciones de datasets a gran escala.

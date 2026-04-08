@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mobile on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/categories/mobile/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:57 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/categories/mobile/index.xml" rel="self" type="application/rss+xml"/><item><title>使用 React Native 和 Expo 进行移动应用开发</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>使用 React Native 和 Expo 进行移动应用开发</h1><p>作者：JongSim（）</p>
+        
+          <p>最近我尝试将之前基于 Web 开发的 AI VTuber 项目迁移到移动端应用。起初，我只是轻描淡写地想“把 Web 版本移植到移动端就行了”，但真正进入移动端环境后，发现需要考虑的事情比想象中多得多。特别是考虑到 AI 角色需要进行实时语音交互的特性，Web 端与移动端在延迟（Latency）和后台限制方面的差异，成为了不小的挑战。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>Mobile</category></item></channel></rss>

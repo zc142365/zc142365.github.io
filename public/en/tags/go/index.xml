@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Go on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/go/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:38:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/go/index.xml" rel="self" type="application/rss+xml"/><item><title>Building an 8-Language Multilingual Blog with Hugo</title><link>https://zc142365.github.io/en/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Building an 8-Language Multilingual Blog with Hugo</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>As global traffic analysis revealed influxes from various countries, the need to move beyond a single-language blog and build a multilingual support environment became apparent. In this post, I describe the technical process of building a multilingual blog supporting a total of eight languages—including Korean, English, Japanese, Chinese, French, Spanish, Russian, and Arabic—using the Static Site Generator (SSG) Hugo.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

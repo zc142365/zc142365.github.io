@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GPTQ on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/gptq/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/gptq/index.xml" rel="self" type="application/rss+xml"/><item><title>Cuantización de modelos LLM y compartir datasets en HuggingFace</title><link>https://zc142365.github.io/es/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Cuantización de modelos LLM y compartir datasets en HuggingFace</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>A medida que el número de parámetros de los Large Language Models (LLM) aumenta, el problema del consumo de memoria de video (VRAM) para la inferencia en entornos locales se vuelve más crítico. Para solucionar esto, es esencial aplicar técnicas de Quantization que compriman los pesos del modelo a un menor número de bits. En este artículo, explicamos el proceso de construcción de 13 modelos cuantizados y 8 datasets de entrenamiento publicados en HuggingFace, así como las características técnicas de cada formato de cuantización.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

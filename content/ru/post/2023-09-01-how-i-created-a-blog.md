@@ -25,7 +25,7 @@ Jekyll, hugo, hexo
 
 1. Установите node.js и npm (обязательно)
 
-* Адрес для скачивания инсталлятора: <https://nodejs.org/>
+* Адрес для скачивания установщика: <https://nodejs.org/>
 * Я использовал версию node 18.17.1
 
 2. Установите другой менеджер пакетов (опционально)  
@@ -46,7 +46,7 @@ Jekyll, hugo, hexo
 3. Установка и использование hexo
 
 * Поскольку я установил pnpm, я буду проводить объяснение на его основе.
-* Адрес документации hexo: <https://hexo.io/docs/index.html>
+* Адрес установки hexo: <https://hexo.io/docs/index.html>
 
   |  |  |
   | --- | --- |
@@ -75,19 +75,19 @@ Jekyll, hugo, hexo
   |  |  |
   | --- | --- |
   | ``` 1 ``` | ``` theme: vivia ``` |
-* Тема vivia требует дополнительных настроек, поэтому также необходимо заполнить \_config.vivia.yml.
+* Теме vivia требуются дополнительные настройки, поэтому также необходимо заполнить \_config.vivia.yml.
 
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 ``` | ``` # Header menu: Home: / Archives: /archives About: /about rss: /atom.xml  home: style: default           # default, detail  favicon:                   # Path to the custom favicon (e.g. "/favicon.png" if your favicon file is located at /source/favicon.png)  # Banner banner: enable: false            # Display banner url: /assets/banner.png position: center         # Specifies the alignment of the image, see the "object-position" property in CSS onAllPages: true         # Display banner on all pages  # Appearence hue: 270                   # The hue of the theme color (e.g. red: 0, orange: 60, blue: 260, purple: 300, pink: 345)  # Sidebar sidebar: widgets:                 # Plugins to be enabled (profile, category, tag, archive, recent_posts)     normal:                # Scroll along with the page     - profile     sticky:                # Stick to the top of the page     - category     - tag     - archive     - recent_posts  # Widget behavior archive_type: 'monthly' recent_posts_limits: 5  # Personal info avatar:  author: Your Name subtitle: This is the subtitle links: - name: Twitter     icon: fa-brands fa-twitter      # Find icon codes at https://fontawesome.com/search     url: https://twitter.com - name: Steam     icon: fa-brands fa-steam     url: https://store.steampowered.com - name: GitHub     icon: fa-brands fa-github     url: https://github.com  comment: valine:     enable: false     appId:      appKey:      placeholder: Just go go     pageSize: 10     highlight: true     serverURLs:      # Other supported parameters can be added here if needed     # Visit https://valine.js.org/configuration.html for more details   #Analytics gauges_analytics: false google_analytics: false #UA-xxxxxx baidu_analytics: false # ddxxxxxxxxxxxxxxxxx In the https://hm.baidu.com/hm.js? Afterwards  #Copyright copyright: #<a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=Claris"></a> ``` |
 * После создания страницы разверните проект hexo.  
-  Список команд hexo можно найти на <https://hexo.io/docs>
+  Команды hexo можно найти по адресу <https://hexo.io/docs>
 
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 ``` | ``` hexo new page about hexo clean hexo gen hexo server ``` |
 * После ввода вышеуказанных команд развертывание будет доступно по адресу localhost:4000, и соединение будет установлено.  
-  Все вышеперечисленное должно выполняться после создания репозитория на github.  
+  Это необходимо сделать после создания репозитория на github.  
   Если вы убедились, что сервер развернут правильно, настройте \_config.yml для деплоя на github.
 
   |  |  |
@@ -98,7 +98,7 @@ Jekyll, hugo, hexo
   |  |  |
   | --- | --- |
   | ``` 1 ``` | ``` hexo deploy ``` |
-* Если вы дошли до этого этапа, дистрибуция прошла успешно.
+* Если вы дошли до этого этапа, значит, публикация прошла успешно.
 
 Если у вас возникли вопросы по этой статье, пожалуйста, напишите на [zc142365@gmail.com](mailto:zc142365@gmail.com)
 

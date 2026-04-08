@@ -1,5 +1,5 @@
 ---
-title: "Cómo implementar redireccionamiento automático basado en el idioma del navegador en GitHub Pages"
+title: "Implementación de enrutamiento automático basado en el idioma del navegador en GitHub Pages"
 date: 2026-04-08T14:49:27+09:00
 draft: false
 tags:
@@ -12,55 +12,55 @@ categories:
   - Web
 ---
 
-## Implementar redireccionamiento automático basado en el idioma del navegador en sitios multilingües de GitHub Pages
+## Introducción
 
-Al gestionar un blog multilingüe, siempre surge una pregunta constante: "¿Cómo puedo mostrar el contenido en el idioma más conveniente para el usuario nada más entrar al sitio?".
+Para optimizar la experiencia del usuario (User Experience, UX) al operar un sitio multilingüe (Multilingual Site), es esencial contar con una función de redirección (Redirection) automática hacia la ruta que coincida con la configuración de idioma del visitante. En este artículo, describiremos un método técnico para implementar el enrutamiento automático basado en el client-side utilizando JavaScript y APIs del navegador en entornos de hosting estático (Static Hosting) como GitHub Pages, donde no es posible modificar la lógica del lado del servidor.
 
-Mi sitio es un sitio estático construido con Hugo y desplegado en GitHub Pages. Si un usuario que habla japonés accede a la raíz de mi sitio (`example.com/`) y, de repente, se encuentra con una página en coreano, la experiencia de usuario (UX) se ve afectada negativamente, sin importar lo bueno que sea el contenido. Como no podemos obligar a todos los usuarios a buscar un menú de selección de idioma, decidí implementar una función que lea la configuración del navegador y los redirija automáticamente a la ruta correspondiente (`/ja/`, etc.).
+## Limitaciones en entornos de hosting estático
 
-### Un entorno donde el redireccionamiento del lado del servidor es imposible
+En entornos de servidores web comunes (Nginx, Node.js, etc.), se puede analizar el valor de `Accept-Language` en el HTTP Request Header para realizar una redirección inmediata desde el lado del servidor. Sin embargo, GitHub Pages es un servicio de hosting que utiliza el método de generación de sitios estáticos (Static Site Generation, SSG), por lo que no es un entorno donde se pueda controlar el comportamiento del lado del servidor.
 
-Normalmente, la forma estándar de hacer esto es mediante la configuración de Nginx o un entorno de servidor como Node.js, leyendo el encabezado `Accept-Language` de la solicitud. Sin embargo, GitHub Pages es, literalmente, un servicio de hosting "estático". Esto significa que no es un entorno donde podamos manipular la lógica del servidor a nuestro antojo.
+Por lo tanto, en lugar de una redirección del lado del servidor, se debe adoptar un enfoque de enrutamiento del lado del cliente (client-side routing), donde el script cargado en el navegador detecta el entorno del cliente y cambia la ruta.
 
-Al final, mi única opción fue **procesarlo con JavaScript en el lado del cliente (navegador)**. Básicamente, hice que el navegador realizara la tarea que normalmente haría el servidor.
+## Mecanismo de implementación clave
 
-### La estrategia clave: `navigator.language` y `sessionStorage`
+Para resolver los problemas de redirección infinita (Infinite Redirection) y la posible ignorancia de la intención del usuario que pueden surgir al implementar el enrutamiento automático, utilizaremos las siguientes tres estrategias.
 
-Como se puede ver en la documentación de MDN, es muy fácil saber qué idioma utiliza el navegador mediante la API `navigator.language`. Solo tengo que leer este valor y compararlo con mi lista de idiomas soportados.
+### 1. Detección del idioma del navegador
+Utilizamos la API `navigator.language` para identificar el idioma configurado en el navegador del usuario. Dado que este valor contiene códigos de idioma según el estándar ISO 639-1, lo analizamos (parse) y lo comparamos con la lista de idiomas compatibles.
 
-Pero aquí hay un punto importante. Si simplemente detectamos el idioma y redirigimos, podemos caer en problemas de "redireccionamiento infinito" o "redireccionamiento forzado" cuando el usuario intente cambiar el idioma manualmente. Por ejemplo, si un usuario coreano quiere leer contenido en inglés y cambia a la página en inglés, pero cada vez que la página carga es enviado de vuelta al coreano, resultará frustrante.
+### 2. Gestión del estado de la sesión
+Para evitar que ocurra una redirección automática nuevamente cuando el usuario cambia el idioma manualmente, utilizamos `sessionStorage`. Una vez que la redirección se realiza con éxito, se registra un flag específico en el sessionStorage, controlando que el script no se ejecute de nuevo mientras la sesión se mantenga activa.
 
-Por eso decidí utilizar `sessionStorage`. La idea es dejar una marca que diga: "Ya hemos realizado el redireccionamiento basado en el idioma durante esta sesión". De esta manera, el redireccionamiento automático solo funcionará una vez, hasta que el usuario cierre la pestaña del navegador.
+### 3. Optimización del alcance de ejecución
+Si el script se ejecutara en todas las páginas, se producirían cálculos innecesarios. Por ello, utilizamos la variable `.IsHome` del motor de plantillas Hugo para limitar la ejecución del script únicamente cuando se accede a la ruta raíz (`/`).
 
-### Proceso de implementación
+## Implementación detallada
 
-Soporto un total de 8 idiomas: `ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, `ar`. Creé una tabla de mapeo para estos idiomas y diseñé la lógica para que solo se ejecute si el código de idioma del navegador coincide con uno de ellos.
-
-Además, este script no necesita ejecutarse en todo el sitio. Solo debe ejecutarse cuando se accede a la página raíz (home). Como utilizo plantillas de Hugo, puedo manejar esto de forma muy limpia utilizando la variable integrada `.IsHome`. De este modo, cuando el usuario acceda a otras páginas de idioma (por ejemplo, `/en/about/`), el script innecesario no se ejecutará, lo cual es beneficioso para el rendimiento.
-
-El código aplicado es el siguiente:
+La lista de idiomas compatibles es de un total de 8: `ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, `ar`. A continuación se muestra el código JavaScript para implementarlo.
 
 ```html
 {{ if .IsHome }}
 <script>
   (function() {
-    // 1. Verificar en sessionStorage si ya se realizó el redireccionamiento
+    // 1. 세션 스토리지 내 리디렉션 수행 여부 확인
     const redirected = sessionStorage.getItem('languageRedirected');
     if (redirected) return;
 
-    // 2. Mapeo de la lista de idiomas soportados
+    // 2. 지원 가능한 언어 코드 목록 (ISO 639-1 기반)
     const supportedLanguages = ['ko', 'en', 'ja', 'zh-cn', 'fr', 'es', 'ru', 'ar'];
     
-    // 3. Detección del idioma del navegador (MDN: navigator.language)
+    // 3. navigator.language를 통한 브라우저 언어 정보 추출
+    // 예: 'ko-KR' 또는 'en-US' -> 'ko' 또는 'en' 추출
     const userLang = navigator.language || navigator.userLanguage;
-    const shortLang = userLang.split('-')[0]; // 'ko-KR' -> 'ko'
+    const shortLang = userLang.split('-')[0];
 
-    // 4. Verificar si es un idioma soportado y redirigir
+    // 4. 지원 언어 포함 여부 검증 및 리디렉션 수행
     if (supportedLanguages.includes(shortLang)) {
-      // Ir a la ruta del idioma (ej: /ja/)
+      // 해당 언어 경로로 이동 (예: /ja/)
       window.location.pathname = '/' + shortLang + '/';
       
-      // 5. Registrar para no redirigir de nuevo en esta sesión
+      // 5. 현재 세션 동안 리디렉션 재실행 방지를 위한 플래그 저장
       sessionStorage.setItem('languageRedirected', 'true');
     }
   })();
@@ -68,10 +68,19 @@ El código aplicado es el siguiente:
 {{ end }}
 ```
 
-### Reflexiones tras la implementación
+**Ejemplo de entrada/salida (I/O Example):**
 
-Después de implementarlo y realizar las pruebas, los resultados fueron bastante satisfactorios. Al acceder con la configuración de idioma del navegador en inglés, pude ver cómo me redirigía inmediatamente a `/en/`. Lo que más me gustó fue que, gracias a `sessionStorage`, si volvía a la página de inicio desde la página en inglés, no se repetía el redireccionamiento innecesariamente.
+| Categoría | Valor de datos | Notas |
+| :--- | :--- | :--- |
+| **Input (navigator.language)** | `"ja-JP"` | Idioma configurado en el navegador |
+| **Input (sessionStorage)** | `null` | Sin historial de redirección |
+| **Action** | `window.location.pathname = '/ja/'` | Ejecución de cambio de ruta |
+| **Output (sessionStorage)** | `"languageRedirected": "true"` | Registro de estado completado |
 
-Por supuesto, no es perfecto. Para usuarios que usan VPN o cuya preferencia real difiere de la configuración de idioma del navegador, puede seguir siendo incómodo. Por eso, creo que al implementar esta función, es imprescindible colocar un **"Menú de selección manual de idioma (Language Switcher)"** de forma clara en la barra lateral o en el encabezado. El redireccionamiento automático debe ser un "ayudante", no una "imposición".
+## Rendimiento y consideraciones
 
-A pesar de las limitaciones de un sitio estático, fue una experiencia enriquecedora que me permitió profundizar en el uso de las APIs del navegador y del almacenamiento de sesión. Espero que este artículo sea de ayuda para otros desarrolladores que deseen gestionar sitios multilingües con GitHub Pages.
+### Aspecto de rendimiento
+Dado que el script se ejecuta de forma única solo en la página de inicio, el impacto en el rendimiento de la carga de la página (Page Load Performance) es mínimo. En particular, hemos evitado la creación innecesaria de elementos DOM (Document Object Model) utilizando las plantillas condicionales de Hugo.
+
+### Aspecto de UX
+La redirección automática es un medio auxiliar para la comodidad del usuario. Para prever casos como el uso de una VPN o situaciones donde la configuración del navegador no coincide con el idioma preferido real, es imprescindible colocar un menú de selección de idioma (Language Switcher) explícito en el Header o en la Sidebar del sitio. La clave es diseñar el sistema de modo que la redirección automática no vulnere la libertad de elección del usuario.

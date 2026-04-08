@@ -1,5 +1,5 @@
 ---
-title: "Quantifier des modèles LLM et partage de datasets sur HuggingFace"
+title: "Quantification de modèles LLM et partage de datasets sur HuggingFace"
 date: 2026-04-08T14:49:27+09:00
 draft: false
 tags:
@@ -14,67 +14,84 @@ categories:
   - AI/ML
 ---
 
-Ces derniers temps, je suis passionné par l'idée de faire tourner des LLM (Large Language Models) en local. Plus le modèle est grand, plus la pression sur la VRAM est forte. Pour résoudre ce problème, j'ai expérimenté diverses méthodes, et sans m'en rendre compte, j'ai fini par uploader 13 modèles et 8 datasets sur HuggingFace. Au départ, je les ai créés pour mon propre usage, mais voir le nombre de téléchargements augmenter est très gratifiant. J'ai donc décidé d'écrire cet article pour partager ce que j'ai appris durant ce processus.
+## Présentation
 
-### Quel format de quantification choisir ?
+À mesure que le nombre de paramètres des Large Language Models (LLM) augmente, le problème de l'occupation de la mémoire vidéo (VRAM) pour l'inférence en environnement local s'intensifie. Pour y remédier, la technique de Quantization, qui consiste à compresser les poids du modèle vers un nombre de bits plus faible, devient indispensable. Cet article présente le processus de construction de 13 modèles quantifiés et de 8 datasets d'entraînement déployés sur HuggingFace, ainsi que les caractéristiques techniques de chaque format de quantification.
 
-Lors de l'upload des modèles, ma principale préoccupation a été le format de quantification. Comme chaque format possède des avantages et des inconvénients très marqués, j'ai préparé plusieurs versions pour que les utilisateurs puissent choisir celle qui convient à leur situation.
+## Caractéristiques techniques par format de quantification
 
-Tout d'abord, **GPTQ** est l'approche la plus classique. C'est un peu le standard de la quantification 4bit ; il est très stable et facile d'accès car il peut être chargé directement via la bibliothèque `transformers`. **AWQ**, quant à lui, quantifie en tenant compte de l'importance des poids, ce qui a tendance à offrir de meilleures performances (Perplexity) que GPTQ. Je l'ai donc choisi lorsque je voulais préserver au maximum l'intelligence du modèle.
+Le format optimal dépendant de l'environnement matériel de l'utilisateur et du moteur d'inférence, nous déployons différents modes de Quantization Method.
 
-Cependant, pour les utilisateurs locaux, je pense que **EXL2** et **GGUF** sont les plus importants.
+### GPTQ et AWQ
+**GPTQ (Generative Pre-trained Transformer Quantization)** est une méthode standard de quantification 4-bit qui offre des performances stables via la Post-Training Quantization (PTQ). Sa grande compatibilité avec la bibliothèque `transformers` en fait une option très accessible.
+**AWQ (Activation-aware Weight Quantization)** minimise l'erreur de quantification en tenant compte de l'importance des poids. En protégeant les poids critiques basés sur les valeurs d'Activation, il maintient une Perplexity plus faible que le GPTQ et prévient la dégradation de l'intelligence du modèle.
 
-**EXL2** est un format destiné aux utilisateurs de `exllamav2`, et c'est une véritable pépite. Son plus grand avantage est la possibilité de régler très précisément le bpw (bits per weight). Si je me dis : "Tiens, ça devrait passer jusqu'à 4.5bpw avec ma VRAM", je peux utiliser exactement cette valeur. Lors de la quantification de la série Qwen, j'ai proposé des paliers très fins comme 2.55, 4.2, 4.5, 4.7, 5.0bpw. C'est idéal pour les utilisateurs qui veulent tirer le maximum de performances en frôlant la limite de leur VRAM.
+### EXL2 (ExLlamaV2)
+**EXL2** est un format destiné aux utilisateurs de l'engine `exllamav2`, caractérisé par sa capacité à ajuster très finement les bits par poids (Bits Per Weight, bpw). Il permet d'optimiser le modèle en fonction de la limite de capacité de la VRAM. Par exemple, lors de la quantification de la série Qwen, des réglages de bits très précis (2.55, 4.2, 4.5, 4.7, 5.0 bpw, etc.) sont proposés pour extraire les performances maximales dans la mémoire disponible.
 
-**GGUF** est le format indispensable pour les utilisateurs de `llama.cpp`. Sa force majeure est de permettre un fonctionnement hybride (CPU + RAM) même si la VRAM du GPU est insuffisante. Pour les utilisateurs de MacBook (Apple Silicon) ou ceux disposant de configurations graphiques limitées, GGUF est pratiquement la seule alternative viable.
+### GGUF (GPT-Generated Unified Format)
+**GGUF** est un format optimisé pour la bibliothèque `llama.cpp`. Il permet une inférence hybride (Hybrid Inference) utilisant un mélange de CPU et de mémoire système (RAM), même dans des environnements où la VRAM du GPU est insuffisante. Il affiche une efficacité particulièrement élevée sur les environnements Mac basés sur Apple Silicon (M1/M2/M3, etc.).
 
-### Les modèles quantifiés : Qwen et Llama-3
+## Construction de modèles quantifiés et modèles spéciaux
 
-Le cœur de mon travail a porté sur la **série Qwen**. J'ai quantifié et uploadé Qwen2.5-32B, 72B, ainsi que le récent Qwen3.5-35B. Comme les modèles Qwen sont intrinsèquement très intelligents, la perte d'intelligence après quantification est moins perceptible que prévu. Le plaisir de faire tourner le modèle 72B en EXL2 avec un bpw optimisé est... indescriptible, il faut le tester soi-même.
+### Séries Qwen et Llama-3
+La quantification a été effectuée sur les modèles Qwen2.5-32B, 72B et Qwen3.5-35B. Ces modèles possédant une haute densité de paramètres, la dégradation de l'intelligence lors de la quantification a été relativement faible. Pour les modèles Llama-3, ils servent de référence de benchmark pour comparer les performances entre les différents formats de quantification.
 
-Les modèles **Llama-3** ne sont pas en reste. La série Llama bénéficie de tellement de références qu'il est très facile de comparer les résultats de quantification.
+### Modèles Abliterated
+La série `heretic/abliterated` est conçue pour contrôler la tendance au refus (Refusal tendency) du modèle. En supprimant mathématiquement certains vecteurs (Vector) qui surviennent lorsque le modèle évite de répondre, elle réduit les refus de réponses causés par des contraintes éthiques ou formelles, permettant ainsi de générer des réponses plus intuitives.
 
-J'ai aussi uploadé quelque chose d'un peu particulier : la série `heretic/abliterated`. Ce sont des modèles dont on a supprimé la tendance au "refus" (refusal). Vous avez déjà remarqué que parfois, quand on pose une question à un LLM, il esquive en disant "En tant qu'IA, il m'est difficile de répondre..." ou "Pour des raisons éthiques..." ? Ces modèles utilisent une approche mathématique pour supprimer les vecteurs causant ces réactions de refus, permettant ainsi des réponses plus directes et honnêtes. D'un point de vue pratique, la conversation est beaucoup plus fluide.
+## Stratégie de construction des datasets
 
-### Construction de datasets : Distillation et SFT
+Pour améliorer les performances des modèles, nous avons construit des datasets selon deux stratégies distinctes.
 
-Je n'ai pas seulement uploadé des modèles ; j'ai aussi consacré beaucoup d'efforts à la création de datasets pour l'entraînement.
+### Dataset de Distillation
+Ce dataset utilise des modèles haute performance tels que Claude 3.5 Opus pour extraire précisément le processus de raisonnement (Reasoning Process). Composé de 12 000 échantillons incluant le coréen et l'anglais, il inclut des processus de pensée étape par étape (Chain-of-Thought, CoT), ce qui l'optimise pour l'apprentissage des capacités de raisonnement logique du modèle.
 
-Le projet qui m'a demandé le plus de soin est le **dataset de Distillation**. En utilisant des modèles de type Claude 3.5 Opus (ou équivalent performance 4.6), j'ai extrait des processus de raisonnement (reasoning) très sophistiqués. J'ai créé un total de 12k échantillons mélangeant le coréen et l'anglais, en incluant des étapes de pensée structurées pour que le modèle apprenne "comment réfléchir". J'ai constaté qu'en entraînant un modèle avec ces données, sa capacité logique s'améliorait de manière flagrante.
+### Dataset SFT (Supervised Fine-Tuning)
+Un dataset SFT à grande échelle a été construit pour renforcer les capacités fondamentales et fonctionnelles du modèle.
+- **stage1-reasoning** : Composé de 1.3M (1,3 million) d'échantillons, il se concentre sur l'acquisition des capacités de raisonnement logique de base.
+- **stage2-tools** : Composé de 350k (350 000) d'échantillons, il est utilisé pour l'apprentissage de l'appel d'outils externes (Tool Calling) et de l'exécution de fonctions.
 
-En complément, j'ai construit des datasets de SFT (Supervised Fine-Tuning) à grande échelle :
-- `stage1-reasoning` : Environ 1.3M d'échantillons, concentrés sur l'acquisition des capacités de raisonnement de base.
-- `stage2-tools` : 350k échantillons, destinés à apprendre au modèle à manipuler des outils externes (Tool calling).
+## Exemples d'implémentation technique
 
-### Expérience locale et conclusion
-
-Au fond, tout cela a commencé par une frustration personnelle : "Comment puis-je faire tourner ces énormes modèles confortablement sur mon propre ordinateur ?" En quantifiant moi-même et en testant en local, j'ai trouvé très amusant de surveiller l'utilisation de la VRAM tout en ajustant le bpw avec EXL2. Il y a une grande satisfaction à charger un modèle qui remplit exactement la mémoire de son GPU et à voir le texte défiler.
-
-Depuis l'upload sur HuggingFace, je surveille les réactions de la communauté. Voir le nombre de téléchargements grimper me fait réaliser que les modèles et datasets que j'ai créés avec tant d'efforts sont réellement utiles à quelqu'un. Comme beaucoup de gens recherchent des modèles EXL2 avec des réglages de bpw spécifiques, j'envisage de déployer des modèles avec des configurations de bits encore plus fines à l'avenir.
-
-Si vous avez testé mes modèles ou mes datasets, n'hésitez pas à me faire part de vos retours via les commentaires ou les Issues. Profitez bien de votre expérience avec les LLM en local !
-
----
-
-**Documentation officielle et exemples d'utilisation**
-
-**1. Exemple d'utilisation ExLlamaV2 (Chargement d'un modèle EXL2)**
+### 1. Chargement d'un modèle EXL2 avec ExLlamaV2
 ```python
 from exllamav2 import ExLlamaV2ForCausalLM, ExLlamaV2Config
 
+# Chargement de la configuration EXL2 et création de l'instance du modèle
+# Chemin du modèle : heretic/Qwen2.5-72B-Instruct-EXL2-4.5bpw
 config = ExLlamaV2Config(model_path="heretic/Qwen2.5-72B-Instruct-EXL2-4.5bpw")
 model = ExLlamaV2ForCausalLM.from_pretrained(config)
+
+# Input: Config object
+# Output: Loaded EXL2 model instance
 ```
 
-**2. Exemple d'utilisation llama.cpp (Exécution d'un modèle GGUF)**
+### 2. Exécution d'un modèle GGUF avec llama.cpp
 ```bash
+# Exécution de l'inférence CLI avec un modèle GGUF
+# -m: chemin du fichier modèle, -n: nombre de tokens générés
 ./main -m heretic/Qwen2.5-32B-Instruct-GGUF/q4_k_m.gguf -n 128 --color -p "Hello, how are you?"
+
+# Input: Prompt string
+# Output: Generated text response via CPU/GPU hybrid inference
 ```
 
-**3. Exemple d'utilisation Transformers (Chargement d'un modèle GPTQ/AWQ)**
+### 3. Chargement d'un modèle GPTQ/AWQ avec Transformers
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+# Configuration de chargement du modèle GPTQ
 model_id = "heretic/Llama-3-8B-Instruct-GPTQ"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+# Distribution du modèle sur la mémoire GPU disponible via device_map="auto"
 model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto")
+
+# Input: Tokenized text
+# Output: Model prediction
+```
+
+## Conclusion
+
+Ce projet visait à maximiser l'efficacité de l'exécution des LLM en environnement local en garantissant simultanément la diversité des formats de quantification et la qualité des datasets. En particulier, la fonction de réglage précis du bpw d'EXL2 et les datasets de Distillation basés sur des modèles haute performance contribuent à tirer le meilleur parti des performances du modèle malgré des ressources limitées. À l'avenir, nous prévoyons de poursuivre le déploiement de modèles via des réglages de bits encore plus fins et des mises à jour de datasets à grande échelle.

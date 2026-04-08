@@ -12,13 +12,18 @@ categories:
   - Web
 ---
 
-While analyzing my blog traffic recently, I noticed unexpected visitors from all over the world. It occurred to me that instead of just posting content in Korean, I should build a structure that allows me to communicate with people globally. So, I decided to take the plunge and build a multilingual blog supporting a whopping 8 languages using Hugo. It was quite a massive project, including Korean, English, Japanese, Chinese, French, Spanish, Russian, and even Arabic.
+## Overview
 
-When I first started the Hugo configuration, my biggest dilemma was how to implement the multilingual aspect. Hugo offers two main ways: appending a language code to the filename or separating the `contentDir` for each language. As the volume of posts grows, I felt the filename method would become a management nightmare, so I chose the `contentDir` approach, which divides directories by language. This makes the structure feel much cleaner since the content folders for each language are completely isolated.
+As global traffic analysis revealed influxes from various countries, the need to move beyond a single-language blog and build a multilingual support environment became apparent. In this post, I describe the technical process of building a multilingual blog supporting a total of eight languages—including Korean, English, Japanese, Chinese, French, Spanish, Russian, and Arabic—using the Static Site Generator (SSG) Hugo.
 
-Following the Hugo official documentation, I configured the `contentDir` for each language in the `hugo.toml` file.
+## Designing Multilingual Content Structure
+
+There are two main ways to implement multilingualism in Hugo. The first is by appending a language code as a suffix to the filename, and the second is by separating the content directory for each language. As the volume of content increases, the filename-based approach leads to an exponential rise in management complexity. Therefore, this project adopted a structure that operates `contentDir` independently for each language.
+
+Specific configurations are performed in the `[languages]` section of the `hugo.toml` file by specifying the `contentDir` and `weight` for each language.
 
 ```toml
+# Example hugo.toml configuration
 [languages]
   [languages.en]
     languageName = 'English'
@@ -30,9 +35,11 @@ Following the Hugo official documentation, I configured the `contentDir` for eac
     weight = 2
 ```
 
-With this setup, I could manage folders like `content/en` and `content/ko` separately. Since the folder structure was clear, it was easy to modify or manage posts for a specific language without getting confused.
+By physically separating directories such as `content/en` and `content/ko` through this configuration, I minimized interference when modifying or managing content for a specific language and ensured clarity in the directory structure.
 
-However, translating the posts was only half the battle. I also had to translate UI strings like "Read More" or "Search." I knew that hardcoding these would lead to a maintenance hell later, so I utilized Hugo's `i18n` feature. This method involves creating `.toml` files for each language inside the `i18n` folder to manage UI messages.
+## UI Internationalization using i18n
+
+In addition to the main content, multilingual processing of User Interface (UI) elements such as 'Read More' or 'Search' is essential. Since hardcoding these reduces maintenance efficiency, I utilized Hugo's Internationalization (i18n) feature. This involves managing UI messages by creating language-specific `.toml` files within the `i18n` directory.
 
 ```toml
 # i18n/en.toml
@@ -44,14 +51,58 @@ other = "Read More"
 other = "더 읽기"
 ```
 
-By doing this, I can call them in templates using `{{ i18n "read_more" }}`, and Hugo will automatically fetch the string that matches the current language. For UI translation, this definitely seems like the right way to go.
+Within the template files, Hugo functions are called as follows to dynamically render strings that match the currently active language.
 
-The biggest hurdle, of course, was the translation work itself. It was nearly impossible for a human to manually translate posts into eight different languages. To solve this, I built an automated translation pipeline using a local LLM. I wrote a Python script that reads the existing Markdown files, sends them to a local LLM API, and saves the translated results back into the designated language folders. At first, the translation quality was inconsistent, but by refining the prompts, I managed to ensure that technical blog terminology was preserved accurately. Thanks to this pipeline, the time required to populate content for eight languages was drastically reduced.
+```html
+<!-- templates/partials/read-more.html -->
+<!-- Outputs a string automatically translated according to the current language setting -->
+<a href="{{ .RelPermalink }}">{{ i18n "read_more" }}</a>
 
-Among all the languages, Arabic (ar) was particularly tricky. Since Arabic is a Right-to-Left (RTL) language, simply translating the text wasn't enough; the entire layout had to be flipped. I had to properly utilize the `direction: rtl;` property in CSS and ensure that the `dir` attribute was dynamically applied to the `html` tag for each language. I let out a sigh when I first saw the broken layout on the Arabic page, but fortunately, I was able to resolve it cleanly by controlling the HTML attributes.
+<!-- Output example (KO) -->
+<a href="/posts/example/">더 읽기</a>
 
-I also encountered unexpected obstacles during the deployment stage. I struggled quite a bit with language code issues while deploying to GitHub Pages, especially with the Chinese setting. I intended to use `zh`, but some environments required `zh-cn`, which caused pathing issues. Ultimately, I had to cross-reference the official documentation with the deployment environment's requirements to match each language code one by one. This process made me realize that a language code isn't just a name—it's a critical key that determines the paths for the entire system.
+<!-- Output example (EN) -->
+<a href="/posts/example/">Read More</a>
+```
 
-Lastly, the most important thing in a multilingual blog is communication. Without a comment feature, a blog becomes a one-way bulletin board. I implemented a comment system using `utterances`. Since `utterances` operates based on GitHub Issues, I confirmed that the comment section generates correctly according to the path of each language. This has created an environment where users from all over the world can freely leave their thoughts in their own languages.
+## Building an LLM-based Automated Translation Pipeline
 
-Building an 8-language blog taught me that the flow of content and the details of the layout are just as important as the technical configuration. It wasn't just about increasing the number of languages; the process of ensuring that users from each linguistic background felt a sense of familiarity was quite enjoyable. Now, I feel my blog is ready to be read anywhere in the world.
+Manually translating vast amounts of content across eight languages is inefficient, so I built an automated translation pipeline using a Large Language Model (LLM) running in a local environment. 
+
+The pipeline's operational process is as follows:
+1. Load existing Markdown files via a Python script.
+2. Send the loaded text to a local LLM API. At this stage, a carefully designed prompt is included to ensure that technical terminology in the blog is not distorted.
+3. Receive the translated output and save it as a new Markdown file within the designated language-specific `contentDir`.
+
+This process shortened content creation time and maintained the consistency of technical terms through prompt engineering.
+
+## Handling RTL (Right-to-Left) Layouts
+
+Languages such as Arabic (ar) use a Right-to-Left (RTL) direction where text flows from right to left. This means that beyond simple text translation, the entire layout of the web page must be flipped. 
+
+To solve this, I implemented logic to dynamically insert a `dir` attribute into the HTML `<html>` tag, representing the directionality of the current language.
+
+```html
+<!-- layouts/_default/baseof.html -->
+<!DOCTYPE html>
+<html lang="{{ .Language.Lang }}" dir="{{ if eq .Language.Lang "ar" }}rtl{{ else }}ltr{{ end }}">
+<head>
+    ...
+</head>
+<body>
+    ...
+</body>
+</html>
+```
+
+At the CSS level, I controlled the alignment and flow of the layout using the `direction: rtl;` property, designing it to provide a seamless User Experience (UX) for Arabic users.
+
+## Deployment and External Service Integration
+
+During the deployment process via GitHub Pages, path issues occurred due to Language Code settings. In particular, when setting up Chinese (`zh`), some environments required sub-codes like `zh-cn`, so I analyzed the requirements of each deployment environment to align the language codes. I confirmed that a language code is not just a simple name but a key identifier that determines the system's path.
+
+Additionally, I introduced `utterances`, a comment system based on GitHub Issues, to facilitate communication among global users. Since `utterances` creates independent comment sections according to each language's path, user feedback can be systematically collected even in a multilingual environment.
+
+## Conclusion
+
+By utilizing Hugo's `contentDir` separation method, `i18n` features, and layout control through RTL support, I successfully built a multilingual blog supporting eight languages. I confirmed that layout details considering language-specific characteristics, in addition to technical configurations, are key elements that determine the quality of a multilingual service.

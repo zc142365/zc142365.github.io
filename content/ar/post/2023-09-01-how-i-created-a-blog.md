@@ -9,7 +9,7 @@ summary: "من اختيار framework Hexo إلى إعداد القالب"
 
 ## لماذا الـ Framework؟
 
-لإنشاء مدونة بسرعة، بحثت عن framework يسهل عملية إنشاء مدونة static.
+لإنشاء مدونة بسرعة، بحثت عن framework يسهل عملية إنشاء مدونة ثابتة (static blog).
 
 ## الأطر التي وجدتها واخترتها
 
@@ -45,7 +45,7 @@ Jekyll, hugo, hexo
 
 3. تثبيت واستخدام hexo
 
-* بما أنني قمت بتثبيت pnpm، سأقوم بالشرح بناءً على pnpm.
+* بما أنني قمت بتثبيت pnpm، سأشرح الخطوات بناءً على pnpm.
 * رابط تثبيت hexo: <https://hexo.io/docs/index.html>
 
   |  |  |
@@ -80,20 +80,20 @@ Jekyll, hugo, hexo
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 ``` | ``` # Header menu: Home: / Archives: /archives About: /about rss: /atom.xml  home: style: default           # default, detail  favicon:                   # Path to the custom favicon (e.g. "/favicon.png" if your favicon file is located at /source/favicon.png)  # Banner banner: enable: false            # Display banner url: /assets/banner.png position: center         # Specifies the alignment of the image, see the "object-position" property in CSS onAllPages: true         # Display banner on all pages  # Appearence hue: 270                   # The hue of the theme color (e.g. red: 0, orange: 60, blue: 260, purple: 300, pink: 345)  # Sidebar sidebar: widgets:                 # Plugins to be enabled (profile, category, tag, archive, recent_posts)     normal:                # Scroll along with the page     - profile     sticky:                # Stick to the top of the page     - category     - tag     - archive     - recent_posts  # Widget behavior archive_type: 'monthly' recent_posts_limits: 5  # Personal info avatar:  author: Your Name subtitle: This is the subtitle links: - name: Twitter     icon: fa-brands fa-twitter      # Find icon codes at https://fontawesome.com/search     url: https://twitter.com - name: Steam     icon: fa-brands fa-steam     url: https://store.steampowered.com - name: GitHub     icon: fa-brands fa-github     url: https://github.com  comment: valine:     enable: false     appId:      appKey:      placeholder: Just go go     pageSize: 10     highlight: true     serverURLs:      # Other supported parameters can be added here if needed     # Visit https://valine.js.org/configuration.html for more details   #Analytics gauges_analytics: false google_analytics: false #UA-xxxxxx baidu_analytics: false # ddxxxxxxxxxxxxxxxxx In the https://hm.baidu.com/hm.js? Afterwards  #Copyright copyright: #<a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=Claris"></a> ``` |
-* بعد إنشاء الصفحة، قم بعمل deploy لمشروع hexo.  
+* بعد إنشاء الصفحة، قم بنشر مشروع hexo.  
   ويمكن العثور على أوامر hexo في <https://hexo.io/docs>
 
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 ``` | ``` hexo new page about hexo clean hexo gen hexo server ``` |
-* بعد إدخال الأمر أعلاه، ستكتمل عملية الـ deployment على localhost:4000 ويكون الاتصال ممكناً.  
-  يجب القيام بذلك بعد إنشاء repository على github.  
-  إذا تأكدت من أن الـ server قد تم عمل deploy له بشكل جيد، فقم بضبط الإعدادات في \_config.yml للقيام بالـ deploy إلى github.
+* بعد إدخال الأمر أعلاه، ستكتمل عملية النشر على localhost:4000 ويمكنك الاتصال بها.  
+  يجب القيام بالخطوة أعلاه بعد إنشاء repository على github.  
+  إذا تأكدت من أن الـ server قد تم نشره بشكل جيد، فقم بضبط الإعدادات في \_config.yml للنشر على github.
 
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 5 6 ``` | ``` url: https://Myname.github.io  deploy:     type: 'git'     repo: https://github.com/Myname/myname.github.io     branch: main ``` |
-* هذا الأمر هو أمر hexo مخصص للـ deployment، ويجب تنفيذه بافتراض أنك أكملت إعداد \_config.yml وأعددت حساب github.
+* هذا الأمر هو أمر hexo للنشر، ويجب تنفيذه بافتراض أنك أكملت إعداد \_config.yml وأعددت حساب github.
 
   |  |  |
   | --- | --- |

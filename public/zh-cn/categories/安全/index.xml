@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>安全 on JongSim's Blog</title><link>https://zc142365.github.io/zh-cn/categories/%E5%AE%89%E5%85%A8/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>zh-cn</language><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:13 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/zh-cn/categories/%E5%AE%89%E5%85%A8/index.xml" rel="self" type="application/rss+xml"/><item><title>从 Web Crawling 到安全自动化</title><link>https://zc142365.github.io/zh-cn/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/zh-cn/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>从 Web Crawling 到安全自动化</h1><p>作者：JongSim（）</p>
+        
+          <p>最近我沉迷于自动化，一直在尝试做各种东西。起初只是做一些简单的爬虫，比如从网站抓取商品信息或提取特定页面的 URL，但随着规模不断扩大，现在已经涉足到了安全测试自动化的领域。</p>
+        
+        <hr><p>本文2026-04-08首发于<a href='https://zc142365.github.io/'>JongSim's Blog</a>，最后修改于2026-04-08</p>]]></description><category>安全</category></item></channel></rss>

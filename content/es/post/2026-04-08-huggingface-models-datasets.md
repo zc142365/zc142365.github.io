@@ -1,5 +1,5 @@
 ---
-title: "Resumen de mis modelos y datasets en HuggingFace"
+title: "Resumen completo de mis modelos y datasets en HuggingFace"
 date: 2026-04-08T15:07:12+09:00
 draft: false
 tags:
@@ -14,129 +14,117 @@ categories:
   - AI/ML
 ---
 
-# Desde la cuantización de LLM hasta la destilación de datos: Por qué subo modelos y datasets a HuggingFace
+# Desde la cuantización de LLM hasta la destilación de datos: Archivo de modelos y datasets en HuggingFace
 
-Últimamente estoy totalmente inmerso en el trabajo de ejecutar LLM (Large Language Models) en entornos locales o ajustarlos para propósitos específicos. Más allá de simplemente usar modelos creados por otros, el proceso de limpiar datos y realizar cuantizaciones para compartirlos me ha enseñado mucho más de lo que esperaba.
+En este blog técnico, se detallan de manera técnica los objetivos de construcción, las estrategias de Quantization y los procesos de destilación de datos (Distillation) de los diversos Large Language Models (LLM) y datasets alojados en la cuenta de HuggingFace (https://huggingface.co/Jongsim).
 
-Mientras organizo los modelos y datasets que se van acumulando en mi cuenta de HuggingFace ([Jongsim](https://huggingface.co/Jongsim)), quiero dejar constancia de las reflexiones y decisiones que he tomado durante este proceso.
+## 1. Línea de modelos y características de arquitectura
 
----
-
-## 1. ¿Qué modelos he creado?
-
-Si observas los modelos que he subido, se dividen principalmente en dos ramas: una basada en Llama 3 y otra en la serie Qwen, que es la más popular actualmente.
+Los modelos subidos se dividen principalmente en modelos basados en Llama 3 y la serie Qwen. Cada modelo posee Weights optimizados para propósitos específicos.
 
 ### Serie Llama 3
-Dentro de la base de Llama 3, tengo el modelo `Llama-3-MAAL-8B-Instruct`. Es una versión ajustada para un propósito específico y la he distribuido en dos formatos: EXL2 y GPTQ. También he subido el modelo Llama 3 70B cuantizado en EXL2, pensado para que los usuarios con GPUs de gama alta puedan probarlo.
+El modelo `Llama-3-MAAL-8B-Instruct` es un modelo sometido a Fine-tuning para tareas específicas. Se distribuye en formatos GPTQ (Post-Training Quantization) y EXL2 (ExLlamaV2) para que el usuario pueda elegir según su entorno. Además, se incluye una versión EXL2 del modelo Llama 3 70B para pruebas en entornos de GPU de alto rendimiento (VRAM de 80GB o más).
 
-### Serie Qwen 3.5 & Heretic (Enfoque principal)
-De hecho, lo que más tracción está teniendo en mi cuenta es la serie `heretic` basada en Qwen 3.5. El modelo `Qwen3.5-35B-A3B-heretic` utiliza como base el modelo Qwen 3.5 MoE (Mixture of Experts).
+### Serie Qwen 3.5 & Heretic
+La serie `heretic`, que presenta la mayor utilidad, se basa en la arquitectura Qwen 3.5 MoE (Mixture of Experts).
 
-La razón por la que llevan nombres como 'heretic' o 'abliterated' es porque he mitigado la 'censura' del modelo. Hoy en día, muchos modelos buscan ser "demasiado seguros", lo que resulta en respuestas excesivamente de manual o en evasivas como "como IA, es difícil responder a esto". Para solucionar esto, esta serie utiliza técnicas para eliminar (abliteration) ciertos componentes que inducen respuestas de rechazo o ha sido ajustada para ofrecer respuestas más libres.
+* **Técnica de Abliteration (Eliminación de componentes de rechazo)**: Se ha aplicado una técnica para eliminar componentes específicos en el Weight Space que inducen respuestas de rechazo, con el fin de mitigar la censura excesiva del modelo. Esto permite que el modelo reduzca respuestas evasivas como "Es difícil responder como una IA" y genere respuestas más libres e intuitivas.
+* **Opus-4.6-Distilled**: Un modelo que aplica técnicas de Knowledge Distillation para transferir la capacidad de razonamiento de los modelos Claude 3.5/4.6 Opus.
 
-Especialmente, la versión `Opus-4.6-Distilled` es el resultado de un esfuerzo por transferir la capacidad de razonamiento de modelos de nivel Claude 3.5/4.6 Opus.
+## 2. Comparación técnica por formato de Quantization
 
----
-
-## 2. El mundo de la cuantización (Quantization): EXL2, GGUF, GPTQ
-
-Al crear un modelo, la mayor preocupación es: "¿en qué formato lo distribuyo?". La clave es el equilibrio entre rendimiento y memoria.
+Para encontrar el punto óptimo entre el Memory Footprint y el Inference Performance durante la distribución de modelos, utilizamos tres formatos principales.
 
 ### GPTQ (Post-Training Quantization)
-Es el método utilizado en modelos como `Llama-3-MAAL-8B-Instruct-v0.1-GPTQ`. Es el más popular para comprimir modelos a unos 4 bits. Es fácil de implementar y tiene una excelente compatibilidad con la librería `transformers`. Sin embargo, su desventaja es que es difícil ajustar el número de bits con mucha precisión.
+Tiene la mayor compatibilidad con la librería `transformers` y está optimizado para la compresión en unidades de 4 bits. Su implementación es estandarizada, lo que permite un uso generalizado, pero tiene la característica de que es difícil ajustar con precisión el número de bits (Bit).
 
 ### GGUF (llama.cpp)
-Aquí entran los modelos `Qwen3.5-35B-A3B-heretic-GGUF`. Es el formato utilizado en el proyecto `llama.cpp` y es imbatible cuando se ejecutan LLM en entornos de CPU o Apple Silicon (M1/M2/M3). Su eficiencia de memoria es increíble y tiene una capacidad excelente para utilizar la RAM del sistema cuando la VRAM es insuficiente.
+Es el formato utilizado por el framework `llama.cpp` y muestra una alta eficiencia en inferencia por CPU y entornos Apple Silicon (M1/M2/M3). Gracias a la tecnología de Memory Mapping (mmap), tiene una capacidad excelente para utilizar la RAM del sistema cuando la VRAM es insuficiente.
 
 ### EXL2 (ExLlamaV2)
-Es mi formato favorito. Modelos como `Qwen2.5-32B-AGI-4.5bpw-exl2` utilizan este formato. La mayor ventaja de EXL2 es que permite un **'ajuste fino por bits'**.
+Es el formato que permite el control más preciso en entornos GPU. El núcleo de EXL2 es el **control detallado por bits (Fractional Bit-rate Control)**.
 
-Mientras que GPTQ suele saltar en bloques de 4 bits, en EXL2 puedes definir el número de bits con decimales, como 4.2bpw, 4.5bpw o 4.7bpw. Si mi GPU tiene 24GB de VRAM pero el modelo pesa 25GB, puedo reducirlo ligeramente a 4.7bpw para lograr una configuración "all-in-one" perfecta.
+* **Precisión de bits**: A diferencia de GPTQ, que utiliza bits enteros, EXL2 admite configuraciones de bits (bits per weight, bpw) con decimales, como 4.2bpw, 4.5bpw o 4.7bpw.
+* **Optimización de VRAM**: Por ejemplo, en un entorno con 24GB de VRAM disponibles, si el tamaño del modelo es de 25GB, se puede ajustar finamente el bpw de 4.7 a 4.5 para lograr una carga completa del modelo dentro de la VRAM (All-in-one loading).
 
-### bpw (bits per weight) y el compromiso de rendimiento (trade-off)
-A través de mi experiencia, he notado que cuanto menor es el bpw, el uso de memoria disminuye drásticamente, pero la inteligencia (Perplexity) también cae.
+### Análisis de Trade-off de rendimiento según el bpw
 
-- **Menos de 4.0bpw**: El modelo es ligero, pero se nota que se vuelve "torpe" en razonamientos lógicos complejos.
-- **4.5bpw ~ 5.0bpw**: Es el "sweet spot" que más recomiendo. La diferencia de rendimiento percibido respecto al modelo original es casi nula, pero ahorras casi la mitad de memoria.
-- **Más de 6.0bpw**: Se acerca casi al original (FP16), pero a veces me pregunto si realmente vale la pena llegar a ese nivel.
+| Rango de bpw | Eficiencia de memoria | Rendimiento de inferencia (Perplexity) | Uso recomendado |
+| :--- | :--- | :--- | :--- |
+| **Menor a 4.0** | Muy alta | Degradación drástica del rendimiento | Pruebas en dispositivos de gama baja |
+| **4.5 ~ 5.0** | Alta | Diferencia mínima respecto al original (FP16) | **Sweet Spot óptimo** |
+| **6.0 o más** | Baja | Casi idéntico al original | Investigación de alta precisión y benchmarks |
 
----
+## 3. Construcción de Datasets: Destilación (Distillation) de la capacidad de razonamiento
 
-## 3. Datasets: Destilando (Distillation) la inteligencia de Claude
+La inteligencia de un modelo está directamente ligada a la calidad de sus datos de entrenamiento. En lugar de una simple recolección de texto, nos hemos centrado en enseñar el proceso de pensamiento de modelos de alto rendimiento.
 
-He dedicado tanto esfuerzo a los datasets como a los modelos. No se trata solo de extraer datos de internet, sino de centrarse en enseñar el 'proceso de pensamiento' de modelos de alto rendimiento.
+### Dataset de Claude Opus Reasoning
+La serie `claude-opus-4.6-reasoning-12k` se construyó extrayendo el **proceso de pensamiento paso a paso (Chain of Thought, CoT)** de los modelos de nivel superior.
 
-### Dataset de razonamiento Claude Opus
-La serie `claude-opus-4.6-reasoning-12k` es mi trabajo más meticuloso. He extraído y organizado el 'proceso de pensamiento paso a paso (Chain of Thought)' que muestran los modelos de élite como Claude 3.5/4.6 Opus al resolver problemas.
+1. **Extracción de datos**: Se captura el flujo lógico que genera Claude 3.5/4.6 Opus al resolver problemas complejos.
+2. **Separación por idioma**: Se configuran de forma independiente los datasets en inglés (`en`) y coreano (`ko`).
+3. **Filtrado (Filtering)**: Se realiza un proceso de refinamiento para eliminar datos de baja calidad o con saltos lógicos.
 
-No contiene solo la respuesta correcta, sino el flujo lógico de "por qué se llegó a esa conclusión". He dividido esto en versiones en inglés (`en`) y coreano (`ko`), y he pasado por un proceso de filtrado (`filtered`) para elevar la calidad.
+Los modelos entrenados con este dataset adquieren la capacidad de generar respuestas basadas en relaciones causales lógicas, yendo más allá de la simple predicción de palabras.
 
-Si entrenas un modelo con este dataset, el modelo no solo aprenderá a predecir la siguiente palabra, sino a 'aprender a pensar mientras habla'. Creo que este es el secreto de por qué el modelo `heretic-Opus-4.6-Distilled` tiene tantas descargas.
+### Configuración por etapas de SFT (Supervised Fine-Tuning)
+Para fortalecer las funciones de Agente del modelo, construimos datasets de SFT por etapas.
 
-### Datasets de SFT (Supervised Fine-Tuning)
-Los datasets `sft-stage1-reasoning` y `sft-stage2-tools` sirven para asentar las bases del modelo.
-- **Stage 1**: Refuerza la capacidad de razonamiento lógico.
-- **Stage 2**: Enseña al modelo cómo utilizar herramientas externas (Tool/Function Calling).
+* **Stage 1 (Reasoning)**: Refuerzo de la capacidad de razonamiento lógico y resolución de problemas.
+* **Stage 2 (Tools)**: Aprendizaje de Function Calling y el uso de herramientas externas.
 
-Es necesario construir estos datasets por etapas para que el modelo pueda actuar como un 'agente' y no solo como un chatbot simple.
+## 4. Guía de uso práctico (Quick Start)
 
----
-
-## 4. Reacción de la comunidad y el significado de compartir
-
-Como resultado, el modelo `Qwen3.5-35B-A3B-heretic-GGUF` ha superado las 800 descargas, y varios otros modelos superan las cientos de descargas. Me siento muy satisfecho cuando recibo feedback sobre los modelos `abliterated`, diciendo cosas como "las respuestas son mucho más directas" o "estaba frustrado por la censura, pero esto es diferente".
-
-Mis razones para crear estos modelos y datasets son claras:
-1. **Superar los límites del LLM local**: Quería obtener un rendimiento de nivel superior en mi propia computadora sin depender de costosas APIs en la nube.
-2. **Demostrar el valor de los datos**: Quería mostrar directamente que un buen modelo proviene, en última instancia, de buenos datos.
-3. **Contribuir al Open Source**: Esperaba que los formatos optimizados que tanto esfuerzo me costó crear (como EXL2) fueran de ayuda real para otros desarrolladores.
-
----
-
-## 5. Consejos prácticos (Quick Start)
-
-Para quienes quieran probar mis modelos, dejo una pequeña guía.
-
-### Cómo usar modelos EXL2 (ExLlamaV2)
-Para obtener el máximo rendimiento de un modelo EXL2, debes usar la librería `exllamav2`.
+### Inferencia de modelos EXL2 (ExLlamaV2)
+Los modelos EXL2 se cargan utilizando la librería `exllamav2`.
 
 ```python
 from exllamav2 import ExLlamaV2, ExLlamaV2Config, ExLlamaV2Cache
 
-# Configuración del modelo
+# Cargar ruta del modelo y configuración
 config = ExLlamaV2Config(model_path="Jongsim/Qwen2.5-32B-AGI-4.5bpw-exl2")
 model = ExLlamaV2(config)
 cache = ExLlamaV2Cache(model)
 
-# Para el bucle de inferencia, lo más preciso es consultar la documentación oficial
-# https://github.com/turboderp/exllamav2
+# Ejecutar proceso de inferencia
+# Para implementación detallada, consulte la documentación oficial (https://github.com/turboderp/exllamav2)
 ```
 
-### Cómo usar modelos GGUF (llama.cpp)
-GGUF es muy sencillo porque puedes ejecutarlo directamente desde la terminal.
+### Ejecución de modelos GGUF (llama.cpp)
+Se puede ejecutar inmediatamente a través de `llama.cpp` en un entorno de terminal.
 
 ```bash
-# Ejemplo de ejecución tras compilar llama.cpp
+# Ejemplo de ejecución de modelo GGUF
 ./main -m Jongsim/Qwen3.5-35B-A3B-heretic-GGUF/ggml-model-Q4_K_M.gguf \
-       -p "Why is the sky blue?" \
+       -p "Explain the concept of quantum entanglement." \
        -n 512 --color
 ```
 
-### Cómo cargar un dataset con Transformers
-Si quieres usar mis datasets para entrenamiento, hazlo de esta manera:
+**Ejemplo de entrada/salida:**
+* **Input**: `Explain the concept of quantum entanglement.`
+* **Output**: (Salida de la explicación lógica del modelo)
+
+### Carga de Datasets (HuggingFace Datasets)
+Los datasets construidos pueden utilizarse inmediatamente para el entrenamiento a través de la librería `datasets`.
 
 ```python
 from datasets import load_dataset
 
 # Cargar dataset de razonamiento en coreano
 dataset = load_dataset("Jongsim/claude-opus-4.6-reasoning-12k-ko-filtered-v2")
-print(dataset['train'][0]['instruction'])
+
+# Verificar muestra de datos
+print(f"Instruction: {dataset['train'][0]['instruction']}")
+print(f"Response: {dataset['train'][0]['response']}")
 ```
 
----
+**Ejemplo de salida:**
+```text
+Instruction: [Problema matemático o acertijo lógico]
+Response: [Respuesta correcta que incluye el proceso de pensamiento paso a paso (CoT)]
+```
 
-## Conclusión
+## 5. Conclusión
 
-El campo de los LLM cambia increíblemente rápido. El modelo más avanzado de ayer puede ser el modelo antiguo de hoy. Sin embargo, la 'intuición' que se gana al cuantizar modelos y refinar datos parece ser algo permanente.
-
-Seguiré llenando mi página de HuggingFace con datasets más precisos y modelos de cuantización más eficientes. Si tienes alguna idea o encuentras algún inconveniente al usarlos, no dudes en darme tu feedback. ¡Disfruta de tu experiencia con los LLM locales!
+Para responder a la velocidad de evolución de la tecnología LLM, la optimización de la cuantización y la construcción de datasets de alta calidad son esenciales. Los modelos y datasets de este repositorio tienen como objetivo maximizar la utilidad de los LLM en entornos locales y desplegar eficientemente la capacidad de razonamiento de los modelos de alto rendimiento. Compartiremos arquitecturas de modelos optimizadas mediante actualizaciones continuas.

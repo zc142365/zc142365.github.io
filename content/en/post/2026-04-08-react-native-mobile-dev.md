@@ -12,52 +12,109 @@ categories:
   - Mobile
 ---
 
-Recently, I worked on porting my web-based AI VTuber project into a mobile app. At first, I thought lightly, "I can just port the web version to mobile," but once I moved into the mobile environment, I realized there were far more considerations than I had anticipated. In particular, due to the nature of an AI character that requires real-time voice interaction, issues like latency and background constraints—which are quite different from the web—became significant hurdles.
+## Overview
 
-The first thing I agonized over when starting the project was the framework. Flutter was a very attractive option, but since I was already familiar with the React ecosystem, I decided it would be more efficient to leverage my existing skills rather than spending time learning a new language like Dart. However, I was also worried about the fatigue that comes with setting up native modules and environments if I used pure React Native CLI. Ultimately, I chose Expo, and I believe it was an excellent decision. Expo manages to strip away the complexity of pure React Native while providing essential native features in a very clean SDK format.
+This post describes the technical differences encountered when transitioning an AI VTuber project implemented in a web environment to a mobile application, and the development strategies based on React Native and Expo used to resolve them. Unlike web environments, mobile environments involve network latency, background execution constraints, and resource limitations due to OS power management policies. This article details the technology stack and implementation methods chosen to overcome these constraints.
 
-Introducing TypeScript during the development process was a stroke of genius. Unlike the web, if screen transitions or navigation parameters get tangled in a mobile app, debugging runtime errors becomes much more difficult. Thanks to TypeScript, I could strictly manage the props and state values passed between components, allowing me to maintain type safety even as the app grew.
+## Technology Stack Selection and Architecture
+
+The combination of React Native and Expo was selected as the framework for mobile application development. While alternatives like Flutter exist, the decision was made to maximize development efficiency by leveraging existing proficiency in the React ecosystem.
+
+The reason for adopting Expo instead of pure React Native CLI (Command Line Interface) was to minimize the complexity of Native Module configuration. Expo provides various native features in the form of an SDK (Software Development Kit), creating an environment where developers can use high-level APIs without having to write Java/Kotlin or Objective-C/Swift code directly.
+
+Additionally, TypeScript was introduced to prevent runtime errors as the application scales. Since mobile apps are highly susceptible to crashes caused by data type mismatches during screen transitions and navigation parameter passing, securing stability through strict type definitions is essential.
+
+## Core Implementation: Type Safety and Routing
+
+### 1. Defining Component Interfaces with TypeScript
+To prevent errors that may occur when passing data between components, we use Interfaces to explicitly define the types of Props.
 
 ```tsx
 import React from 'react';
 import { Text, View } from 'react-native';
 
-// You can clearly define the types of props using TypeScript.
+// Strictly define the types of Props passed to the component
 interface WelcomeProps {
   name: string;
+  age?: number; // Optional Property
 }
 
-const WelcomeMessage = ({ name }: WelcomeProps) => {
+const WelcomeMessage = ({ name, age }: WelcomeProps) => {
   return (
-    <View>
-      <Text>Hello, {name}!</Text>
+    <View style={{ padding: 20 }}>
+      <Text>User Name: {name}</Text>
+      {age && <Text>User Age: {age}</Text>}
     </View>
   );
 };
 
+/**
+ * Input Example:
+ * <WelcomeMessage name="Alice" age={25} /> -> Works correctly
+ * <WelcomeMessage name={123} /> -> Type error occurs at compile time
+ */
 export default WelcomeMessage;
 ```
 
-The navigation implementation was also impressive. In the past, I struggled with setting up stack structures and tweaking complex configurations for React Navigation, but since using Expo Router, it feels almost like using Next.js. Because it is file-system based routing, paths are generated automatically as long as the folder structure is set up correctly, allowing the development flow to continue naturally without interruption.
+### 2. File-based Routing via Expo Router
+Moving away from traditional React Navigation configuration methods, we applied Expo Router, which supports file-based routing similar to Next.js. This approach makes the directory structure correspond directly to the app's routes, increasing the intuitiveness of route management.
 
 ```tsx
 import { Link } from 'expo-router';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
-export default function Page() {
+export default function IndexPage() {
   return (
-    <View>
-      <Text>This is the index page.</Text>
-      <Link href="/details">Go to details page</Link>
+    <View style={styles.container}>
+      <Text style={styles.title}>Main Page</Text>
+      {/* Declarative navigation based on file path */}
+      <Link href="/details" style={styles.link}>
+        Go to Details Page
+      </Link>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 20, fontWeight: 'bold' },
+  link: { marginTop: 10, color: 'blue' },
+});
+
+/**
+ * Output:
+ * When the user clicks the link, they are immediately transitioned to the component at the app/details.tsx path.
+ */
 ```
 
-However, it wasn't all technical joy. I struggled quite a bit with the real-time communication and audio processing, which are the core components of the AI VTuber app. WebSocket connections that worked perfectly on the web would disconnect the moment the app moved to the background on mobile, or become unstable due to the OS's power management policies. Audio streaming was the same. Unlike the web's `AudioContext`, in a mobile environment, I had to manage audio sessions and precisely control audio permissions and output depending on whether the app was in the foreground or background. Throughout this process, I had to constantly figure out how to combine native modules where the Expo SDK fell short, while maximizing the use of the APIs it provided.
+## Technical Challenges: Real-time Communication and Audio Processing
 
-The greatest advantage of Expo is how well it strikes a balance between native modules and the SDK. Most features are already included in the verified Expo SDK, allowing me to implement high-quality features without touching native code directly. Of course, there are times when you need to connect native modules yourself if a specific feature is missing, but thanks to the Expo ecosystem, the barrier to entry felt much lower.
+During the implementation of real-time voice communication—the core feature of the AI VTuber service—technical difficulties unique to the mobile environment arose.
 
-Finally, the most impressive part was the build and deployment process. In the past, I used to exhaust myself either running my MacBook at full capacity to build an iOS app or struggling to set up the Android build environment. But since using EAS (Expo Application Services) Build, I can run builds in the cloud regardless of my local computer's specifications. A single command starts the build, and once it's finished, it's ready for deployment. It was amazing to see a deployment pipeline become this simple.
+### 1. Maintaining WebSocket Connections and Background Constraints
+Unlike web browsers, mobile OSs may forcibly limit network connections or suspend processes when an app moves to the background to improve battery efficiency. This caused WebSocket connections to disconnect unexpectedly. To resolve this, we monitored the app state (Foreground/Background) and optimized the reconnection logic and background task settings for when connections are lost.
 
-Ultimately, what I realized through this project is how dramatically the choice of tools can change the development experience. The combination of React Native and Expo goes beyond simply increasing productivity; it provides a powerful foundation that allows developers to focus more on business logic and user experience. If you are considering mobile app development, Expo seems like an option that is truly hard to refuse.
+### 2. Audio Session Management
+The web's `AudioContext` API differs from mobile audio policies. On mobile, there are requirements to allow audio output only when the app is in the foreground or to control audio sessions during system events, such as receiving a phone call. By utilizing the audio management APIs provided by the Expo SDK, we precisely controlled audio permission acquisition and playback mode according to the app's state.
+
+## Build and Deployment Process: EAS (Expo Application Services)
+
+To increase the efficiency of application builds and deployments, we introduced EAS (Expo Application Services). The traditional local build method had drawbacks, such as consuming high-spec hardware resources and requiring significant time to configure separate build environments for Android and iOS.
+
+EAS Build provides a cloud-based build infrastructure, offering the following advantages:
+- **Resource Independence**: Builds are performed on cloud servers regardless of the local computer's specifications.
+- **Environment Consistency**: Since builds proceed in the same cloud environment, it prevents "it works on my machine but not on the server" environment issues.
+- **Deployment Automation**: It is easy to build a pipeline that leads from build completion to store deployment.
+
+```bash
+# Example EAS cloud build commands
+# Run build for iOS simulator
+eas build --profile development --platform ios
+
+# Generate Android App Bundle (AAB) and prepare for deployment
+eas build --profile production --platform android
+```
+
+## Conclusion
+
+The combination of React Native and Expo effectively abstracts the environmental constraints and complexities encountered during mobile application development. Securing type safety through TypeScript, efficient navigation management using Expo Router, and a cloud build system via EAS provide an environment where developers can focus on business logic and enhancing the User Experience (UX). In particular, when implementing features that require native-level control, such as real-time communication, the ability to utilize the Expo SDK becomes a key factor in determining development productivity.

@@ -4,7 +4,7 @@ date: 2023-09-01T00:00:00+09:00
 draft: false
 tags: ["blog", "hexo", "framework"]
 categories: ["Blog"]
-summary: "从选择 Hexo 框架到配置主题"
+summary: "从选择 Hexo 框架到主题配置"
 ---
 
 ## 为什么选择这个框架？
@@ -87,22 +87,22 @@ Jekyll, hugo, hexo
   | --- | --- |
   | ``` 1 2 3 4 ``` | ``` hexo new page about hexo clean hexo gen hexo server ``` |
 * 输入上述命令后，部署将在 localhost:4000 完成并可以进行连接。  
-  上述步骤必须在 github 上创建仓库之后进行。  
-  如果你确认服务器已成功部署，请在 \_config.yml 中进行设置以部署到 github。
+  上述步骤必须在 GitHub 上创建仓库之后进行。  
+  如果你确认服务器已成功部署，请在 \_config.yml 中进行设置以部署到 GitHub。
 
   |  |  |
   | --- | --- |
   | ``` 1 2 3 4 5 6 ``` | ``` url: https://Myname.github.io  deploy:     type: 'git'     repo: https://github.com/Myname/myname.github.io     branch: main ``` |
-* 该命令是用于部署的 hexo 命令，应在完成 \_config.yml 设置并配置好 github 账号的前提下执行。
+* 该命令是用于部署的 hexo 命令，应在完成 \_config.yml 设置并配置好 GitHub 账号的前提下执行。
 
   |  |  |
   | --- | --- |
   | ``` 1 ``` | ``` hexo deploy ``` |
-* 如果你已经走到了这一步，那么发布应该已经成功了。
+* 如果你走到了这一步，说明发布已经成功。
 
 如果对本文有任何疑问，请发送邮件至 [zc142365@gmail.com](mailto:zc142365@gmail.com)
 
-## 下篇预告
+## 下篇计划
 
 我的下一篇文章将关于博客的语言本地化或云工程。
 

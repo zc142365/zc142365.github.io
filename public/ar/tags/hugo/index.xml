@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo on JongSim's Blog</title><link>https://zc142365.github.io/ar/tags/hugo/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/tags/hugo/index.xml" rel="self" type="application/rss+xml"/><item><title>تنفيذ التوجيه التلقائي بناءً على لغة المتصفح في GitHub Pages</title><link>https://zc142365.github.io/ar/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>تنفيذ التوجيه التلقائي بناءً على لغة المتصفح في GitHub Pages</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>عند إدارة موقع متعدد اللغات (Multilingual Site)، يعد توفير ميزة إعادة التوجيه (Redirection) التلقائي إلى المسار الذي يتوافق مع إعدادات لغة الزائر أمراً ضرورياً لتحسين تجربة المستخدم (User Experience, UX). في هذا المقال، سنشرح الطريقة التقنية لتنفيذ التوجيه التلقائي القائم على جانب العميل (Client-side) باستخدام JavaScript و browser API في بيئات الاستضافة الثابتة (Static Hosting) مثل GitHub Pages، حيث لا يمكن تعديل المنطق البرمجي من جانب الخادم (Server-side).</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category></item><item><title>تطبيق نظام تعليقات المدونة utterances القائم على GitHub Issues</title><link>https://zc142365.github.io/ar/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>تطبيق نظام تعليقات المدونة utterances القائم على GitHub Issues</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>عند إدارة مدونة باستخدام Static Site Generator (SSG)، يعد إدخال نظام تعليقات (Comment System) للتفاعل مع القراء مهمة أساسية. عند بناء Database بنفسك أو ربط خدمة خارجية، يجب اختيار حل يتيح إدارة فعالة للبيانات مع تقليل التأثير على Performance الموقع إلى أدنى حد.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category></item><item><title>بناء مدونة متعددة اللغات بـ 8 لغات باستخدام Hugo</title><link>https://zc142365.github.io/ar/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>بناء مدونة متعددة اللغات بـ 8 لغات باستخدام Hugo</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>بناءً على تحليل حركة المرور العالمية (Global Traffic)، لوحظ تدفق مستخدمين من دول متنوعة، مما جعل الحاجة ملحة للانتقال من مدونة بلغة واحدة إلى بيئة تدعم تعدد اللغات (Multilingual). في هذا المقال، سنشرح العملية التقنية لبناء مدونة متعددة اللغات تدعم 8 لغات تشمل الكورية، الإنجليزية، اليابانية، الصينية، الفرنسية، الإسبانية، الروسية، والعربية، وذلك باستخدام Hugo، وهو محرك إنشاء المواقع الثابتة (Static Site Generator, SSG).</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

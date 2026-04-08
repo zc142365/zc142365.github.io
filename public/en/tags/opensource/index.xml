@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenSource on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/opensource/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/opensource/index.xml" rel="self" type="application/rss+xml"/><item><title>My GitHub Project Roundup: An Open Source Portfolio</title><link>https://zc142365.github.io/en/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>My GitHub Project Roundup: An Open Source Portfolio</h1><p>Author: JongSim()</p>
+        
+          <h1 id="github-project-archive-a-record-of-technical-challenges-and-problem-solving">
+<a class="header-anchor" href="#github-project-archive-a-record-of-technical-challenges-and-problem-solving"></a>
+GitHub Project Archive: A Record of Technical Challenges and Problem Solving
+</h1><p>A GitHub repository is more than just a storage for code; it is a record of the engineering process undertaken to define and solve specific technical problems. In this post, I summarize the technical architectures and implementation details of my major projects, focusing on LLM (Large Language Model) optimization, infrastructure automation, and system utility development.</p>
+<h2 id="1-ai--llm-model-optimization-and-library-customization">
+<a class="header-anchor" href="#1-ai--llm-model-optimization-and-library-customization"></a>
+1. AI &amp; LLM: Model Optimization and Library Customization
+</h2><p>My recent projects have focused on running LLMs in local environments and maximizing inference efficiency. This goes beyond simply calling APIs; it involves directly controlling model weights and modifying the internal logic of libraries.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Portfolio</category></item></channel></rss>

@@ -12,42 +12,79 @@ categories:
   - GameDev
 ---
 
-Recently, I worked on a small project called 'ElementalHunters' using Unity 2022.3 LTS. My goal was to create a Genshin Impact-style 3D action RPG. Making a game of this scale alone was no easy feat, but it turned out to be a very rewarding experience. What set this project apart was that I didn't just focus on coding; I deeply integrated AI into my workflow.
+## Overview
 
-My first major concern was the dungeon structure. I thought creating the same map every time would be boring, so I implemented a Procedural Generation approach. I wrote an algorithm to randomly arrange dungeon rooms and hallways, but it had more variables than I expected, which often led to broken maps. Furthermore, since the maps changed in real-time, I ran into an issue where monsters couldn't find their way around. To solve this, I used NavMesh, but I needed a way to re-bake the NavMesh at runtime. I implemented the logic to make the monster AI chase the player by referring to the NavMeshAgent examples in the official Unity documentation.
+This project, 'ElementalHunters', is a 3D action RPG (Role-Playing Game) developed based on Unity 2022.3 LTS. With elemental interactions as its core mechanism, the project aims to maximize development efficiency by combining procedural generation technology with an AI-driven workflow. In particular, we experimented with a new development process that automates Unity editor manipulation using the Model Context Protocol (MCP).
+
+## Procedural Dungeon Generation and Real-time Navigation
+
+To increase replayability, the dungeon structures were built using procedural generation algorithms. The algorithm randomly places Room and Corridor units to generate a different map structure for every playthrough.
+
+During this process, as the map structure changes in real-time, monster pathfinding issues arose. To solve this, we implemented Unity's NavMesh system and performed runtime NavMesh baking immediately after map generation, ensuring that agents can calculate valid paths even in a dynamic environment.
 
 ```csharp
 using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>
+/// Enemy AI logic that tracks the player
+/// </summary>
 public class EnemyAI : MonoBehaviour
 {
-    public Transform player;
-    private NavMeshAgent agent;
+    [SerializeField] private Transform player; // The player transform to track
+    private NavMeshAgent agent; // Agent component for pathfinding
 
     void Start()
     {
+        // Assign component reference
         agent = GetComponent<NavMeshAgent>();
     }
 
     void Update()
     {
+        // Update destination in real-time if player position is valid
         if (player != null)
         {
+            // Input: Player Position
+            // Output: Agent moves towards the player's current position
             agent.SetDestination(player.position);
         }
     }
 }
 ```
 
-The camera system was another big challenge. In a third-person action game, if the camera movement following the character feels awkward, the immersion is instantly broken. When I tried to write the camera logic myself, the mathematical calculations became too complex, so I eventually opted for Cinemachine. By using the `CinemachineFreeLook` camera, I could achieve smooth rotation around the character, and I could even naturally incorporate camera shake effects during action scenes where impact feel is crucial. It's definitely better for your mental health to use professional tools.
+## Cinemachine-based Camera and Visual Direction
 
-The elemental combat system, the core of the game, was the highlight of this project. I created a mechanism where elements like fire, water, and lightning interact to cause effects like evaporation or electrocution, and visualizing this was extremely important. I spent a massive amount of time tweaking the Particle System. For the "hit feel" to be satisfying, the effects that burst when an elemental attack lands must be spectacular.
+To maintain immersion in a third-person action game, we built a camera system using the Cinemachine package. By using the `CinemachineFreeLook` component, we implemented camera work that rotates around the character, achieving smooth camera tracking while reducing the complexity of mathematical calculations.
 
-The most innovative part of this project was the workflow utilizing Unity-MCP. Moving beyond simply chatting with a chatbot to write code, I made the AI directly manipulate the Unity editor. Through MCP, I connected about 50 different tools, which allowed me to give commands like "Place 10 tree objects at this specific location" or "Change the color of all objects on this layer." Seeing the AI handle tedious tasks in an instant—tasks that I would have previously done by clicking one by one with a mouse—made me realize how much the world has changed. By delegating editor manipulation to the AI, I could focus more on designing the game logic and the fun factor.
+To maximize the sense of impact during combat, we applied camera shake effects. By delivering specific impulse values at the moment an elemental attack hits, we controlled the screen shake to adjust the intensity of visual feedback. Additionally, we used the Particle System to visually implement interactions between elements such as fire, water, and lightning (e.g., evaporation, electrocution).
 
-For character modeling, I actively utilized the VRM format. Since VRM has great compatibility across various platforms, it was easy to import into Unity. Understanding the VRM structure was also a huge help when controlling character expressions and movements. Adjusting the shaders to achieve a cel-shaded look took quite some time, but seeing the finished character move on screen was incredibly fulfilling.
+## Automating AI Workflow with Unity-MCP
 
-Of course, developing with AI wasn't without its downsides. While AI is incredibly fast, it occasionally lost the overall context of the project and provided irrelevant answers. In particular, since APIs can vary slightly between different Unity versions, I sometimes spent extra time fixing outdated code suggested by the AI. Ultimately, I learned the hard way that AI is just a powerful assistant, and the final judgment and review must be done by the developer.
+The core technical endeavor of this project was automating editor manipulation through Unity-MCP (Model Context Protocol). Moving beyond simple code generation, we connected approximately 50 custom tools to allow the AI to directly access the Unity editor API to perform tasks.
 
-In conclusion, this project was both a technical challenge and an experiment with a new workflow. It felt like driving a powerful engine called AI on the stable foundation of Unity 2022.3 LTS. I am already thinking about how to collaborate with AI to tackle even more complex systems in my next project.
+Through this, we automated the following repetitive tasks:
+1. **Automated Object Placement**: Placing multiple objects at specific coordinates and layers according to set rules.
+2. **Batch Property Modification**: Mass-modifying Color or Material properties for all objects belonging to a specific layer.
+3. **Scene Hierarchy Optimization**: Organizing the Hierarchy and managing objects via commands.
+
+This workflow provides an environment where developers can focus on high-level tasks such as logic design and game design.
+
+## Character Modeling and Shader Implementation
+
+For character assets, we adopted the highly compatible VRM format. By utilizing the VRM structure, we controlled character BlendShapes and bone structures, a choice made with scalability to various platforms in mind.
+
+The graphic style aimed for cel-shading. By customizing the shader to adjust the outlines and light boundaries, we achieved a texture similar to 2D animation despite being a 3D model.
+
+## Technical Limitations and Considerations
+
+While the AI-based development environment offers high productivity, the following technical limitations were observed:
+
+1. **Context Loss**: In large-scale projects, instances occurred where the AI suggested inappropriate code because it could not fully grasp the entire project architecture or dependencies.
+2. **API Version Mismatch**: As Unity versions are updated, existing APIs may become deprecated, but we identified issues where the AI suggested outdated syntax.
+
+Therefore, a final code review and verification stage by the developer is essential for AI-generated outputs.
+
+## Conclusion
+
+The 'ElementalHunters' project is an experimental case that integrates procedural generation, real-time navigation, and an AI-automated workflow within a Unity 2022.3 LTS environment. Editor control via MCP demonstrated the potential to shift the development process paradigm, suggesting a need to refine human-AI collaboration models when designing even more complex systems in the future.

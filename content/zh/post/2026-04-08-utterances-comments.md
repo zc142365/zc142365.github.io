@@ -12,46 +12,72 @@ categories:
   - Web
 ---
 
-## 在 Hugo 博客中应用 utterances 评论系统
+## 概述
 
-在使用 Hugo 搭建博客的过程中，总会在某个时刻感到一种“渴求”。每当我写完一篇文章，心里总会产生疑问：“内容写对了吗？”、“其他人是怎么想的呢？”。但因为没有评论功能，博客读起来总觉得像是一个人的日记本。然而，如果为了加入评论功能而破坏了静态网站生成器（SSG）引以为傲的“轻量化”优势，又实在让人有些纠结。
+在使用静态网站生成器 (Static Site Generator, SSG) 运营博客时，引入评论系统 (Comment System) 以实现与读者的互动是一项重要的任务。无论是直接构建数据库 (Database) 还是集成外部服务，都必须选择一个既能最小化对网站性能 (Performance) 影响，又能实现高效数据管理的解决方案。
 
-在寻找评论系统的过程中，我也陷入了深思。首先想到的是 Disqus。它名气很大，功能也丰富，但博客上出现的广告让我有些在意，而且最重要的是，它给我的感觉太重了。接着我研究了 giscus，它基于 GitHub Discussions 运行，也是一个非常不错的替代方案。但我想要的是更简单、更直观的东西。
+本文将介绍以 GitHub Issues 作为数据存储库的开源评论系统 **utterances** 的架构、应用方法以及主要配置选项。
 
-最终，我选择了 utterances。整理一下理由，其实非常明确：
+## 评论系统选型背景及对比
 
-第一，它基于 GitHub Issues 运行。无需构建额外的数据库，直接将我仓库中的 Issue 作为评论存储库，这一点非常有吸引力。
-第二，它是开源且完全免费的。
-第三，它真的很轻量。这完美契合了我博客“尽可能轻量、快速”的理念。
+通过对现有的商业评论服务和开源替代方案进行对比分析，基于以下技术判断依据，最终选择了 utterances。
 
-安装过程比想象中要简单。首先需要安装 GitHub App，在这个过程中，授予其访问我仓库的权限是核心。完成 App 安装后，只需修改 Hugo 主题的配置文件 `params.yml`（或者根据主题不同，可能是在 config 文件中）即可。
+1.  **Disqus**: 知名度最高，但由于包含广告 (Advertisement) 且脚本加载较重，可能会影响初始加载速度 (Initial Load Time)。
+2.  **giscus**: 利用 GitHub Discussions API 工作，扩展性比 utterances 更高，但配置过程相对复杂。
+3.  **utterances**: 基于 GitHub Issues 工作，无需额外的服务器基础设施，直接利用 GitHub 的基础设施。这对于保持 SSG 的核心价值——“轻量化 (Lightweight)”而言是最佳选择。
 
-在配置时，有几个值需要特别注意：
+| 比较项目 | Disqus | giscus | utterances |
+| :--- | :--- | :--- | :--- |
+| **数据存储** | 自有数据库 | GitHub Discussions | GitHub Issues |
+| **是否包含广告** | 有 (基于免费版本) | 无 | 无 |
+| **资源占用** | 高 | 中 | 低 |
+| **认证方式** | 自有账号/社交登录 | GitHub 登录 | GitHub 登录 |
 
-- `repo`: 需要填写我的 GitHub 用户名和仓库名称。（例如：`username/repo-name`）
-- `issue-term`: 用于在创建评论时识别 Issue 的关键词。通常使用 `-` 或特定的单词。
-- `theme`: 设置评论框的主题。
+## 架构与工作原理
 
-这里有一个让我非常满意的功能，那就是暗黑模式自动切换功能。如果设置为 `theme: auto`，评论框会根据用户的浏览器设置或网站主题自动切换明亮或暗黑模式。如果让我自己去实现这个功能，可能会非常麻烦，但现在只需一个选项就能搞定，非常方便。
+utterances 是一种利用 GitHub REST API 工作的客户端脚本方式。
 
-另外，因为我经营的是多语言博客，之前一直有些担心：如果韩语文章和英语文章混在一起，评论会不会也混在一起呢？经过确认，发现 utterances 是基于 URL 路径来区分 Issue 的，因此评论可以根据语言或文章进行整洁的分离。对于经营多语言博客的人来说，这是一个巨大的优势。
+1.  **数据存储**: 用户撰写的评论将作为 Issue 创建并存储在指定的 GitHub Repository 中。
+2.  **识别机制**: 基于每个文章的 URL 路径 (Pathname) 来识别唯一的 Issue。通过这种方式，可以为每篇文章生成独立的评论空间。
+3.  **认证流程**: 用户通过 GitHub 账号进行 OAuth 认证后即可撰写评论。这在以开发者为中心的博客环境中，具有省去额外注册流程的优势。
 
-最后，考虑到开发博客的特性，发表评论需要登录，而可以直接使用 GitHub 账号登录这一点非常好。我的读者大多也是开发者，无需额外的注册流程，直接通过 GitHub 进行交流，我认为这是一个很大的加分项。
+## 核心实现与配置方法
 
-实际应用时的代码示例可以参考官方文档，配置如下：
+### 1. 安装 GitHub App 并设置权限
+首先需要安装 GitHub App，并授予其对相关仓库的访问权限 (Access Permission)。在此过程中，必须包含对 `Issues` 的读取和写入权限。
+
+### 2. 插入客户端脚本
+在 Hugo 主题的布局文件（例如：`layouts/_default/single.html`）中，在需要显示评论的位置插入以下脚本。
 
 ```html
+<!-- utterances 评论系统脚本配置 -->
 <script src="https://utteranc.es/client.js"
-        repo="username/repo-name"
-        issue-term="pathname"
-        redirect-to="https://username.github.io"
-        theme="auto"
-        mappings="pathname"
-        action="allow-anonymous"
-        reactions-enabled="true"
-        emit-metadata="false"
-        input-position="bottom">
+        repo="username/repo-name"       <!-- GitHub 用户名/仓库名 -->
+        issue-term="pathname"           <!-- Issue 识别标准 (使用 URL 路径) -->
+        redirect-to="https://username.github.io" <!-- 重定向目标 URL -->
+        theme="auto"                    <!-- 主题设置 (auto: 联动系统设置) -->
+        mappings="pathname"             <!-- 映射方式 -->
+        action="allow-anonymous"        <!-- 是否允许匿名撰写 -->
+        reactions-enabled="true"        <!-- 是否启用 Emoji 反应 -->
+        emit-metadata="false"           <!-- 是否发送元数据 -->
+        input-position="bottom">        <!-- 输入框位置 (top/bottom) -->
 </script>
 ```
 
-完成配置并重新构建博客进行确认后，评论框非常整洁地显示了出来。现在，我可以开始期待有人在我的文章下留下反馈了。比起沉重的服务，选择轻量化的 utterances 真的是一个明智的决定。如果你也在使用 Hugo 运营博客并为评论功能而苦恼，我建议不要犹豫，直接试试 utterances 吧。
+### 主要参数详细说明
+
+*   **`issue-term` & `mappings`**: 设置为 `pathname` 时，将基于当前页面的 URL 路径进行 Issue 匹配。即使在多语言博客 (Multilingual Blog) 环境下，由于语言路径不同，也能实现评论数据的有效隔离。
+*   **`theme`**: 使用 `auto` 选项时，系统会检测浏览器的 `prefers-color-scheme` 媒体查询，从而自动切换深色模式 (Dark Mode) 和浅色模式 (Light Mode)。
+*   **`repo`**: 指定评论存储的目标仓库。
+
+## 性能与结果
+
+完成配置并进行构建 (Build) 与部署 (Deployment) 后，确认了以下技术优势：
+
+1.  **资源优化**: 由于外部库加载带来的性能下降微乎其微，在 Lighthouse 性能指标中保持了积极的结果。
+2.  **数据完整性**: 通过基于 URL 的映射方式，确认了文章之间的评论数据不会发生干扰。
+3.  **用户体验 (UX)**: 为拥有 GitHub 账号的开发者用户提供了无需额外认证即可进行即时反馈 (Feedback) 的环境。
+
+## 结语
+
+基于 GitHub Issues 的 utterances 是一个既能保持静态网站轻量性，又能实现强大评论功能的最佳解决方案。特别是由于不需要额外的数据库管理成本，且所有数据都在 GitHub 生态系统中进行管理，因此运营效率极高。对于包括 Hugo 在内的 SSG 博客运营者，推荐将其作为一种稳定且轻量的互动工具。

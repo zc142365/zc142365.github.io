@@ -1,5 +1,5 @@
 ---
-title: "Creando aplicaciones de escritorio multiplataforma con Electron"
+title: "Creación de aplicaciones de escritorio multiplataforma con Electron"
 date: 2026-04-08T14:40:36+09:00
 draft: false
 tags:
@@ -12,20 +12,36 @@ categories:
   - Desktop
 ---
 
-Últimamente, crear aplicaciones de escritorio con tecnologías web es una gran tendencia, así que he estado realizando algunos proyectos combinando Electron, Vite y React. Antes, configurar un entorno de Electron implicaba preocuparse por muchas cosas, desde la configuración de Webpack hasta la separación de procesos, pero al usar `electron-vite`, la configuración del entorno de desarrollo se volvió increíblemente rápida. Creo que una de las mayores ventajas es poder disfrutar del potente HMR (Hot Module Replacement) de Vite también en Electron. En lugar de perder tiempo ajustando configuraciones, pude concentrarme directamente en escribir código.
+## Resumen
 
-Para la UI, utilicé React y TypeScript; para crear la interfaz sofisticada típica de una aplicación de escritorio, la seguridad de tipos es realmente crucial. Especialmente cuando se intercambian datos entre el main process y el renderer process, si los tipos no coinciden, la depuración puede ser muy complicada. Elegí Chakra UI para el diseño, y resultó ser más útil de lo que esperaba para el desarrollo de aplicaciones de escritorio. Es fácil crear layouts responsivos incluso cuando el tamaño de la ventana cambia dinámicamente, y el soporte para modo oscuro adaptado al tema del sistema se gestiona de forma muy limpia.
+A medida que el desarrollo de aplicaciones de escritorio (Desktop Application) utilizando tecnologías web se vuelve más común, la eficiencia de un stack de desarrollo que combina Electron, Vite, React y TypeScript está cobrando mayor relevancia. En el pasado, la complejidad derivada de la configuración de Webpack y el proceso de separación de procesos al establecer un entorno de Electron era un factor que obstaculizaba la productividad. Sin embargo, con la introducción de `electron-vite`, es posible aprovechar las funciones de HMR (Hot Module Replacement) de Vite de la misma manera en un entorno de Electron, lo que permite reducir el tiempo de configuración del entorno de desarrollo y asegurar una estructura que permita concentrarse en la escritura de código.
 
-Uno de los trabajos más divertidos de esta vez fue envolver `bolt.diy`, un IDE de codificación con IA basado en el navegador, con Electron para convertirlo en una aplicación de escritorio. En lugar de ocupar una pestaña más en el navegador, al ejecutarse como una aplicación independiente, se siente mucho más como una "herramienta" real. Otro proyecto fue compilar `Open-LLM-VTuber` como una aplicación de escritorio. Quería crear un entorno donde un AI VTuber pudiera estar en una esquina de la pantalla mientras trabajaba, y gracias a Electron, pude aprovechar las tecnologías web manteniendo la independencia de una aplicación de escritorio, lo cual me dejó muy satisfecho.
+## Arquitectura y entorno de desarrollo
 
-Al crear aplicaciones con Electron, creo que lo más fundamental es entender la estructura del main process y del renderer process, y saber cómo utilizar IPC (Inter-Process Communication). El main process tiene los permisos del sistema, mientras que el renderer process se encarga de la UI que vemos. La comunicación entre ambos se realiza a través de `preload.js` por seguridad, y lo más seguro es utilizar `contextBridge`, tal como recomienda la documentación oficial de Electron.
+Electron funciona basado en una arquitectura de procesos múltiples (Multi-process Architecture). Se divide claramente en un proceso principal (Main Process), que controla los permisos del sistema y accede a las API a nivel de OS, y un proceso de renderizado (Renderer Process), que se encarga de renderizar la interfaz de usuario (UI).
 
-De hecho, al implementar la estructura para procesar una solicitud específica en el main process y recibir el resultado en el renderer, utilicé el código de referencia de la guía oficial de Electron.
+En este proyecto, la arquitectura se ha configurado utilizando el siguiente stack tecnológico:
 
-```javascript
+* **Frontend Framework**: React
+* **Language**: TypeScript (para mantener la integridad de los datos entre procesos mediante la seguridad de tipos)
+* **Build Tool**: `electron-vite` (soporte para compilación rápida y HMR basado en Vite)
+* **UI Library**: Chakra UI (soporte para layouts responsivos y Dark Mode basado en temas del sistema)
+
+Especialmente para implementar una interfaz sofisticada, típica de las aplicaciones de escritorio, hemos aplicado el estricto chequeo de tipos de TypeScript. Esto juega un papel fundamental para prevenir problemas de inconsistencia de tipos que pueden ocurrir al intercambiar datos entre el proceso principal y el proceso de renderizado, reduciendo así los costes de depuración.
+
+## Implementación clave: Comunicación entre procesos (IPC)
+
+Para mantener la seguridad y el rendimiento de una aplicación Electron, la comunicación entre el proceso principal y el proceso de renderizado debe diseñarse de forma segura. Por seguridad, se recomienda no exponer directamente las API de Node.js al proceso de renderizado, sino utilizar un script `preload.js` y `contextBridge`.
+
+La implementación de la comunicación asíncrona utilizando `ipcMain.handle` e `ipcRenderer.invoke` es la siguiente:
+
+```typescript
 // main/index.ts (Main Process)
 import { ipcMain } from 'electron'
 
+/**
+ * Registra un manejador que recibe solicitudes del proceso de renderizado y devuelve la versión de Electron.
+ */
 ipcMain.handle('get-version', async () => {
   return process.versions.electron
 })
@@ -33,19 +49,49 @@ ipcMain.handle('get-version', async () => {
 // preload/index.ts (Preload Script)
 import { contextBridge, ipcRenderer } from 'electron'
 
+/**
+ * Utiliza contextBridge para exponer de forma segura una API aislada 
+ * en el objeto window del proceso de renderizado.
+ */
 contextBridge.exposeInMainWorld('electronAPI', {
   getVersion: () => ipcRenderer.invoke('get-version')
 })
 
 // renderer/src/App.tsx (Renderer Process)
-const version = await window.electronAPI.getVersion()
-console.log(version)
+/**
+ * Llama a la API expuesta para recibir datos de forma asíncrona.
+ */
+const fetchVersion = async () => {
+  try {
+    const version = await window.electronAPI.getVersion()
+    console.log(`Electron Version: ${version}`) 
+    // Expected Output: "Electron Version: 25.0.0" (Varía según la versión)
+  } catch (error) {
+    console.error('Failed to fetch version:', error)
+  }
+}
+
+fetchVersion()
 ```
 
-Al usar `ipcMain.handle` e `ipcRenderer.invoke` de esta manera, el intercambio de datos de forma asíncrona se sintió muy natural.
+A través de esta estructura, es posible intercambiar datos de forma segura y asíncrona (Asynchronous) sin exponer directamente los permisos del sistema del proceso principal al proceso de renderizado.
 
-La parte más desafiante durante el proyecto fue implementar la capacidad de cambiar libremente entre más de 19 proveedores de LLM dentro de la aplicación. Los usuarios debían poder elegir y utilizar diferentes API como OpenAI, Anthropic o Google Gemini. Como los estándares de cada API varían según el proveedor, la clave fue definir una interfaz común y diseñar una estructura basada en la herencia. Al crear esta capa de abstracción, pude expandir la aplicación fácilmente añadiendo nuevos proveedores sin tocar la UI o la lógica existente.
+## Diseño de escalabilidad: Integración de múltiples proveedores de LLM
 
-Finalmente, una vez terminada toda la fase de desarrollo, me esperaba la configuración de la compilación multiplataforma para Windows, macOS y Linux. Me preocupaba bastante el proceso de verificar que los archivos ejecutables se generaran correctamente para cada OS usando `electron-builder`, pero afortunadamente, en el entorno de `electron-vite`, el pipeline de compilación está bien organizado, por lo que pude crear los archivos de distribución sin mayores dificultades. Aunque la posición de la barra de menú o la forma de controlar las ventanas varía ligeramente según el OS, sentí que crear aplicaciones multiplataforma es mucho más sencillo de lo que parece si configuras bien la compilación básica.
+Al desarrollar aplicaciones basadas en IA como `bolt.diy` y `Open-LLM-VTuber`, se requiere un diseño que soporte diversos proveedores de LLM (Large Language Model). Para dar cabida a más de 19 proveedores diferentes, como OpenAI, Anthropic y Google Gemini, hemos diseñado una capa de abstracción basada en interfaces (Interface).
 
-En conclusión, la combinación de Electron + Vite + React es un stack muy atractivo que permite capturar productividad, rendimiento y escalabilidad. Si estás considerando desarrollar una aplicación de escritorio, te recomiendo mucho probar esta combinación.
+Aunque cada proveedor tiene una especificación (Specification) de API diferente, al implementarlos heredando una interfaz común, hemos obtenido las siguientes ventajas:
+
+1. **Desacoplamiento (Loose Coupling)**: Se separa la lógica de la UI de la lógica de llamada a cada API individual, aumentando la mantenibilidad.
+2. **Escalabilidad (Scalability)**: Incluso si se añade un nuevo proveedor, solo es necesario añadir la implementación de la interfaz sin necesidad de modificar la lógica de negocio o los componentes de la UI existentes.
+3. **Consistencia (Consistency)**: Dado que todos los proveedores tienen la misma firma de método, la predictibilidad en el punto de llamada aumenta.
+
+## Compilación y despliegue
+
+Una vez completado el desarrollo de la aplicación, se lleva a cabo un proceso de compilación multiplataforma (Cross-platform) que soporta Windows, macOS y Linux. Utilizamos `electron-builder` para generar archivos ejecutables (Executable) para cada sistema operativo, y hemos automatizado el proceso de empaquetado para despliegue mediante el pipeline de compilación organizado de `electron-vite`.
+
+Es necesario optimizar la configuración considerando las diferencias entre sistemas operativos, como la configuración de la barra de menús (Menu Bar), el método de control de ventanas (Window Control) y el comportamiento del área de notificación (System Tray), permitiendo así ofrecer una experiencia de usuario optimizada para cada plataforma.
+
+## Conclusión
+
+La combinación de Electron, Vite, React y TypeScript ofrece una alta productividad, rendimiento y una excelente escalabilidad para el desarrollo de aplicaciones de escritorio. En particular, la optimización del entorno de desarrollo mediante `electron-vite` y el diseño basado en interfaces actúan como elementos clave para construir aplicaciones multiplataforma con funcionalidades complejas.

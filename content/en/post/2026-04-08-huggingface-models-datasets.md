@@ -14,129 +14,117 @@ categories:
   - AI/ML
 ---
 
-# From LLM Quantization to Data Distillation: Why I Upload Models and Datasets to HuggingFace
+# From LLM Quantization to Data Distillation: An Archive of HuggingFace Models and Datasets
 
-Lately, I've been deeply immersed in running LLMs (Large Language Models) in local environments and fine-tuning them for specific purposes. Moving beyond simply using models made by others, I've found that cleaning data and performing quantization myself offers an incredible amount of learning opportunities.
+In this technical blog post, I provide a technical overview of the various Large Language Models (LLMs) and datasets uploaded to my HuggingFace (https://huggingface.co/Jongsim) account, including their construction purposes, quantization strategies, and data distillation processes.
 
-As I organize the models and datasets accumulating on my HuggingFace account ([Jongsim](https://huggingface.co/Jongsim)), I want to document the thought processes behind my work.
+## 1. Model Lineup and Architecture Characteristics
 
----
-
-## 1. What models have I created?
-
-Looking at the models I've uploaded, they generally fall into two main branches: one based on Llama 3, and the other is the recently trending Qwen series.
+The uploaded models are primarily categorized into Llama 3-based models and the Qwen series. Each model possesses weights optimized for specific purposes.
 
 ### Llama 3 Series
-Based on Llama 3, I have the `Llama-3-MAAL-8B-Instruct` model. This is a version tuned for specific purposes, and I've released it in both EXL2 and GPTQ formats. I also uploaded a quantized EXL2 version of the Llama 3 70B model, intended for users with high-end GPUs to test.
+The `Llama-3-MAAL-8B-Instruct` model is a model fine-tuned for specific task performance. It is distributed in GPTQ (Post-Training Quantization) and EXL2 (ExLlamaV2) formats to allow users to choose based on their environment. Additionally, an EXL2 version of the Llama 3 70B model is included for testing in high-spec GPU environments (VRAM 80GB or more).
 
-### Qwen 3.5 & Heretic Series (Main Focus)
-Actually, the most popular models on my account are the `heretic` series based on Qwen 3.5. The `Qwen3.5-35B-A3B-heretic` model is based on the Qwen 3.5 MoE (Mixture of Experts) model.
+### Qwen 3.5 & Heretic Series
+The `heretic` series, which shows the highest utility, is based on the Qwen 3.5 MoE (Mixture of Experts) architecture.
 
-The reason for names like 'heretic' or 'abliterated' is that I have mitigated the model's 'censorship.' Nowadays, many models strive so hard to be "safe" that their answers become overly textbook-like, or they evade specific questions by saying, "As an AI, it is difficult to answer." To solve this, these series consist of models where I have removed certain components that induce refusal (abliteration) or tuned them to provide more free-flowing answers.
+* **Abliteration Technique**: To mitigate excessive censorship in models, a technique was applied to remove specific components in the weight space that induce refusal responses. This is designed to reduce evasive answers like "As an AI, it is difficult to answer..." and instead generate more free and intuitive responses.
+* **Opus-4.6-Distilled**: A model that applies Knowledge Distillation techniques to transplant the reasoning capabilities of the Claude 3.5/4.6 Opus models.
 
-In particular, the `Opus-4.6-Distilled` version is the result of my efforts to transplant reasoning capabilities comparable to Claude 3.5/4.6 Opus.
+## 2. Technical Comparison by Quantization Format
 
----
-
-## 2. The World of Quantization: EXL2, GGUF, GPTQ
-
-When creating models, the biggest dilemma is "which format should I distribute in?" The key is walking the tightrope between performance and memory.
+To find the optimal balance between memory footprint and inference performance during model deployment, I utilize three main formats.
 
 ### GPTQ (Post-Training Quantization)
-This is used in models like `Llama-3-MAAL-8B-Instruct-v0.1-GPTQ`. It is the most popular method when compressing a model to around 4-bit. It is easy to implement and has excellent compatibility with the `transformers` library. However, a downside is that it is difficult to adjust the bit count very precisely.
+This format has the highest compatibility with the `transformers` library and is optimized for 4-bit compression. While it is widely usable due to its standardized implementation, it has the characteristic of being difficult to fine-tune the bit count precisely.
 
 ### GGUF (llama.cpp)
-The `Qwen3.5-35B-A3B-heretic-GGUF` models fall into this category. This is the format used by the `llama.cpp` project, and it is unrivaled when running LLMs in CPU or Apple Silicon (M1/M2/M3) environments. It is incredibly memory-efficient and excels at utilizing system RAM when VRAM is insufficient.
+A format used by the `llama.cpp` framework, it shows high efficiency in CPU inference and Apple Silicon (M1/M2/M3) environments. Thanks to Memory Mapping (mmap) technology, it excels at utilizing system RAM when VRAM is insufficient.
 
 ### EXL2 (ExLlamaV2)
-This is my favorite format. Models like `Qwen2.5-32B-AGI-4.5bpw-exl2` use this format. The biggest advantage of EXL2 is that it allows for **'fine-grained bit-level adjustment.'**
+This is the format that allows for the most precise control in GPU environments. The core of EXL2 is **Fractional Bit-rate Control**.
 
-While GPTQ usually snaps to fixed 4-bit increments, EXL2 allows you to set the bit count in decimals, such as 4.2bpw, 4.5bpw, or 4.7bpw. This means if my GPU VRAM is 24GB but the model is 25GB, I can shave it down slightly to 4.7bpw to create a perfect all-in-one setup.
+* **Bit Precision**: Unlike GPTQ, which uses integer-based bits, EXL2 supports decimal-based bits per weight (bpw) settings, such as 4.2bpw, 4.5bpw, or 4.7bpw.
+* **VRAM Optimization**: For example, in an environment where the available VRAM is 24GB but the model size is 25GB, you can fine-tune the bpw from 4.7 to 4.5 to achieve all-in-one loading of the model within the VRAM.
 
-### bpw (bits per weight) and Performance Trade-offs
-From my experience, as the bpw decreases, memory usage drops dramatically, but intelligence (Perplexity) also drops.
+### Performance Trade-off Analysis by bpw
 
-- **Below 4.0bpw**: The model becomes lightweight, but you can visibly see it becoming "dim-witted" in complex logical reasoning.
-- **4.5bpw ~ 5.0bpw**: This is my recommended sweet spot. You can save nearly half the memory with almost no perceptible difference in performance compared to the original model.
-- **Above 6.0bpw**: It approaches the original (FP16), but sometimes I wonder if it's worth going that high.
+| bpw Range | Memory Efficiency | Inference Performance (Perplexity) | Recommended Use Case |
+| :--- | :--- | :--- | :--- |
+| **Below 4.0** | Very High | Rapid performance degradation | Testing on low-spec devices |
+| **4.5 ~ 5.0** | High | Minimal difference compared to original (FP16) | **The Optimal Sweet Spot** |
+| **6.0 or above** | Low | Almost identical to original | High-precision research and benchmarks |
 
----
+## 3. Dataset Construction: Distillation of Reasoning Capabilities
 
-## 3. Datasets: Distilling Claude's Intelligence
-
-I have put as much effort into datasets as I have into models. Rather than just scraping internet data, I focused on teaching the "thought process" of high-performance models.
+A model's intelligence is directly linked to the quality of its training data. Rather than simple text collection, I focused on teaching the reasoning processes of high-performance models.
 
 ### Claude Opus Reasoning Dataset
-The `claude-opus-4.6-reasoning-12k` series is my most intensive project. I extracted and organized the 'Chain of Thought' shown by top-tier models like Claude 3.5/4.6 Opus when they solve problems.
+The `claude-opus-4.6-reasoning-12k` series was constructed by extracting the **Chain of Thought (CoT)** from top-tier models.
 
-It doesn't just contain the correct answers; it includes the logical flow of "why this conclusion was reached." I divided this into English (`en`) and Korean (`ko`) versions and performed a `filtered` process to ensure high quality.
+1. **Data Extraction**: Capturing the logical flow generated by Claude 3.5/4.6 Opus when solving complex problems.
+2. **Language Separation**: Constructing English (`en`) and Korean (`ko`) datasets independently.
+3. **Filtering**: A refinement process to remove data with logical leaps or low quality.
 
-By training a model with this dataset, the model learns not just to predict the next word, but how to 'think while speaking.' I believe this is the secret behind why the `heretic-Opus-4.6-Distilled` model has achieved high download numbers.
+Models trained with this dataset go beyond simple word prediction and gain the ability to generate answers based on logical causality.
 
-### SFT (Supervised Fine-Tuning) Datasets
-The `sft-stage1-reasoning` and `sft-stage2-tools` datasets are used to build the model's fundamentals.
-- **Stage 1**: Strengthens logical reasoning capabilities.
-- **Stage 2**: Teaches the model how to use external tools (Tool/Function Calling).
+### SFT (Supervised Fine-Tuning) Step-by-Step Configuration
+To enhance the model's Agent capabilities, I construct SFT datasets in stages.
 
-Building datasets in these stages is essential for a model to function as an 'agent' rather than just a simple chatbot.
+* **Stage 1 (Reasoning)**: Strengthening logical reasoning and problem-solving abilities.
+* **Stage 2 (Tools)**: Learning Function Calling and the ability to utilize external tools.
 
----
+## 4. Practical Usage Guide (Quick Start)
 
-## 4. Community Response and the Meaning of Sharing
-
-As a result, the `Qwen3.5-35B-A3B-heretic-GGUF` model has surpassed 800 downloads, and several other models have recorded hundreds of downloads. I feel particularly proud when I receive feedback on the `abliterated` models, such as "the answers are much more straightforward" or "I was frustrated by the censorship, but this is different."
-
-My reasons for creating these models and datasets are clear:
-1. **Breaking the limits of local LLMs**: I wanted to achieve top-tier performance on my own computer without expensive cloud APIs.
-2. **Proving the value of data**: I wanted to demonstrate directly that good models ultimately come from good data.
-3. **Contributing to Open Source**: I hoped that the optimized formats I worked hard to create (like EXL2) would provide practical help to other developers.
-
----
-
-## 5. Practical Tips (Quick Start)
-
-For those who want to try out my models, here is a simple guide.
-
-### Using EXL2 Models (ExLlamaV2)
-To get the best performance from EXL2 models, you must use the `exllamav2` library.
+### EXL2 Model Inference (ExLlamaV2)
+EXL2 models are loaded using the `exllamav2` library.
 
 ```python
 from exllamav2 import ExLlamaV2, ExLlamaV2Config, ExLlamaV2Cache
 
-# Model configuration
+# Load model path and configuration
 config = ExLlamaV2Config(model_path="Jongsim/Qwen2.5-32B-AGI-4.5bpw-exl2")
 model = ExLlamaV2(config)
 cache = ExLlamaV2Cache(model)
 
-# For the inference loop, referring to the official documentation is most accurate
-# https://github.com/turboderp/exllamav2
+# Execute inference process
+# Refer to official documentation (https://github.com/turboderp/exllamav2) for detailed implementation
 ```
 
-### Using GGUF Models (llama.cpp)
-GGUF is convenient because you can run it directly from the terminal.
+### GGUF Model Execution (llama.cpp)
+Can be executed immediately via `llama.cpp` in a terminal environment.
 
 ```bash
-# Example execution after building llama.cpp
+# Example of running a GGUF model
 ./main -m Jongsim/Qwen3.5-35B-A3B-heretic-GGUF/ggml-model-Q4_K_M.gguf \
-       -p "Why is the sky blue?" \
+       -p "Explain the concept of quantum entanglement." \
        -n 512 --color
 ```
 
-### Loading Datasets with Transformers
-If you want to use my datasets for training, do it like this:
+**I/O Example:**
+* **Input**: `Explain the concept of quantum entanglement.`
+* **Output**: (Model outputs a logical explanation)
+
+### Loading Datasets (HuggingFace Datasets)
+Constructed datasets can be used immediately for training via the `datasets` library.
 
 ```python
 from datasets import load_dataset
 
 # Load Korean reasoning dataset
 dataset = load_dataset("Jongsim/claude-opus-4.6-reasoning-12k-ko-filtered-v2")
-print(dataset['train'][0]['instruction'])
+
+# Check data sample
+print(f"Instruction: {dataset['train'][0]['instruction']}")
+print(f"Response: {dataset['train'][0]['response']}")
 ```
 
----
+**Output Example:**
+```text
+Instruction: [Math problem or logic quiz]
+Response: [Correct answer including Chain of Thought (CoT)]
+```
 
-## Closing Thoughts
+## 5. Conclusion
 
-The LLM field changes incredibly fast. Yesterday's cutting-edge model can become today's legacy model. However, the 'intuition' gained from quantizing models and refining data seems to remain constant.
-
-I plan to continue filling my HuggingFace page with more sophisticated datasets and more efficient quantized models. If you encounter any issues or have ideas while using them, please feel free to provide feedback. Happy local LLM exploring!
+To keep up with the rapid pace of LLM technological advancement, optimizing quantization efficiency and constructing high-quality datasets is essential. The models and datasets in this repository aim to maximize the utility of LLMs in local environments and efficiently deploy the reasoning capabilities of high-performance models. I plan to continue sharing optimized model architectures through regular updates.

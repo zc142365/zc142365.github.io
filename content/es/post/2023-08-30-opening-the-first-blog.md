@@ -12,5 +12,5 @@ summary: "¡Bienvenido a mi blog! — creado con el framework Hexo y el tema Sai
 Este blog fue creado utilizando el framework Hexo
 y el tema fue desarrollado por [Saica.go](https://github.com/saicaca).
 
-- Sitio web del framework Hexo: <https://hexo.io/index.html>
+- Sitio del framework Hexo: <https://hexo.io/index.html>
 - URL de GitHub de Saica.go: <https://github.com/saicaca>

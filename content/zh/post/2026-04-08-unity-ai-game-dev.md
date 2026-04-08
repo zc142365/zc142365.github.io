@@ -1,5 +1,5 @@
 ---
-title: "结合 Unity 与 AI 的 3D Action RPG 开发心得"
+title: "结合 Unity 与 AI 的 3D 动作 RPG 开发纪实"
 date: 2026-04-08T14:39:08+09:00
 draft: false
 tags:
@@ -12,42 +12,79 @@ categories:
   - GameDev
 ---
 
-最近我利用 Unity 2022.3 LTS 进行了一个名为 'ElementalHunters' 的小项目。我的目标是制作一款原神风格的 3D Action RPG。虽然独自完成这种规模的游戏并不容易，但结果证明这是一次非常有趣的体验。特别是这次与以往不同的是，我不仅是在编写代码，还将 AI 深度引入到了工作流中。
+## 概述
 
-首先让我纠结的是地下城结构。如果每次都制作相同的地图会很枯燥，因此我引入了 Procedural Generation（过程生成）方式。我编写了算法来随机 배치地下城的房间和走廊，但由于变量比预想的要多，地图经常会出现错乱的情况。此外，由于地图是实时变化的，还出现了怪物找不到路的问题。为了解决这个问题，我使用了 NavMesh，但需要一种在运行时重新 Bake NavMesh 的方法。关于让怪物 AI 追踪玩家的逻辑，我是参考 Unity 官方文档中的 NavMeshAgent 示例来实现的。
+本项目“ElementalHunters”是一款基于 Unity 2022.3 LTS 版本开发的 3D 动作 RPG (Role-Playing Game)。其核心机制在于元素间的相互作用，并旨在通过结合程序化生成 (Procedural Generation) 技术与基于 AI 的工作流 (Workflow) 来最大化开发效率。特别值得一提的是，我们尝试了一种全新的开发流程，即利用 Model Context Protocol (MCP) 来实现 Unity Editor 操作的自动化。
+
+## 程序化地牢生成与实时导航
+
+为了提高游戏的重玩价值 (Replayability)，地牢结构通过程序化生成 (Procedural Generation) 算法进行构建。该算法通过随机布置房间 (Room) 和走廊 (Corridor) 单元，使每次游玩都能生成结构不同的地图。
+
+在此过程中，由于地图结构会实时发生变化，产生了怪物路径规划 (Pathfinding) 的问题。为了解决这一问题，我们引入了 Unity 的 NavMesh 系统，并在地图生成后立即执行运行时 NavMesh Baking (Runtime NavMesh Baking)，从而确保 Agent 在动态环境中也能计算出有效的路径。
 
 ```csharp
 using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>
+/// 追踪玩家的敌人 AI 逻辑
+/// </summary>
 public class EnemyAI : MonoBehaviour
 {
-    public Transform player;
-    private NavMeshAgent agent;
+    [SerializeField] private Transform player; // 追踪目标玩家的 Transform
+    private NavMeshAgent agent; // 用于路径规划的 Agent 组件
 
     void Start()
     {
+        // 分配组件引用
         agent = GetComponent<NavMeshAgent>();
     }
 
     void Update()
     {
+        // 如果玩家位置有效，则实时更新目的地
         if (player != null)
         {
+            // Input: Player Position
+            // Output: Agent moves towards the player's current position
             agent.SetDestination(player.position);
         }
     }
 }
 ```
 
-摄像机系统也是一大难题。在第三人称动作游戏中，如果摄像机跟随角色的动作显得生硬，沉浸感会瞬间消失。尝试自己编写摄像机逻辑时，数学计算变得异常复杂，最终我选择了使用 Cinemachine。通过利用 `CinemachineFreeLook` 摄像机，不仅可以实现围绕角色平滑旋转，在强调打击感的动作场景中，还能自然地加入 Camera Shake（相机抖动）效果。事实证明，使用专业的工具对“心理健康”大有裨益。
+## 基于 Cinemachine 的摄像机与视觉表现
 
-作为游戏核心的元素战斗系统是这个项目的亮点。我创建了一个火、水、雷等元素相互作用并产生蒸发或感电机制的系统，而如何通过视觉效果呈现出来至关重要。为此，我疯狂地调试了 Particle System（粒子系统）。因为只有当元素攻击命中时的特效足够华丽，才能体现出“打击感”。
+为了保持第三人称动作游戏的沉浸感，我们构建了一套利用 Cinemachine 包的摄像机系统。通过使用 `CinemachineFreeLook` 组件，实现了围绕角色旋转的摄像机运镜，在降低数学计算复杂度的同时，实现了平滑的摄像机追踪 (Camera Tracking)。
 
-本次项目中最具创新性的部分是利用 Unity-MCP 的工作流。它不仅仅停留在通过聊天机器人编写代码的层面，而是让 AI 直接操作 Unity 编辑器。通过 MCP，我连接了大约 50 个工具，可以执行诸如“在特定位置放置 10 个树木物体”或“更改此 Layer 上所有物体的颜色”之类的指令。看着 AI 瞬间处理完以前需要用鼠标一个一个点击的繁琐工作，我由衷感叹时代进步之快。将编辑器操作交给 AI 后，我可以更专注于设计游戏逻辑和趣味性。
+为了最大化战斗时的打击感，我们应用了摄像机抖动 (Camera Shake) 效果。在元素攻击命中的瞬间，通过传递特定的冲量 (Impulse) 值来控制屏幕抖动，从而调节视觉反馈 (Visual Feedback) 的强度。此外，还利用粒子系统 (Particle System) 将火、水、雷等各元素的相互作用（如蒸发、感电）进行了视觉化呈现。
 
-在角色建模方面，我积极使用了 VRM 格式。VRM 在各种平台上的兼容性很好，导入 Unity 使用非常方便。在控制角色的表情和动作时，理解 VRM 的结构也提供了很大帮助。虽然通过调整 Shader 来实现卡通渲染（Cel Shading）效果花费了不少时间，但看到完成的角色在屏幕上移动时，内心充满了成就感。
+## 利用 Unity-MCP 实现 AI 工作流自动化
 
-当然，与 AI 协作开发并非全是优点。AI 虽然速度极快，但有时会脱离项目的整体上下文，给出一些风马牛不相及的回答。特别是 Unity 的不同版本之间 API 可能会有所差异，如果 AI 给出了旧版本的代码，修正它们又会耗费额外的时间。我深刻体会到，AI 终究只是一个极其强大的助手，最终的判断和审核必须由开发者亲自完成。
+本次项目的核心技术尝试是通过 Unity-MCP (Model Context Protocol) 实现 Editor 操作的自动化。我们超越了简单的代码生成层面，连接了约 50 个自定义工具 (Tools)，使 AI 能够直接访问 Unity Editor 的 API 并执行任务。
 
-总而言之，这次项目可以看作是一次技术挑战和新工作流的实验。感觉就像是在 Unity 2022.3 LTS 稳定的环境之上，安装了一个名为 AI 的强力引擎在飞驰。我已经开始思考下一次该如何与 AI 协作，去解决更复杂的系统问题了。
+通过这种方式，我们实现了以下重复性 Editor 任务 (Repetitive Tasks) 的自动化：
+1. **物体布置自动化**：根据规则在特定坐标和 Layer 上批量布置大量物体。
+2. **属性批量修改**：批量修改属于特定 Layer 的所有物体的颜色 (Color) 或材质 (Material) 属性。
+3. **场景配置优化**：通过指令整理层级结构 (Hierarchy) 并进行物体管理。
+
+这种工作流为开发者提供了一个可以专注于逻辑设计和游戏设计等高维度工作的环境。
+
+## 角色建模与 Shader 实现
+
+角色资产采用了兼容性较高的 VRM 格式。通过利用 VRM 结构来控制角色的表情 (BlendShapes) 和骨骼 (Bone) 结构，这是考虑到未来向多种平台扩展性的选择。
+
+图形风格倾向于卡通渲染 (Cel-shading)。通过自定义 Shader (Shader) 来调节轮廓线 (Outline) 和光影边界，使得即使是 3D 建模，也能呈现出类似于 2D 动画的质感。
+
+## 技术局限性与注意事项
+
+虽然基于 AI 的开发环境提供了极高的生产力，但也观察到了以下技术局限性：
+
+1. **上下文丢失 (Context Loss)**：在大型项目中，AI 可能无法完全掌握整个项目的架构或依赖关系 (Dependency)，从而导致提出不恰当代码的情况。
+2. **API 版本不匹配 (API Version Mismatch)**：随着 Unity 版本的更新，原有的 API 可能会被弃用 (Deprecated)，但 AI 仍可能建议使用旧版语法的现象。
+
+因此，开发者对 AI 生成结果进行最终的代码审查 (Code Review) 和验证阶段是必不可少的。
+
+## 结论
+
+“ElementalHunters”项目是一个在 Unity 2022.3 LTS 环境下，整合了程序化生成、实时导航以及 AI 自动化工作流的实验性案例。通过 MCP 实现的 Editor 控制证实了其改变开发流程范式的潜力。在未来设计更复杂的系统时，有必要进一步深化与 AI 的协作模型。

@@ -1,5 +1,5 @@
 ---
-title: "Añadir la función de comentarios (Giscus) al blog"
+title: "Añadir función de comentarios (Giscus) al blog"
 date: 2023-10-04T00:00:00+09:00
 draft: false
 tags: ["blog", "giscus", "comentarios"]

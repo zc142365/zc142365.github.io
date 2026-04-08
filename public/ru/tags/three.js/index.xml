@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Three.js on JongSim's Blog</title><link>https://zc142365.github.io/ru/tags/three.js/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:39:58 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/tags/three.js/index.xml" rel="self" type="application/rss+xml"/><item><title>VRM и технологический стек VTuber: реализация 3D-аватаров в вебе</title><link>https://zc142365.github.io/ru/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM и технологический стек VTuber: реализация 3D-аватаров в вебе</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>В последнее время технологии VTuber выходят за рамки простого использования программного обеспечения для стриминга, превращаясь в интерактивные системы, сочетающие рендеринг в реальном времени на базе веб-технологий и искусственный интеллект (AI). В данной статье мы проанализируем технологический стек для создания интеллектуальных виртуальных персонажей, используя формат VRM для реализации 3D-аватаров в среде веб-браузера в сочетании с большими языковыми моделями (LLM) и технологиями синтеза речи (TTS).</p>
+<h2 id="понимание-стандарта-vrm">
+<a class="header-anchor" href="#%d0%bf%d0%be%d0%bd%d0%b8%d0%bc%d0%b0%d0%bd%d0%b8%d0%b5-%d1%81%d1%82%d0%b0%d0%bd%d0%b4%d0%b0%d1%80%d1%82%d0%b0-vrm"></a>
+Понимание стандарта VRM
+</h2><p>Ключом к реализации 3D-аватаров является использование формата VRM (Virtual Reality Model). VRM — это стандартный формат 3D-аватаров, установленный компанией Pixiv, который обеспечивает интероперабельность (Interoperability), не привязываясь к конкретному программному обеспечению. Он решает проблему фрагментации данных 3D-моделей между различными платформами, позволяя последовательно использовать одни и те же данные моделей в различных средах, таких как веб-вьюеры, десктопные приложения и метавселенные.</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item></channel></rss>

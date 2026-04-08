@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>TypeScript on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/typescript/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/typescript/index.xml" rel="self" type="application/rss+xml"/><item><title>Resumen de mis proyectos de GitHub: Portafolio de Open Source</title><link>https://zc142365.github.io/es/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>Resumen de mis proyectos de GitHub: Portafolio de Open Source</h1><p>Autor: JongSim()</p>
+        
+          <h1 id="archivo-de-proyectos-de-github-un-registro-de-desafíos-técnicos-y-resolución-de-problemas">
+<a class="header-anchor" href="#archivo-de-proyectos-de-github-un-registro-de-desaf%c3%ados-t%c3%a9cnicos-y-resoluci%c3%b3n-de-problemas"></a>
+Archivo de proyectos de GitHub: Un registro de desafíos técnicos y resolución de problemas
+</h1><p>Un repositorio de GitHub es más que un simple almacén de código; es un registro del proceso de ingeniería realizado para definir y resolver problemas técnicos específicos. En esta publicación, detallo la arquitectura técnica y los detalles de implementación de mis proyectos principales, centrados en la optimización de LLM (Large Language Model), la automatización de infraestructura y el desarrollo de utilidades de sistema.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Portafolio</category></item><item><title>Desarrollo de aplicaciones móviles con React Native y Expo</title><link>https://zc142365.github.io/es/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>Desarrollo de aplicaciones móviles con React Native y Expo</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>En este artículo, describimos el proceso de transición de un proyecto de AI VTuber implementado en un entorno web hacia una aplicación móvil, detallando las diferencias técnicas encontradas y la estrategia de desarrollo basada en React Native y Expo para resolverlas. A diferencia del entorno web, el entorno móvil presenta desafíos como la latencia de red (Latency), restricciones de ejecución en segundo plano (Background Execution Constraints) y limitaciones de recursos debido a las políticas de gestión de energía del sistema operativo (OS). Analizaremos detalladamente el stack tecnológico y los métodos de implementación elegidos para superar estas limitaciones.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Mobile</category></item><item><title>Creación de aplicaciones de escritorio multiplataforma con Electron</title><link>https://zc142365.github.io/es/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Creación de aplicaciones de escritorio multiplataforma con Electron</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>A medida que el desarrollo de aplicaciones de escritorio (Desktop Application) utilizando tecnologías web se vuelve más común, la eficiencia de un stack de desarrollo que combina Electron, Vite, React y TypeScript está cobrando mayor relevancia. En el pasado, la complejidad derivada de la configuración de Webpack y el proceso de separación de procesos al establecer un entorno de Electron era un factor que obstaculizaba la productividad. Sin embargo, con la introducción de <code>electron-vite</code>, es posible aprovechar las funciones de HMR (Hot Module Replacement) de Vite de la misma manera en un entorno de Electron, lo que permite reducir el tiempo de configuración del entorno de desarrollo y asegurar una estructura que permita concentrarse en la escritura de código.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Desktop</category></item></channel></rss>

@@ -1,5 +1,5 @@
 ---
-title: "Launching my first blog"
+title: "Launching My First Blog"
 date: 2023-08-30T00:00:00+09:00
 draft: false
 tags: ["blog"]

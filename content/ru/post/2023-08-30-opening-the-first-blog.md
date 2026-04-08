@@ -9,8 +9,8 @@ summary: "Добро пожаловать в мой блог — созданн�
 
 Добро пожаловать в мой блог!
 
-Этот блог был создан с использованием Hexo framework,
-а в качестве темы использовалась [Saica.go](https://github.com/saicaca).
+Этот блог был создан с использованием hexo framework,
+а в качестве темы используется [Saica.go](https://github.com/saicaca).
 
 - Сайт Hexo framework: <https://hexo.io/index.html>
 - URL GitHub Saica.go: <https://github.com/saicaca>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JongSim's Blog</title><link>https://zc142365.github.io/ar/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ar</language><copyright>ما لم يُذكر خلاف ذلك، جميع المقالات في هذه المدونة مرخصة بموجب BY-NC-SA. يرجى ذكر المصدر!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ar/index.xml" rel="self" type="application/rss+xml"/><item><title>ملخص شامل لنماذج ومجموعات بيانات HuggingFace الخاصة بي</title><link>https://zc142365.github.io/ar/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>ملخص شامل لنماذج ومجموعات بيانات HuggingFace الخاصة بي</h1><p>الكاتب: JongSim()</p>
+        
+          <h1 id="من-تقنيات-quantization-للنماذج-اللغوية-الكبيرة-إلى-تقطير-البيانات-أرشيف-نماذج-ومجموعات-بيانات-huggingface">
+<a class="header-anchor" href="#%d9%85%d9%86-%d8%aa%d9%82%d9%86%d9%8a%d8%a7%d8%aa-quantization-%d9%84%d9%84%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d8%a7%d9%84%d9%84%d8%ba%d9%88%d9%8a%d8%a9-%d8%a7%d9%84%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d8%a5%d9%84%d9%89-%d8%aa%d9%82%d8%b7%d9%8a%d8%b1-%d8%a7%d9%84%d8%a8%d9%8a%d8%a7%d9%86%d8%a7%d8%aa-%d8%a3%d8%b1%d8%b4%d9%8a%d9%81-%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%88%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a7%d8%aa-%d8%a8%d9%8a%d8%a7%d9%86%d8%a7%d8%aa-huggingface"></a>
+من تقنيات Quantization للنماذج اللغوية الكبيرة إلى تقطير البيانات: أرشيف نماذج ومجموعات بيانات HuggingFace
+</h1><p>في هذه المدونة التقنية، سنقوم بتلخيص الأهداف التقنية لبناء نماذج اللغة الكبيرة (Large Language Model, LLM) ومجموعات البيانات المختلفة المرفوعة على حساب HuggingFace (<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>)، بالإضافة إلى استراتيجيات Quantization وعمليات تقطير البيانات (Distillation).</p>
+<h2 id="1-تشكيلة-النماذج-وخصائص-البنية-architecture">
+<a class="header-anchor" href="#1-%d8%aa%d8%b4%d9%83%d9%8a%d9%84%d8%a9-%d8%a7%d9%84%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%88%d8%ae%d8%b5%d8%a7%d8%a6%d8%b5-%d8%a7%d9%84%d8%a8%d9%86%d9%8a%d8%a9-architecture"></a>
+1. تشكيلة النماذج وخصائص البنية (Architecture)
+</h2><p>تنقسم النماذج المرفوعة بشكل أساسي إلى نماذج تعتمد على Llama 3 وسلسلة Qwen. كل نموذج يمتلك أوزانًا (Weights) محسنة لأغراض محددة.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>ملخص مشاريع GitHub الخاصة بي: معرض أعمال مفتوح المصدر</title><link>https://zc142365.github.io/ar/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>ملخص مشاريع GitHub الخاصة بي: معرض أعمال مفتوح المصدر</h1><p>الكاتب: JongSim()</p>
+        
+          <h1 id="أرشيف-مشاريع-github-سجل-التحديات-التقنية-وحل-المشكلات">
+<a class="header-anchor" href="#%d8%a3%d8%b1%d8%b4%d9%8a%d9%81-%d9%85%d8%b4%d8%a7%d8%b1%d9%8a%d8%b9-github-%d8%b3%d8%ac%d9%84-%d8%a7%d9%84%d8%aa%d8%ad%d8%af%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d9%88%d8%ad%d9%84-%d8%a7%d9%84%d9%85%d8%b4%d9%83%d9%84%d8%a7%d8%aa"></a>
+أرشيف مشاريع GitHub: سجل التحديات التقنية وحل المشكلات
+</h1><p>تعد مستودعات GitHub أكثر من مجرد مخازن للأكواد؛ فهي سجلات للعمليات الهندسية التي تم تنفيذها لتحديد مشكلات تقنية معينة وحلها. في هذا المنشور، سأقوم بتلخيص البنية التقنية وتفاصيل التنفيذ للمشاريع الرئيسية التي عملت عليها، مع التركيز على تحسين LLM، وأتمتة البنية التحتية، وتطوير أدوات النظام المساعدة.</p>
+<h2 id="1-الذكاء-الاصطناعي-و-llm-تحسين-النماذج-وتخصيص-المكتبات">
+<a class="header-anchor" href="#1-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%88-llm-%d8%aa%d8%ad%d8%b3%d9%8a%d9%86-%d8%a7%d9%84%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%88%d8%aa%d8%ae%d8%b5%d9%8a%d8%b5-%d8%a7%d9%84%d9%85%d9%83%d8%aa%d8%a8%d8%a7%d8%aa"></a>
+1. الذكاء الاصطناعي و LLM: تحسين النماذج وتخصيص المكتبات
+</h2><p>يركز جوهر مشاريعي الأخيرة على تشغيل LLM في بيئات محلية وتعظيم كفاءة الاستدلال (Inference). يتجاوز الأمر مجرد استدعاء API، ليشمل التحكم المباشر في أوزان النماذج وتعديل المنطق الداخلي للمكتبات.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Portfolio</category></item><item><title>كمية نماذج LLM ومشاركة مجموعات البيانات على HuggingFace</title><link>https://zc142365.github.io/ar/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>كمية نماذج LLM ومشاركة مجموعات البيانات على HuggingFace</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مع زيادة عدد معاملات (parameters) النماذج اللغوية الكبيرة (Large Language Model, LLM)، تزداد مشكلة استهلاك ذاكرة الفيديو (Video RAM, VRAM) عند إجراء الاستدلال (inference) في البيئات المحلية. ولحل هذه المشكلة، أصبحت تقنية الكمية (Quantization)، التي تقوم بضغط أوزان النموذج إلى بتات (Bits) أقل، ضرورة ملحة. في هذا المقال، سنشرح عملية بناء 13 نموذجاً مكمماً و8 مجموعات بيانات تدريبية تم نشرها على HuggingFace، بالإضافة إلى الخصائص التقنية لكل تنسيق كمية.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>تنفيذ التوجيه التلقائي بناءً على لغة المتصفح في GitHub Pages</title><link>https://zc142365.github.io/ar/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>تنفيذ التوجيه التلقائي بناءً على لغة المتصفح في GitHub Pages</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>عند إدارة موقع متعدد اللغات (Multilingual Site)، يعد توفير ميزة إعادة التوجيه (Redirection) التلقائي إلى المسار الذي يتوافق مع إعدادات لغة الزائر أمراً ضرورياً لتحسين تجربة المستخدم (User Experience, UX). في هذا المقال، سنشرح الطريقة التقنية لتنفيذ التوجيه التلقائي القائم على جانب العميل (Client-side) باستخدام JavaScript و browser API في بيئات الاستضافة الثابتة (Static Hosting) مثل GitHub Pages، حيث لا يمكن تعديل المنطق البرمجي من جانب الخادم (Server-side).</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category></item><item><title>تطبيق نظام تعليقات المدونة utterances القائم على GitHub Issues</title><link>https://zc142365.github.io/ar/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>تطبيق نظام تعليقات المدونة utterances القائم على GitHub Issues</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>عند إدارة مدونة باستخدام Static Site Generator (SSG)، يعد إدخال نظام تعليقات (Comment System) للتفاعل مع القراء مهمة أساسية. عند بناء Database بنفسك أو ربط خدمة خارجية، يجب اختيار حل يتيح إدارة فعالة للبيانات مع تقليل التأثير على Performance الموقع إلى أدنى حد.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category></item><item><title>تطوير تطبيقات الهاتف المحمول باستخدام React Native و Expo</title><link>https://zc142365.github.io/ar/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>تطوير تطبيقات الهاتف المحمول باستخدام React Native و Expo</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>نستعرض في هذا المقال الاختلافات التقنية التي ظهرت أثناء عملية تحويل مشروع AI VTuber، الذي تم تنفيذه في بيئة الويب، إلى تطبيق للهاتف المحمول، بالإضافة إلى استراتيجيات التطوير القائمة على React Native و Expo لحل هذه التحديات. على عكس بيئة الويب، تتسم بيئة الهاتف المحمول بوجود قيود مثل زمن انتقال الشبكة (Latency)، وقيود التنفيذ في الخلفية (Background Execution Constraints)، وقيود الموارد الناتجة عن سياسات إدارة الطاقة في نظام التشغيل (OS). يتناول هذا المقال بالتفصيل مجموعة التقنيات (Tech Stack) وطرق التنفيذ التي اخترناها للتغلب على هذه القيود.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Mobile</category></item><item><title>من زحف الويب إلى أتمتة الأمن</title><link>https://zc142365.github.io/ar/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>من زحف الويب إلى أتمتة الأمن</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>تستعرض هذه المقالة عملية بناء خط أنابيب أتمتة (Automation Pipeline) يبدأ من جمع بيانات الويب البسيطة (Web Scraping)، مروراً بأتمتة المتصفح (Browser Automation)، وتجنب حظر الـ IP باستخدام الشبكات المجهولة، وصولاً إلى فحص الثغرات الأمنية والتحليل المدعوم بالذكاء الاصطناعي بناءً على بروتوكول MCP (Model Context Protocol). نركز في الشرح على البنية الهندسية التي تسمح بتوسيع الأدوات التي كانت مجرد سكربتات بسيطة لتصبح نظام أتمتة أمنياً متكاملاً.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Security</category></item><item><title>بناء تطبيقات سطح المكتب متعددة المنصات باستخدام Electron</title><link>https://zc142365.github.io/ar/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>بناء تطبيقات سطح المكتب متعددة المنصات باستخدام Electron</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مع انتشار تطوير تطبيقات سطح المكتب (Desktop Application) باستخدام تقنيات الويب، تبرز أهمية كفاءة مجموعة أدوات التطوير (Development Stack) التي تجمع بين Electron و Vite و React و TypeScript. في السابق، كانت التعقيدات الناتجة عن إعداد Webpack وعملية فصل العمليات عند بناء بيئة Electron تشكل عائقاً أمام إنتاجية التطوير. ومع ذلك، من خلال اعتماد <code>electron-vite</code> أصبح من الممكن الاستفادة من ميزة HMR (Hot Module Replacement) الخاصة بـ Vite داخل بيئة Electron، مما يتيح تقليص وقت إعداد بيئة التطوير والتركيز بشكل أكبر على كتابة الكود.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Desktop</category></item><item><title>VRM وكتلة تقنيات VTuber: تنفيذ شخصيات 3D على الويب</title><link>https://zc142365.github.io/ar/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM وكتلة تقنيات VTuber: تنفيذ شخصيات 3D على الويب</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>تتجاوز تقنيات VTuber في الآونة الأخيرة مجرد استخدام برامج البث البسيطة، لتتوسع نحو أنظمة تفاعلية تجمع بين الرندرة (Rendering) في الوقت الفعلي القائمة على تقنيات الويب والذكاء الاصطناعي (AI). في هذا المقال، سنقوم بتحليل كتلة التقنيات (Tech Stack) المستخدمة لبناء شخصيات افتراضية ذكية من خلال تنفيذ شخصيات 3D في بيئة متصفح الويب بناءً على تنسيق VRM، ودمج نماذج اللغة الكبيرة (LLM) وتقنيات تحويل النص إلى كلام (TTS).</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item><item><title>تطوير لعبة 3D Action RPG باستخدام Unity و AI</title><link>https://zc142365.github.io/ar/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/ar/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>تطوير لعبة 3D Action RPG باستخدام Unity و AI</h1><p>الكاتب: JongSim()</p>
+        
+          <h2 id="نظرة-عامة">
+<a class="header-anchor" href="#%d9%86%d8%b8%d8%b1%d8%a9-%d8%b9%d8%a7%d9%85%d8%a9"></a>
+نظرة عامة
+</h2><p>مشروع &lsquo;ElementalHunters&rsquo; هو لعبة 3D Action RPG تم تطويرها باستخدام Unity 2022.3 LTS. تعتمد اللعبة على التفاعل بين العناصر كميكانيكية أساسية، وتهدف إلى تعظيم كفاءة التطوير من خلال دمج تقنيات الـ Procedural Generation مع سير عمل (Workflow) يعتمد على الـ AI. وبشكل خاص، قمنا بتجربة عملية تطوير جديدة لأتمتة عمليات Unity Editor باستخدام Model Context Protocol (MCP).</p>
+<h2 id="إنشاء-الزنزانات-إجرائيا-والملاحة-في-الوقت-الفعلي">
+<a class="header-anchor" href="#%d8%a5%d9%86%d8%b4%d8%a7%d8%a1-%d8%a7%d9%84%d8%b2%d9%86%d8%b2%d8%a7%d9%86%d8%a7%d8%aa-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a6%d9%8a%d8%a7-%d9%88%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%ad%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%88%d9%82%d8%aa-%d8%a7%d9%84%d9%81%d8%b9%d9%84%d9%8a"></a>
+إنشاء الزنزانات إجرائياً والملاحة في الوقت الفعلي
+</h2><p>لزيادة قيمة إعادة اللعب (Replayability)، تم بناء هيكل الزنزانات باستخدام خوارزمية Procedural Generation. تقوم الخوارزمية بتوزيع وحدات الغرف (Rooms) والممرات (Corridors) بشكل عشوائي لإنشاء خرائط بهياكل مختلفة في كل مرة يتم فيها اللعب.</p>
+        
+        <hr><p>نُشر في 2026-04-08 في <a href='https://zc142365.github.io/'>JongSim's Blog</a>، آخر تعديل 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

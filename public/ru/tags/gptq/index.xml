@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GPTQ on JongSim's Blog</title><link>https://zc142365.github.io/ru/tags/gptq/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ru</language><copyright>Если не указано иное, все статьи в этом блоге распространяются по лицензии BY-NC-SA. Пожалуйста, укажите источник!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:49:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/ru/tags/gptq/index.xml" rel="self" type="application/rss+xml"/><item><title>Квантование LLM моделей и публикация датасетов на HuggingFace</title><link>https://zc142365.github.io/ru/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/ru/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>Квантование LLM моделей и публикация датасетов на HuggingFace</h1><p>Автор: JongSim()</p>
+        
+          <h2 id="обзор">
+<a class="header-anchor" href="#%d0%be%d0%b1%d0%b7%d0%be%d1%80"></a>
+Обзор
+</h2><p>С ростом количества параметров больших языковых моделей (Large Language Model, LLM) проблема потребления видеопамяти (Video RAM, VRAM) для локального вывода становится всё более острой. Для решения этой проблемы необходимы технологии квантования (Quantization), которые сжимают веса модели до меньшего количества бит (Bit). В данной статье описывается процесс создания 13 видов квантованных моделей и 8 наборов обучающих данных, размещенных на HuggingFace, а также технические особенности каждого формата квантования.</p>
+<h2 id="технические-характеристики-форматов-квантования">
+<a class="header-anchor" href="#%d1%82%d0%b5%d1%85%d0%bd%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b5-%d1%85%d0%b0%d1%80%d0%b0%d0%ba%d1%82%d0%b5%d1%80%d0%b8%d1%81%d1%82%d0%b8%d0%ba%d0%b8-%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%82%d0%be%d0%b2-%d0%ba%d0%b2%d0%b0%d0%bd%d1%82%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f"></a>
+Технические характеристики форматов квантования
+</h2><p>Поскольку оптимальный формат зависит от аппаратного обеспечения пользователя и движка вывода, мы предоставляем модели в различных методах квантования (Quantization Method).</p>
+        
+        <hr><p>Опубликовано 2026-04-08 в <a href='https://zc142365.github.io/'>JongSim's Blog</a>, последнее изменение 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

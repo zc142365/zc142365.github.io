@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ReactNative on JongSim's Blog</title><link>https://zc142365.github.io/en/tags/reactnative/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>en</language><copyright>All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:41:57 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/en/tags/reactnative/index.xml" rel="self" type="application/rss+xml"/><item><title>Developing Mobile Apps with React Native and Expo</title><link>https://zc142365.github.io/en/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/en/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>Developing Mobile Apps with React Native and Expo</h1><p>Author: JongSim()</p>
+        
+          <h2 id="overview">
+<a class="header-anchor" href="#overview"></a>
+Overview
+</h2><p>This post describes the technical differences encountered when transitioning an AI VTuber project implemented in a web environment to a mobile application, and the development strategies based on React Native and Expo used to resolve them. Unlike web environments, mobile environments involve network latency, background execution constraints, and resource limitations due to OS power management policies. This article details the technology stack and implementation methods chosen to overcome these constraints.</p>
+        
+        <hr><p>Published on 2026-04-08 at <a href='https://zc142365.github.io/'>JongSim's Blog</a>, last modified on 2026-04-08</p>]]></description><category>Mobile</category></item></channel></rss>

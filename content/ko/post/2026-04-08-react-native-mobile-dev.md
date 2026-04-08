@@ -12,52 +12,109 @@ categories:
   - Mobile
 ---
 
-최근에 웹 기반으로 만들었던 AI VTuber 프로젝트를 모바일 앱으로 옮겨보는 작업을 진행했다. 처음에는 단순히 "웹 버전을 모바일로 포팅하면 되겠지"라고 가볍게 생각했는데, 막상 모바일 환경으로 넘어오니 고려해야 할 것들이 생각보다 훨씬 많았다. 특히 실시간으로 음성을 주고받아야 하는 AI 캐릭터의 특성상, 웹과는 완전히 다른 레이턴시와 백그라운드 제약 사항들이 발목을 잡았다.
+## 개요
 
-프로젝트를 시작하면서 가장 먼저 고민했던 건 역시 프레임워크였다. Flutter도 아주 매력적인 선택지였지만, 이미 React 생태계에 익숙한 상태라 새로운 언어인 Dart를 배우는 데 시간을 쓰기보다는 익숙한 기술을 활용하는 게 효율적이라고 판단했다. 그렇다고 순수 React Native CLI를 쓰자니, 네이티브 모듈 설정이나 환경 구성 단계에서 오는 피로감이 걱정됐다. 결국 Expo를 선택했는데, 이건 정말 탁월한 결정이었다고 본다. Expo는 순수 React Native의 복잡함을 걷어내면서도, 필요한 네이티브 기능들을 SDK 형태로 아주 깔끔하게 제공해줬기 때문이다.
+웹 환경에서 구현된 AI VTuber 프로젝트를 모바일 애플리케이션으로 전환하는 과정에서 발생하는 기술적 차이점과 이를 해결하기 위한 React Native 및 Expo 기반의 개발 전략을 기술한다. 웹 환경과 달리 모바일 환경은 네트워크 레이턴시(Latency), 백그라운드 실행 제약(Background Execution Constraints), 그리고 운영체제(OS)의 전력 관리 정책에 따른 리소스 제한이 존재한다. 본 글에서는 이러한 제약 사항을 극복하기 위해 선택한 기술 스택과 구현 방식을 상세히 다룬다.
 
-개발 과정에서 TypeScript를 도입한 건 신의 한 수였다. 모바일 앱은 웹과 달리 화면 전환이나 네비게이션 파라미터가 꼬이면 런타임 에러가 발생했을 때 디버깅하기가 훨씬 까다롭다. TypeScript 덕분에 컴포넌트 간에 주고받는 props나 상태 값들을 엄격하게 관리할 수 있었고, 덕분에 앱이 커져도 타입 안전성을 유지하며 개발할 수 있었다.
+## 기술 스택 선정 및 아키텍처
+
+모바일 애플리케이션 개발을 위한 프레임워크로 React Native와 Expo 조합이 선정되었다. Flutter와 같은 대안이 존재하나, 기존 React 생태계의 숙련도를 활용하여 개발 효율성을 극대화하는 방향으로 결정되었다.
+
+순수 React Native CLI(Command Line Interface) 대신 Expo를 채택한 이유는 네이티브 모듈(Native Module) 설정의 복잡성을 최소화하기 위함이다. Expo는 다양한 네이티브 기능을 SDK(Software Development Kit) 형태로 제공하여, 개발자가 직접 Java/Kotlin 또는 Objective-C/Swift 코드를 작성하지 않고도 고수준의 API를 사용할 수 있는 환경을 구축한다.
+
+또한, 애플리케이션의 규모 확장에 따른 런타임 에러(Runtime Error)를 방지하기 위해 TypeScript를 도입하였다. 모바일 앱은 화면 전환 및 네비게이션 파라미터(Navigation Parameter) 전달 과정에서 데이터 타입 불일치로 인한 크래시(Crash) 발생 가능성이 높으므로, 엄격한 타입 정의를 통한 안정성 확보가 필수적이다.
+
+## 핵심 구현: 타입 안정성 및 라우팅
+
+### 1. TypeScript를 이용한 컴포넌트 인터페이스 정의
+컴포넌트 간 데이터 전달 시 발생할 수 있는 오류를 방지하기 위해 Interface를 활용하여 Props의 타입을 명시적으로 정의한다.
 
 ```tsx
 import React from 'react';
 import { Text, View } from 'react-native';
 
-// TypeScript를 사용해 props의 타입을 명확히 정의할 수 있다.
+// 컴포넌트에 전달되는 Props의 타입을 엄격하게 정의
 interface WelcomeProps {
   name: string;
+  age?: number; // 선택적 프로퍼티(Optional Property)
 }
 
-const WelcomeMessage = ({ name }: WelcomeProps) => {
+const WelcomeMessage = ({ name, age }: WelcomeProps) => {
   return (
-    <View>
-      <Text>Hello, {name}!</Text>
+    <View style={{ padding: 20 }}>
+      <Text>User Name: {name}</Text>
+      {age && <Text>User Age: {age}</Text>}
     </View>
   );
 };
 
+/**
+ * Input Example:
+ * <WelcomeMessage name="Alice" age={25} /> -> 정상 동작
+ * <WelcomeMessage name={123} /> -> 컴파일 단계에서 타입 에러 발생
+ */
 export default WelcomeMessage;
 ```
 
-네비게이션 구현도 인상적이었다. 예전에는 React Navigation을 설정하느라 스택 구조를 짜고 복잡한 설정을 만지느라 고생했는데, Expo Router를 사용하면서부터는 마치 Next.js를 쓰는 것 같은 기분이 들었다. 파일 시스템 기반의 라우팅이라 폴더 구조만 잘 잡으면 자동으로 경로가 생성되니, 개발 흐름이 끊기지 않고 자연스럽게 이어졌다.
+### 2. Expo Router를 통한 파일 시스템 기반 라우팅
+기존의 React Navigation 설정 방식에서 벗어나, Next.js와 유사한 파일 시스템 기반 라우팅(File-based Routing)을 지원하는 Expo Router를 적용하였다. 이는 디렉토리 구조가 곧 앱의 경로(Route)가 되는 방식으로, 경로 관리의 직관성을 높인다.
 
 ```tsx
 import { Link } from 'expo-router';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
-export default function Page() {
+export default function IndexPage() {
   return (
-    <View>
-      <Text>이것은 인덱스 페이지다.</Text>
-      <Link href="/details">상세 페이지로 이동</Link>
+    <View style={styles.container}>
+      <Text style={styles.title}>메인 페이지</Text>
+      {/* 파일 경로 기반의 선언적 네비게이션 구현 */}
+      <Link href="/details" style={styles.link}>
+        상세 페이지로 이동
+      </Link>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 20, fontWeight: 'bold' },
+  link: { marginTop: 10, color: 'blue' },
+});
+
+/**
+ * Output:
+ * 사용자가 링크 클릭 시 app/details.tsx 경로의 컴포넌트로 즉시 전환됨
+ */
 ```
 
-하지만 기술적인 즐거움만 있었던 건 아니다. AI VTuber 앱의 핵심인 실시간 통신과 오디오 처리 부분에서 꽤나 고생했다. 웹에서는 잘만 돌아가던 WebSocket 연결이 모바일에서는 앱이 백그라운드로 전환되는 순간 끊기거나, OS의 전력 관리 정책 때문에 연결이 불안정해지는 이슈가 발생했다. 오디오 스트리밍 역시 마찬가지였다. 웹의 `AudioContext`와는 다르게 모바일 환경에서는 오디오 세션을 관리하고, 앱이 포그라운드인지 백그라운드인지에 따라 오디오 권한과 출력을 정밀하게 제어해야 했다. 이 과정에서 Expo SDK가 제공하는 API들을 최대한 활용하면서도, 부족한 부분은 네이티브 모듈을 어떻게 조합해야 할지 끊임없이 고민해야 했다.
+## 기술적 과제: 실시간 통신 및 오디오 처리
 
-Expo의 가장 큰 장점은 이처럼 네이티브 모듈과 SDK 사이의 균형을 아주 잘 잡고 있다는 점이다. 웬만한 기능은 이미 검증된 Expo SDK 안에 다 들어있어서, 직접 네이티브 코드를 건드리지 않고도 수준 높은 기능을 구현할 수 있었다. 물론 특정 기능이 부족할 때는 직접 네이티브 모듈을 연결해야 하는 상황도 오지만, Expo의 생태계 덕분에 그 진입장벽이 훨씬 낮게 느껴졌다.
+AI VTuber 서비스의 핵심 기능인 실시간 음성 통신 구현 과정에서 모바일 환경 특유의 기술적 난제가 발생하였다.
 
-마지막으로 가장 감동적이었던 부분은 빌드와 배포 과정이었다. 예전에는 iOS 앱을 빌드하기 위해 맥북 성능을 풀가동하거나, Android 빌드 환경을 맞추느라 진을 다 빼곤 했다. 하지만 EAS(Expo Application Services) Build를 사용하면서부터는 로컬 컴퓨터의 사양에 구애받지 않고 클라우드에서 빌드를 진행할 수 있었다. 명령어 한 줄이면 빌드가 시작되고, 완료되면 배포 준비가 끝난다. 배포 파이프라인이 이렇게 단순해질 수 있다는 게 놀라웠다.
+### 1. WebSocket 연결 유지 및 백그라운드 제약
+웹 브라우저와 달리 모바일 OS는 배터리 효율을 위해 앱이 백그라운드로 전환될 경우 네트워크 연결을 강제로 제한하거나 프로세스를 일시 정지시킨다. 이로 인해 WebSocket 연결이 예기치 않게 단절되는 현상이 발생하였다. 이를 해결하기 위해 앱의 상태(Foreground/Background)를 모니터링하고, 연결이 끊겼을 때의 재연결 로직(Reconnection Logic)과 백그라운드 태스크(Background Task) 설정을 최적화하였다.
 
-결국 이번 프로젝트를 통해 느낀 건, 도구의 선택이 개발 경험을 얼마나 드라마틱하게 바꿀 수 있느냐는 점이다. React Native와 Expo의 조합은 단순히 생산성을 높여주는 것을 넘어, 개발자가 비즈니스 로직과 사용자 경험에 더 집중할 수 있게 만들어주는 강력한 기반이 되어줬다. 모바일 앱 개발을 고민하고 있다면, Expo는 정말 거절하기 힘든 선택지인 것 같다.
+### 2. 오디오 세션(Audio Session) 관리
+웹의 `AudioContext` API는 모바일 환경의 오디오 정책과 차이가 있다. 모바일에서는 앱이 포그라운드 상태일 때만 오디오 출력을 허용하거나, 전화 수신 등 시스템 이벤트 발생 시 오디오 세션을 제어해야 하는 요구사항이 존재한다. Expo SDK에서 제공하는 오디오 관리 API를 활용하여, 앱의 상태에 따른 오디오 권한(Permission) 획득 및 출력 모드(Playback Mode)를 정밀하게 제어하였다.
+
+## 빌드 및 배포 프로세스: EAS(Expo Application Services)
+
+애플리케이션의 빌드 및 배포 효율성을 높이기 위해 EAS(Expo Application Services)를 도입하였다. 기존의 로컬 빌드 방식은 고사양의 하드웨어 자원을 소모하며, Android 및 iOS 각각의 빌드 환경을 구성하는 데 많은 시간이 소요된다는 단점이 있었다.
+
+EAS Build는 클라우드 기반의 빌드 인프라를 제공하여 다음과 같은 이점을 제공한다.
+- **리소스 독립성**: 로컬 컴퓨터의 사양과 관계없이 클라우드 서버에서 빌드 수행
+- **환경 일관성**: 동일한 클라우드 환경에서 빌드가 진행되므로 '내 컴퓨터에서는 되는데 서버에서는 안 되는' 환경 문제를 방지
+- **배포 자동화**: 빌드 완료 후 스토어 배포까지 이어지는 파이프라인 구축 용이
+
+```bash
+# EAS를 이용한 클라우드 빌드 명령어 예시
+# iOS 시뮬레이터용 빌드 실행
+eas build --profile development --platform ios
+
+# Android App Bundle(AAB) 생성 및 배포 준비
+eas build --profile production --platform android
+```
+
+## 마무리
+
+React Native와 Expo의 조합은 모바일 애플리케이션 개발 시 발생하는 환경적 제약과 복잡성을 효과적으로 추상화한다. TypeScript를 통한 타입 안정성 확보, Expo Router를 이용한 효율적인 네비게이션 관리, 그리고 EAS를 통한 클라우드 빌드 체계는 개발자가 비즈니스 로직과 사용자 경험(UX) 고도화에 집중할 수 있는 환경을 제공한다. 특히 실시간 통신과 같은 네이티브 수준의 제어가 필요한 기능 구현 시, Expo SDK의 활용 능력은 개발 생산성을 결정짓는 핵심 요소가 된다.

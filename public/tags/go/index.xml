@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Go on JongSim's Blog</title><link>https://zc142365.github.io/tags/go/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:38:27 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/tags/go/index.xml" rel="self" type="application/rss+xml"/><item><title>Hugo로 8개 언어 다국어 블로그 구축하기</title><link>https://zc142365.github.io/post/2026-04-08-hugo-multilingual-blog/</link><pubDate>Wed, 08 Apr 2026 14:38:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-hugo-multilingual-blog/</guid><description>
+<![CDATA[<h1>Hugo로 8개 언어 다국어 블로그 구축하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>글로벌 트래픽 분석 결과, 다양한 국가의 사용자 유입이 확인됨에 따라 단일 언어 기반의 블로그를 넘어 다국어(Multilingual) 지원 환경 구축이 필요해졌다. 본 포스팅에서는 정적 사이트 생성기(Static Site Generator, SSG)인 Hugo를 활용하여 한국어, 영어, 일본어, 중국어, 프랑스어, 스페인어, 러시아어, 아랍어 등 총 8개 국어를 지원하는 다국어 블로그를 구축한 기술적 과정을 기술한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item></channel></rss>

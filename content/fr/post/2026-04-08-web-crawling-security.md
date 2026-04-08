@@ -1,5 +1,5 @@
 ---
-title: "Du web crawling à l'automatisation de la sécurité"
+title: "Du Web Scraping à l'automatisation de la sécurité"
 date: 2026-04-08T14:41:13+09:00
 draft: false
 tags:
@@ -12,42 +12,99 @@ categories:
   - Security
 ---
 
-Ces derniers temps, je suis à fond dans l'automatisation et je n'arrête pas de créer de nouveaux outils. Au début, je me contentais de créer de simples crawlers pour récupérer des informations sur des produits ou extraire des URL de pages spécifiques, mais cela a grandi pour finalement m'amener vers le domaine de l'automatisation des tests de sécurité.
+## Aperçu
 
-Quand j'ai commencé le crawling, je pensais que le combo BeautifulSoup et requests était le summum. Comme indiqué dans la documentation officielle, envoyer des requêtes de base et parser le HTML était plus simple que prévu.
+Cet article décrit le processus de construction d'un pipeline d'automatisation qui part de la simple collecte de données Web (Web Scraping) pour évoluer vers l'automatisation de navigateur (Browser Automation), l'évitement du blocage d'IP via des réseaux anonymes, et enfin le scan de vulnérabilités de sécurité et l'analyse par IA basés sur le MCP (Model Context Protocol). Nous nous concentrerons sur l'architecture permettant de transformer des outils sous forme de simples scripts en un système d'automatisation de sécurité intégré.
+
+## Techniques de collecte de données Web statiques et dynamiques
+
+La collecte de données Web se divise en deux approches selon la méthode de rendu du site cible.
+
+### 1. Parsing de pages statiques (Static Parsing)
+
+Pour les pages statiques où les données sont incluses directement dans le code source HTML, nous envoyons une requête HTTP via la bibliothèque `requests` et utilisons `BeautifulSoup` pour parser la structure DOM (Document Object Model). Cette méthode présente l'avantage d'être rapide et peu gourmande en ressources.
 
 ```python
 import requests
 from bs4 import BeautifulSoup
 
-response = requests.get('https://example.com')
-soup = BeautifulSoup(response.text, 'html.parser')
-print(soup.title.text)
+# Configuration de l'URL cible
+url = 'https://example.com'
+
+# Exécution de la requête HTTP GET
+response = requests.get(url)
+
+# Vérification du code de réponse (200 OK)
+if response.status_code == 200:
+    # Parsing du HTML
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Extraction du titre de la page
+    print(f"Page Title: {soup.title.text}")
+else:
+    print(f"Error: {response.status_code}")
+
+# [Input Example] URL: https://example.com
+# [Output Example] Page Title: Example Domain
 ```
 
-Cependant, à mesure que le web devient plus complexe, j'ai ressenti les limites de la simple récupération de HTML. De nombreux sites modernes chargent leurs données via JavaScript, ce qui fait que les requêtes HTTP classiques ne renvoient souvent qu'une page vide. C'est pourquoi j'ai commencé à étudier Playwright. Playwright est extrêmement puissant pour gérer les pages dynamiques car il permet de contrôler un véritable navigateur. En suivant les exemples de la documentation et en lançant moi-même un navigateur, j'ai trouvé fascinant de pouvoir automatiser diverses actions au sein du navigateur, bien au-delà du simple crawling.
+### 2. Contrôle de pages dynamiques (Dynamic Control)
+
+Pour les sites structurés en SPA (Single Page Application) où les données sont chargées ultérieurement via JavaScript, une simple requête HTTP ne suffit pas. Pour résoudre ce problème, nous introduisons l'automatisation de navigateur avec `Playwright`. Playwright permet de contrôler de véritables moteurs de navigateur (Chromium, Firefox, WebKit) afin d'accéder au DOM final une fois l'exécution du JavaScript terminée.
 
 ```python
 from playwright.sync_api import sync_playwright
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=False)
-    page = browser.new_page()
-    page.goto("https://example.com")
-    print(page.title())
-    browser.close()
+def run_browser_automation(url):
+    with sync_playwright() as p:
+        # Lancement de l'instance du navigateur (headless=False pour visualiser le navigateur)
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        
+        # Navigation vers la page et attente du réseau
+        page.goto(url)
+        
+        # Affichage du titre de la page (résultat après exécution du JS)
+        print(f"Dynamic Page Title: {page.title()}")
+        
+        browser.close()
+
+# Exemple d'exécution
+run_browser_automation("https://example.com")
+
+# [Input Example] URL: https://example.com
+# [Output Example] Dynamic Page Title: Example Domain
 ```
 
-En utilisant Playwright, j'ai naturellement porté mon attention sur l'automatisation des tests de sécurité. Puisque je peux manipuler directement les pages web via le navigateur, il est devenu possible de concevoir des scénarios de test pour vérifier la présence de vulnérabilités, par exemple en saisissant des valeurs dans des champs de formulaire ou en cliquant sur des boutons.
+## Anonymat réseau et gestion du blocage d'IP
 
-En particulier, lors du crawling, on se heurte souvent au problème du blocage d'IP. Pour résoudre cela, j'ai implémenté un crawling anonyme en passant par le réseau Tor. L'utilisation de Tor permet de faire circuler l'IP en continu, ce qui permet d'éviter les blocages et de collecter des données beaucoup plus librement. Pour extraire de gros volumes de données tout en maintenant l'anonymat, c'est sans doute la meilleure méthode.
+Pour résoudre les problèmes de blocage d'IP (IP Blocking) survenant lors de la collecte massive de données, nous adoptons une méthode passant par le réseau Tor (The Onion Router). L'utilisation du réseau Tor permet de faire une rotation d'IP (IP Rotation) à chaque requête, ce qui permet de répartir la charge de trafic concentrée sur une seule IP et de garantir l'anonymat. Cela permet de contourner les politiques de Rate Limiting (limitation de débit) des serveurs Web pour une collecte de données stable.
 
-Pour aller encore plus loin, je suis passé de la simple collecte de données au scan proprement dit des vulnérabilités de sécurité. Pour cela, j'ai utilisé VulnHunter, un scanner de vulnérabilités conçu sur la base du MCP (Model Context Protocol). C'est un outil impressionnant qui permet de gérer plus de 70 outils de sécurité en un seul endroit. L'avantage majeur est de pouvoir lancer des scans dans un environnement unifié, sans avoir à installer chaque outil individuellement ou à taper chaque commande.
+## Scan de vulnérabilités basé sur MCP et analyse par IA
 
-Mais je ne me suis pas arrêté à l'affichage des résultats de scan ; j'ai construit une structure qui combine l'IA pour automatiser l'analyse. J'envoie les nombreux logs de sécurité détectés par le scanner à un modèle d'IA, et je lui demande de résumer les risques réels et les mesures à prendre. Auparavant, un expert en sécurité aurait dû passer des heures à examiner ces logs, mais l'IA effectue désormais une première analyse instantanée, ce qui transforme complètement le flux de travail.
+Pour l'étape de détection des vulnérabilités de sécurité à partir des données collectées, nous utilisons `VulnHunter`. VulnHunter est conçu sur la base du MCP (Model Context Protocol), ce qui permet de standardiser l'interface entre les différents outils de sécurité.
 
-Bien sûr, le crawling et l'automatisation ne sont pas toujours de tout repos. Envoyer des requêtes trop rapidement peut surcharger le serveur ou entraîner un blocage. J'ai donc pris l'habitude de toujours vérifier le fichier `robots.txt` en premier. Il est fondamental de respecter le périmètre autorisé par l'administrateur du site. De plus, il est essentiel de prévoir un délai approprié entre les requêtes en tenant compte du `rate limiting`. Enfin, on ne peut pas oublier les considérations juridiques comme les droits d'auteur ou les conditions d'utilisation des données collectées. J'ai appris à mes dépens que la perfection technique ne garantit pas un usage libre.
+### 1. Architecture de scan intégrée
+VulnHunter gère plus de 70 outils de sécurité (Security Tools) via un protocole unique. Ainsi, l'utilisateur peut effectuer des scans de manière cohérente dans un environnement unifié, sans avoir à mémoriser les commandes de chaque outil individuel.
 
-Il serait dommage de ne voir ces outils d'automatisation que sous forme de texte blanc sur fond noir dans mon terminal. J'ai donc utilisé le framework Flet pour créer une interface graphique (GUI). Flet est très pratique car il permet de créer des UI élégantes, proches de Flutter, en utilisant uniquement Python. En ajoutant des fonctionnalités comme un bouton pour démarrer le crawling, une barre de progression pour suivre l'avancement et l'affichage immédiat du rapport de résultats, j'ai vraiment eu l'impression de posséder un véritable "outil".
+### 2. Automatisation de l'analyse de logs par IA
+Pour traiter efficacement la vaste quantité de logs de sécurité (Security Logs) générés lors du processus de scan, nous combinons l'utilisation de LLM (Large Language Model). Lorsque les données de vulnérabilités détectées par le scanner sont transmises au modèle d'IA, celle-ci effectue les tâches suivantes :
+- Classification de la sévérité (Severity) des vulnérabilités
+- Analyse contextuelle des données de logs
+- Génération de résumés des mesures correctives (Remediation Steps)
 
-En fin de compte, ce qui n'était qu'un simple script est devenu un système complet intégrant le contrôle du navigateur, l'utilisation de réseaux anonymes, le scan de sécurité, l'analyse par IA et une interface GUI. Au départ, je voulais juste extraire quelques données, mais plus je creuse, plus je réalise que le charme de l'automatisation est infini. J'ai hâte de voir quels autres outils je pourrai combiner pour créer des systèmes encore plus efficaces.
+Cette structure réduit considérablement le temps consacré par les experts en sécurité à l'analyse primaire des logs et contribue à maintenir la cohérence de l'analyse.
+
+## Stabilité opérationnelle et implémentation de l'interface GUI
+
+### 1. Garantie de la stabilité opérationnelle
+Pour assurer le fonctionnement stable du système d'automatisation, nous respectons les trois éléments suivants :
+- **Respect de Robots.txt** : Vérifier prioritairement la plage d'autorisation de crawling définie par l'administrateur du site.
+- **Application du Rate Limiting** : Configurer un délai (Delay) approprié entre les requêtes pour éviter de surcharger le serveur.
+- **Examen des réglementations légales** : Prendre en compte les droits d'auteur et les conditions d'utilisation (Terms of Service) dès l'étape de l'implémentation technique.
+
+### 2. Implémentation de l'interface GUI (Graphical User Interface)
+Pour aller au-delà de l'interface en ligne de commande et améliorer le confort de l'utilisateur, nous utilisons le framework `Flet`. Flet permet de construire des interfaces de niveau application de bureau en utilisant le moteur Flutter dans un environnement Python. Cela permet de visualiser l'état d'avancement du crawling via une barre de progression (Progress Bar) et de consulter immédiatement le rapport de sécurité final dans un environnement de contrôle intégré via la GUI.
+
+## Conclusion
+
+Ce système a évolué d'un simple script de collecte de données vers un pipeline d'automatisation intégré englobant le contrôle de navigateur, l'utilisation de réseaux anonymes, le scan de sécurité basé sur MCP, l'analyse par IA et le contrôle via GUI. Cette architecture modulaire offre l'avantage structurel de pouvoir s'étendre de manière flexible, même si de nouveaux outils de sécurité ou modèles d'analyse sont ajoutés à l'avenir.

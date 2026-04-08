@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>JongSim's Blog</title><link>https://zc142365.github.io/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>ko-KR</language><copyright>별도의 명시가 없는 한, 이 블로그의 모든 글은 BY-NC-SA 라이선스에 따라 배포됩니다. 출처를 표기해주세요!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:07:12 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>내 HuggingFace 모델과 데이터셋 총정리</title><link>https://zc142365.github.io/post/2026-04-08-huggingface-models-datasets/</link><pubDate>Wed, 08 Apr 2026 15:07:12 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-huggingface-models-datasets/</guid><description>
+<![CDATA[<h1>내 HuggingFace 모델과 데이터셋 총정리</h1><p>작성자: JongSim()</p>
+        
+          <h1 id="llm-양자화부터-데이터-증류까지-huggingface-모델-및-데이터셋-아카이브">
+<a class="header-anchor" href="#llm-%ec%96%91%ec%9e%90%ed%99%94%eb%b6%80%ed%84%b0-%eb%8d%b0%ec%9d%b4%ed%84%b0-%ec%a6%9d%eb%a5%98%ea%b9%8c%ec%a7%80-huggingface-%eb%aa%a8%eb%8d%b8-%eb%b0%8f-%eb%8d%b0%ec%9d%b4%ed%84%b0%ec%85%8b-%ec%95%84%ec%b9%b4%ec%9d%b4%eb%b8%8c"></a>
+LLM 양자화부터 데이터 증류까지: HuggingFace 모델 및 데이터셋 아카이브
+</h1><p>본 기술 블로그에서는 HuggingFace(<a href="https://huggingface.co/Jongsim">https://huggingface.co/Jongsim</a>) 계정에 업로드된 다양한 대규모 언어 모델(Large Language Model, LLM)과 데이터셋의 구축 목적, 양자화(Quantization) 전략, 그리고 데이터 증류(Distillation) 프로세스를 기술적으로 정리한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>내 GitHub 프로젝트 총정리: 오픈소스 포트폴리오</title><link>https://zc142365.github.io/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>내 GitHub 프로젝트 총정리: 오픈소스 포트폴리오</h1><p>작성자: JongSim()</p>
+        
+          <h1 id="github-프로젝트-아카이브-기술적-도전과-문제-해결의-기록">
+<a class="header-anchor" href="#github-%ed%94%84%eb%a1%9c%ec%a0%9d%ed%8a%b8-%ec%95%84%ec%b9%b4%ec%9d%b4%eb%b8%8c-%ea%b8%b0%ec%88%a0%ec%a0%81-%eb%8f%84%ec%a0%84%ea%b3%bc-%eb%ac%b8%ec%a0%9c-%ed%95%b4%ea%b2%b0%ec%9d%98-%ea%b8%b0%eb%a1%9d"></a>
+GitHub 프로젝트 아카이브: 기술적 도전과 문제 해결의 기록
+</h1><p>GitHub 저장소는 단순한 코드의 저장소를 넘어, 특정 기술적 문제를 정의하고 이를 해결하기 위해 수행한 엔지니어링 과정의 기록물이다. 본 포스팅에서는 LLM(Large Language Model) 최적화, 인프라 자동화, 그리고 시스템 유틸리티 개발을 중심으로 진행한 주요 프로젝트들의 기술적 아키텍처와 구현 상세를 정리한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Portfolio</category></item><item><title>HuggingFace에 LLM 모델 양자화하고 데이터셋 공유하기</title><link>https://zc142365.github.io/post/2026-04-08-huggingface-model-quantization/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-huggingface-model-quantization/</guid><description>
+<![CDATA[<h1>HuggingFace에 LLM 모델 양자화하고 데이터셋 공유하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>대규모 언어 모델(Large Language Model, LLM)의 파라미터 수가 증가함에 따라 로컬 환경에서의 추론을 위한 비디오 메모리(Video RAM, VRAM) 점유율 문제가 심화되고 있습니다. 이를 해결하기 위해 모델의 가중치를 낮은 비트(Bit)로 압축하는 양자화(Quantization) 기술이 필수적으로 요구됩니다. 본 글에서는 HuggingFace에 배포된 13종의 양자화 모델과 8종의 학습 데이터셋의 구축 과정 및 각 양자화 포맷의 기술적 특성을 설명합니다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>AI/ML</category></item><item><title>GitHub Pages에서 브라우저 언어 기반 자동 라우팅 구현하기</title><link>https://zc142365.github.io/post/2026-04-08-geo-routing-multilingual/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-geo-routing-multilingual/</guid><description>
+<![CDATA[<h1>GitHub Pages에서 브라우저 언어 기반 자동 라우팅 구현하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>다국어 사이트(Multilingual Site) 운영 시 사용자 경험(User Experience, UX)을 최적화하기 위해서는 접속자의 언어 설정에 부합하는 경로로 자동 리디렉션(Redirection)하는 기능이 필수적이다. 본 글에서는 서버 측 로직을 수정할 수 없는 GitHub Pages와 같은 정적 호스팅(Static Hosting) 환경에서, JavaScript와 브라우저 API를 활용하여 클라이언트 사이드(Client-side) 기반의 자동 라우팅을 구현하는 기술적 방법을 기술한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item><item><title>GitHub Issues 기반 블로그 댓글 시스템 utterances 적용기</title><link>https://zc142365.github.io/post/2026-04-08-utterances-comments/</link><pubDate>Wed, 08 Apr 2026 14:49:27 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-utterances-comments/</guid><description>
+<![CDATA[<h1>GitHub Issues 기반 블로그 댓글 시스템 utterances 적용기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>정적 사이트 생성기(Static Site Generator, SSG)를 활용한 블로그 운영 시, 독자와의 상호작용을 위한 댓글 시스템(Comment System) 도입은 중요한 과제이다. 데이터베이스(Database)를 직접 구축하거나 외부 서비스를 연동할 때, 사이트의 성능(Performance) 저하를 최소화하면서도 효율적인 데이터 관리가 가능한 솔루션을 선택해야 한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category></item><item><title>React Native와 Expo로 모바일 앱 개발하기</title><link>https://zc142365.github.io/post/2026-04-08-react-native-mobile-dev/</link><pubDate>Wed, 08 Apr 2026 14:41:57 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-react-native-mobile-dev/</guid><description>
+<![CDATA[<h1>React Native와 Expo로 모바일 앱 개발하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>웹 환경에서 구현된 AI VTuber 프로젝트를 모바일 애플리케이션으로 전환하는 과정에서 발생하는 기술적 차이점과 이를 해결하기 위한 React Native 및 Expo 기반의 개발 전략을 기술한다. 웹 환경과 달리 모바일 환경은 네트워크 레이턴시(Latency), 백그라운드 실행 제약(Background Execution Constraints), 그리고 운영체제(OS)의 전력 관리 정책에 따른 리소스 제한이 존재한다. 본 글에서는 이러한 제약 사항을 극복하기 위해 선택한 기술 스택과 구현 방식을 상세히 다룬다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Mobile</category></item><item><title>웹 크롤링부터 보안 자동화까지</title><link>https://zc142365.github.io/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>웹 크롤링부터 보안 자동화까지</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>본 글에서는 단순한 웹 데이터 수집(Web Scraping)에서 시작하여, 브라우저 자동화(Browser Automation), 익명 네트워크를 활용한 IP 차단 회피, 그리고 MCP(Model Context Protocol) 기반의 보안 취약점 스캐닝 및 AI 분석으로 이어지는 자동화 파이프라인의 구축 과정을 기술한다. 단순 스크립트 형태의 도구가 통합적인 보안 자동화 시스템으로 확장되는 아키텍처를 중심으로 설명한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Security</category></item><item><title>Electron으로 크로스플랫폼 데스크톱 앱 만들기</title><link>https://zc142365.github.io/post/2026-04-08-electron-desktop-apps/</link><pubDate>Wed, 08 Apr 2026 14:40:36 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-electron-desktop-apps/</guid><description>
+<![CDATA[<h1>Electron으로 크로스플랫폼 데스크톱 앱 만들기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>웹 기술을 활용한 데스크톱 애플리케이션(Desktop Application) 개발이 보편화됨에 따라, Electron, Vite, React, TypeScript를 조합한 개발 스택의 효율성이 강조되고 있습니다. 과거 Electron 환경 구축 시 Webpack 설정 및 프로세스 분리 과정에서 발생하는 복잡도는 개발 생산성을 저해하는 요소였습니다. 그러나 <code>electron-vite</code>를 도입함으로써 Vite의 HMR(Hot Module Replacement) 기능을 Electron 환경에서도 동일하게 활용할 수 있게 되었으며, 이를 통해 개발 환경 구축 시간을 단축하고 코드 작성에 집중할 수 있는 구조를 확보할 수 있습니다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Desktop</category></item><item><title>VRM과 VTuber 기술 스택: 웹에서 3D 아바타 구현하기</title><link>https://zc142365.github.io/post/2026-04-08-vrm-vtuber-tech-stack/</link><pubDate>Wed, 08 Apr 2026 14:39:58 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-vrm-vtuber-tech-stack/</guid><description>
+<![CDATA[<h1>VRM과 VTuber 기술 스택: 웹에서 3D 아바타 구현하기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>최근 버튜버(VTuber) 기술은 단순한 방송용 소프트웨어 활용을 넘어, 웹 기술 기반의 실시간 렌더링과 인공지능(AI)을 결합한 상호작용 시스템으로 확장되고 있다. 본 글에서는 VRM 포맷을 기반으로 웹 브라우저 환경에서 3D 아바타를 구현하고, 대규모 언어 모델(LLM) 및 음성 합성 기술(TTS)을 통합하여 지능형 가상 캐릭터를 구축하는 기술 스택을 분석한다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>Web</category><category>3D</category></item><item><title>Unity와 AI를 결합한 3D 액션 RPG 개발기</title><link>https://zc142365.github.io/post/2026-04-08-unity-ai-game-dev/</link><pubDate>Wed, 08 Apr 2026 14:39:08 +0900</pubDate><guid>https://zc142365.github.io/post/2026-04-08-unity-ai-game-dev/</guid><description>
+<![CDATA[<h1>Unity와 AI를 결합한 3D 액션 RPG 개발기</h1><p>작성자: JongSim()</p>
+        
+          <h2 id="개요">
+<a class="header-anchor" href="#%ea%b0%9c%ec%9a%94"></a>
+개요
+</h2><p>본 프로젝트 &lsquo;ElementalHunters&rsquo;는 Unity 2022.3 LTS 버전을 기반으로 개발된 3D 액션 RPG(Role-Playing Game)입니다. 원소 간 상호작용을 핵심 메커니즘으로 하며, 절차적 생성(Procedural Generation) 기술과 AI 기반의 워크플로우(Workflow)를 결합하여 개발 효율성을 극대화하는 것을 목표로 합니다. 특히 Model Context Protocol(MCP)을 활용하여 Unity 에디터 조작을 자동화하는 새로운 개발 프로세스를 실험하였습니다.</p>
+        
+        <hr><p>2026-04-08에 <a href='https://zc142365.github.io/'>JongSim's Blog</a>에 게시됨, 마지막 수정 2026-04-08</p>]]></description><category>GameDev</category></item></channel></rss>

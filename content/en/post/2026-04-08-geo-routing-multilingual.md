@@ -12,55 +12,55 @@ categories:
   - Web
 ---
 
-## Implementing Automatic Redirection Based on Browser Language for Multilingual GitHub Pages Sites
+## Overview
 
-When running a multilingual blog, there is one question that always comes up: "How can I show the user the most convenient language immediately when they access the site?"
+When operating a multilingual site, an automatic redirection feature that directs users to a path matching their language settings is essential for optimizing User Experience (UX). In this post, we describe a technical method for implementing client-side automatic routing using JavaScript and browser APIs in static hosting environments like GitHub Pages, where server-side logic cannot be modified.
 
-My site is a static site built with Hugo and hosted on GitHub Pages. If a Japanese-speaking user accesses my site's root URL (`example.com/`) and is suddenly greeted by a Korean page, it can lead to a poor User Experience (UX), no matter how good the content is. Since I can't expect every user to hunt through a language selection menu, I decided to implement a feature that reads the browser settings and automatically redirects them to the appropriate language path (such as `/ja/`).
+## Constraints of Static Hosting Environments
 
-### An Environment Where Server-Side Redirection is Impossible
+In typical web server environments (Nginx, Node.js, etc.), you can perform immediate redirection on the server side by analyzing the `Accept-Language` value in the HTTP Request Header. However, GitHub Pages is a hosting service that uses Static Site Generation (SSG), meaning it is not an environment where you can control server-side behavior.
 
-Normally, the standard way to handle this is to read the `Accept-Language` header in a server environment like Nginx or Node.js. However, GitHub Pages is, quite literally, a "static" hosting service. This means I don't have the freedom to manipulate server logic.
+Therefore, instead of server-side redirection, you must adopt a client-side routing approach where a script loaded in the browser detects the client environment and changes the path.
 
-Ultimately, I had only one option: **handling it on the client side (browser) using JavaScript.** It’s essentially making the browser do the work that the server would typically handle.
+## Core Implementation Mechanism
 
-### Core Strategy: `navigator.language` and `sessionStorage`
+To resolve potential issues such as infinite redirection and ignoring user intent during automatic routing implementation, we use the following three strategies.
 
-As seen in the MDN documentation, we can easily find out which language the browser uses via the `navigator.language` API. We can simply read this value and compare it against my list of supported languages.
+### 1. Browser Language Detection
+We identify the user's browser language setting using the `navigator.language` API. Since this value includes ISO 639-1 standard language codes, we parse it and compare it against a list of supported languages.
 
-However, there is one crucial thing to watch out for. If you simply detect the language and redirect, you might run into "infinite redirection" or "forced redirection" issues when a user manually changes their language. For example, if a Korean user wants to read English content and moves to the English page, but the page redirects them back to Korean every time it loads, it becomes quite frustrating.
+### 2. Session State Management
+To prevent automatic redirection from occurring again when a user manually changes the language, we utilize `sessionStorage`. Once a redirection is successfully performed, a specific flag is recorded in the session storage, ensuring the script does not re-execute as long as that session persists.
 
-To solve this, I decided to use `sessionStorage`. I leave a "mark" saying, "An language-based redirection has already been performed during this session." This ensures that the automatic redirection only triggers once per session, until the user closes their browser tab.
+### 3. Optimization of Execution Scope
+Running the script on every page causes unnecessary computation. Therefore, we use the `.IsHome` variable from the Hugo template engine to restrict the script's execution to only when accessing the root path (`/`).
 
-### Implementation Process
+## Detailed Implementation
 
-I support a total of 8 languages: `ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, and `ar`. I created a mapping table for these languages and wrote the logic so that it only triggers when the browser language code matches one of them.
-
-Also, this script doesn't need to run across the entire site. It should only execute when the user accesses the root page (homepage). Since I am using Hugo templates, I can handle this very cleanly using Hugo's built-in `.IsHome` variable. This also provides a performance benefit, as the unnecessary script won't run when the user is on other language pages (e.g., `/en/about/`).
-
-The actual code I applied is as follows:
+The list of supported languages includes a total of 8: `ko`, `en`, `ja`, `zh-cn`, `fr`, `es`, `ru`, and `ar`. Below is the JavaScript code to implement this.
 
 ```html
 {{ if .IsHome }}
 <script>
   (function() {
-    // 1. Check sessionStorage to see if redirection has already occurred
+    // 1. 세션 스토리지 내 리디렉션 수행 여부 확인
     const redirected = sessionStorage.getItem('languageRedirected');
     if (redirected) return;
 
-    // 2. Map of supported languages
+    // 2. 지원 가능한 언어 코드 목록 (ISO 639-1 기반)
     const supportedLanguages = ['ko', 'en', 'ja', 'zh-cn', 'fr', 'es', 'ru', 'ar'];
     
-    // 3. Detect browser language (MDN: navigator.language)
+    // 3. navigator.language를 통한 브라우저 언어 정보 추출
+    // 예: 'ko-KR' 또는 'en-US' -> 'ko' 또는 'en' 추출
     const userLang = navigator.language || navigator.userLanguage;
-    const shortLang = userLang.split('-')[0]; // 'ko-KR' -> 'ko'
+    const shortLang = userLang.split('-')[0];
 
-    // 4. Check if it's a supported language and redirect
+    // 4. 지원 언어 포함 여부 검증 및 리디렉션 수행
     if (supportedLanguages.includes(shortLang)) {
-      // Move to the language path (e.g., /ja/)
+      // 해당 언어 경로로 이동 (예: /ja/)
       window.location.pathname = '/' + shortLang + '/';
       
-      // 5. Record that redirection has occurred for this session
+      // 5. 현재 세션 동안 리디렉션 재실행 방지를 위한 플래그 저장
       sessionStorage.setItem('languageRedirected', 'true');
     }
   })();
@@ -68,10 +68,19 @@ The actual code I applied is as follows:
 {{ end }}
 ```
 
-### Reflections After Implementation
+**I/O Example:**
 
-After applying it and testing, the results were quite satisfying. When I accessed the site with my browser language set to English, I could see it immediately redirecting to `/en/`. Most importantly, thanks to `sessionStorage`, I loved that it didn't repeatedly redirect even if I navigated back to the home page from an English page.
+| Category | Data Value | Notes |
+| :--- | :--- | :--- |
+| **Input (navigator.language)** | `"ja-JP"` | Browser language setting |
+| **Input (sessionStorage)** | `null` | No redirection history |
+| **Action** | `window.location.pathname = '/ja/'` | Path change executed |
+| **Output (sessionStorage)** | `"languageRedirected": "true"` | Status recorded |
 
-Of course, it isn't perfect. It might still be inconvenient for users who use a VPN or whose actual language preference differs from their browser settings. Therefore, I believe that when implementing this feature, you must clearly place a **"Language Switcher"** in the sidebar or header. Automatic redirection should be a "helper," not a "requirement."
+## Performance and Considerations
 
-Despite the constraints of a static site, it was a rewarding experience that allowed me to think deeply about how to utilize Browser APIs and `sessionStorage`. I hope this post is helpful to other developers looking to run multilingual sites on GitHub Pages.
+### Performance Aspect
+Since the script runs only once on the root page, its impact on Page Load Performance is minimal. In particular, we used Hugo's conditional templates to prevent the creation of unnecessary DOM (Document Object Model) elements.
+
+### UX Aspect
+Automatic redirection is a supplementary tool for user convenience. To account for cases such as VPN usage or discrepancies between browser settings and actual preferred language, an explicit Language Switcher must be placed in the site's Header or Sidebar. The key is to design it so that automatic redirection does not infringe upon the user's choice.

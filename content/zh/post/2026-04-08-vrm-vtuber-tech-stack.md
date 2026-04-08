@@ -1,5 +1,5 @@
 ---
-title: "VRM 与 VTuber 技术栈：在 Web 端实现 3D Avatars"
+title: "VRM 与 VTuber 技术栈：在 Web 端实现 3D 化身"
 date: 2026-04-08T14:39:58+09:00
 draft: false
 tags:
@@ -13,13 +13,20 @@ categories:
   - 3D
 ---
 
-# 构建基于 Web 的 VRM Avatar 与 VTuber 技术栈
+## 概述
 
-最近 VTuber 技术非常火热。我不满足于仅仅使用现成的直播软件，而是想尝试仅利用 Web 技术，构建一个能够渲染 Avatar 并结合 AI 进行交互的系统。于是，我开始逐步搭建一套技术栈，旨在 Web 端运行 VRM 模型，并结合 AI 让角色动起来，仿佛拥有生命一般。
+近期的 VTuber 技术已不再局限于简单的直播软件应用，而是正在向结合 Web 技术实时渲染与人工智能 (AI) 的交互系统扩展。本文将分析基于 VRM 格式在 Web 浏览器环境中实现 3D 化身，并集成大语言模型 (LLM) 及语音合成技术 (TTS) 以构建智能化虚拟角色的技术栈。
 
-首先需要理解的是 VRM 格式。VRM 是由 Pixiv 开发的 3D Avatar 标准格式，我认为这是一个神来之笔。以前使用 3D 模型时，往往会受限于特定的软件，而有了 VRM，便有了可以在 Web 或各种平台上通用的标准。得益于此，我可以自由地将同一个模型应用于 Web Viewer 到桌面端 App 的各种场景。
+## 理解 VRM 标准格式
 
-在 Web 端实现 3D 时，我首先接触到的是 Three.js。作为 Web 3D 的标杆，它的资料非常丰富，生态系统也非常稳固。然而，仅仅加载 VRM 模型是不够的，使用 `@pixiv/three-vrm` 库是必不可少的，只有通过它才能 제대로 处理 VRM 特有的表情控制和 Bone 结构。我按照官方文档推荐的方式，通过在 `GLTFLoader` 中注册 `VRMLoaderPlugin` 来完成模型的加载过程。
+实现 3D 化身的核心在于 VRM (Virtual Reality Model) 格式的应用。VRM 是由 Pixiv 制定的 3D 化身标准格式，提供了不依赖于特定软件的互操作性 (Interoperability)。它解决了以往 3D 模型数据因平台不同而碎片化的问题，支持在 Web 浏览器、桌面应用程序、元宇宙平台等多种环境下一致地使用相同的模型数据。
+
+## 基于 Web 的 3D 渲染架构
+
+### Three.js 与 @pixiv/three-vrm
+为了在 Web 环境中实现 3D 图形，通常使用基于 WebGL (Web Graphics Library) 的 Three.js 库。然而，仅靠通用的 GLTF (GL Transmission Format) 加载器很难控制 VRM 模型的特殊数据结构。为了控制 VRM 模型的骨骼 (Bone) 结构、访问表情 (Expression) 数据以及进行网格 (Mesh) 变形，`@pixiv/three-vrm` 库是必不可少的。
+
+在加载模型时，必须通过向 `GLTFLoader` 注册 `VRMLoaderPlugin` 来配置能够解析 VRM 数据的解析器。
 
 ```javascript
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -27,7 +34,7 @@ import { VRMLoaderPlugin } from '@pixiv/three-vrm/lib/loaders/GLTFLoaderVRMPlugi
 
 const loader = new GLTFLoader();
 
-// 注册 VRMLoaderPlugin 以便解析 VRM 数据
+// 通过注册 VRMLoaderPlugin 来定义 VRM 数据解析流程
 loader.register((parser) => {
   return new VRMLoaderPlugin(parser);
 });
@@ -35,24 +42,55 @@ loader.register((parser) => {
 loader.load(
   'path/to/model.vrm',
   (gltf) => {
+    // 通过 gltf.userData 访问加载后的 VRM 对象
     const vrm = gltf.userData.vrm;
-    // 模型加载完成后添加到场景中
+    
+    // 将模型添加到场景 (Scene) 中
     scene.add(vrm.scene);
+    
+    /**
+     * 输入输出示例
+     * Input: 'path/to/model.vrm' (VRM 文件路径)
+     * Output: vrm object (可控制 Expression, Bone, BlendShape 的对象)
+     */
     console.log('VRM model loaded:', vrm);
   },
-  (progress) => console.log('Loading progress:', progress),
-  (error) => console.error('An error happened:', error)
+  (progress) => {
+    console.log(`Loading progress: ${progress.loaded / progress.total * 100}%`);
+  },
+  (error) => {
+    console.error('An error occurred during loading:', error);
+  }
 );
 ```
 
-成功用 Three.js 展示模型后，我也想尝试用 Babylon.js 实现 Viewer。由于不同引擎的渲染方式和物理运算处理方式不同，对比过程非常有意思。相比 Three.js，Babylon.js 给人的感觉更接近游戏引擎，在构建复杂场景时优势非常明显。
+### 使用 Babylon.js 进行引擎对比
+除了 Three.js，也可以使用 Babylon.js 进行实现。与 Three.js 相比，Babylon.js 的游戏引擎 (Game Engine) 属性更强，提供了针对物理计算 (Physics Engine) 及复杂场景构建优化的功能。需要根据各引擎在渲染流水线 (Rendering Pipeline) 和资源管理方式上的差异，结合项目需求选择合适的引擎。
 
-如果模型只是呆呆地站着，会显得缺乏生动感。因此，我在动画实现上下了不少功夫。我不仅是简单地播放动作，还利用了 VRMA (VRM Animation) 格式。VRMA 是一种专门存储动画数据的格式，其最大的优点是可以将动画与模型文件分离管理。为了让角色能够根据情况自然地切换打招呼、微笑或跳舞等动作，我准备了大约 11 个预设动画进行实现，这一过程也是整个项目中工作量最大的部分。
+## 动画与交互实现
 
-项目的点睛之笔是结合了 Open-LLM-VTuber。我的目标是超越“仅供观看”的 Avatar，创造一个能与用户对话的“虚拟角色”。通过 LLM (大语言模型) 构建角色的“大脑”，并通过 TTS (Text-to-Speech) 赋予其“声音”。此外，我还将 VRM 的口型 (Lip-sync) 数据进行联动，使 Avatar 的嘴部动作能与 AI 说话的时机实时同步。这种大脑、声音、身体合而为一的体验真的非常令人兴奋。
+### 利用 VRMA 进行动画管理
+角色的动作实现采用了 VRMA (VRM Animation) 格式。VRMA 是一种将动画数据与模型文件分离存储的标准，提供了无需更改模型即可更换动画数据的灵活性。在本系统中，我们构建了包括问候、微笑、跳舞在内的 11 种预设动画，实现了根据不同情况进行的自然动作切换 (Transition)。
 
-虽然一切都是用 Web 技术实现的，但在考虑易用性时，我最终得出结论：比起浏览器标签页，独立的程序会更好。因此，我使用 Electron 将其打包成了桌面端 App。这样既保留了原有的 Web 技术栈，又能让用户像使用普通的直播软件一样进行安装和运行。
+### AI 集成：Open-LLM-VTuber 架构
+为了实现超越单纯渲染的智能化角色，我们结合了以下技术栈：
 
-最后，考虑到很多人在 Live2D 和 VRM 之间犹豫不决，我也做了一些对比。Live2D 的优势在于其独特的 2D 美学感官和精细的表情变化，如果你偏好动画风格，它是最佳选择。而 VRM 作为 3D 模型，具有镜头运动自由、空间感强等压倒性优势。考虑到 Web 环境下的资源优化和扩展性，我感到 VRM 具有更多的优势。
+1.  **大脑 (Brain)：** 通过 LLM (Large Language Model) 解析用户问题，并根据角色的设定 (Persona) 生成回答。
+2.  **声音 (Voice)：** 通过 TTS (Text-to-Speech) 引擎将生成的文本转换为语音数据。
+3.  **身体 (Body)：** 将 TTS 的音频输出数据与 VRM 的口型 (Lip-sync) 数据进行实时同步，实现化身口型随语音输出时机变化的动态效果。
 
-总而言之，这次经历让我确认了仅凭 Web 技术也能构建出足够强大且具有沉浸感的 VTuber 系统。未来，我希望进一步完善这套技术栈，创造出更智能的 Avatar。
+## 部署与优化
+
+虽然是基于 Web 技术构建的系统，但为了用户体验和独立的运行环境，我们使用 Electron 将其打包为桌面应用程序。通过这种方式，可以克服浏览器的限制，提供类似于常规直播软件的用户体验 (UX)。
+
+### 技术对比：Live2D vs VRM
+| 对比项目 | Live2D | VRM (3D) |
+| :--- | :--- | :--- |
+| **维度** | 2D (强调平面美感) | 3D (强调空间感) |
+| **镜头控制** | 有限 (无法进行 Z 轴移动) | 自由 (支持多角度渲染) |
+| **扩展性** | 需要精细的 2D 绘图 | 易于复用 3D 资产及应用物理效果 |
+| **Web 优化** | 有利于资源轻量化 | 需要基于 WebGL 的高性能渲染 |
+
+## 总结
+
+通过结合 Web 技术栈 (Three.js, VRM, LLM, Electron)，即使在浏览器环境中也能构建具有高度沉浸感的虚拟角色系统。VRM 格式通过 3D 模型的标准化提高了开发效率，而与 AI 技术的结合则使化身从单纯的视觉对象进化为主动的交互主体。

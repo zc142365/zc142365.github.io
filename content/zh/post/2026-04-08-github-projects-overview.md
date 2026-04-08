@@ -1,5 +1,5 @@
 ---
-title: "我的 GitHub 项目全总结：开源作品集"
+title: "我的 GitHub 项目总览：开源作品集"
 date: 2026-04-08T15:06:23+09:00
 draft: false
 tags:
@@ -12,74 +12,77 @@ categories:
   - Portfolio
 ---
 
-# 回顾我的 GitHub 记录：那些踩坑与挑战的痕迹
+# GitHub 项目存档：技术挑战与问题解决记录
 
-有时看着 GitHub 的贡献墙（绿墙），心中百感交集。对某些人来说，那可能只是一堆绿色的点，但对我而言，它更像是一本日记，记录了我曾为了钻研哪项技术而彻夜难眠，以及为了解决某个问题而经历了多少次挣扎。
+GitHub 仓库不仅仅是代码的存储库，更是定义特定技术问题并为解决该问题而进行的工程过程的记录。本文将整理以 LLM (Large Language Model) 优化、基础设施自动化以及系统工具开发为核心开展的主要项目的技术架构与实现细节。
 
-今天，我想梳理一下我 GitHub 上的项目，记录一下我为什么要做这些东西，以及在过程中学到了什么。
+## 1. AI 与 LLM：模型优化与库定制
 
----
+近期项目的核心在于集中于 LLM 的本地环境运行及推理效率最大化。这不仅限于简单的 API 调用，还包括直接控制模型权重并修改库内部逻辑的过程。
 
-## 1. AI 与 LLM：将模型转化为己有的旅程
+### Local-LLM-Finetune-Journey：模型量化与 Fine-tuning
+该项目旨在构建一个优化流水线，以便在有限的硬件资源内运行高性能的代码模型。
 
-最近，我 80% 的兴趣都集中在 AI，尤其是 LLM (Large Language Model) 上。我不再满足于仅仅调用 API，而是开始享受直接接触并优化模型的过程。
+*   **Base Model**: Qwen2.5 32B Coder
+*   **Optimization Process**:
+    1.  **Llamafied**：将模型架构转换为与 Llama 结构兼容的形式。
+    2.  **QDora (Orpo, Hermes)**：通过基于数据集的 Fine-tuning 提升特定领域的性能。
+    3.  **Quantization**：应用 GPTQ (Generalized Post-Training Quantization) 算法，以 INT4 精度进行量化。
+*   **结果**：在减小模型参数规模、降低 VRAM (Video RAM) 占用率的同时，找到了使推理性能 (Perplexity) 损失最小化的最佳平衡点。
 
-### Local-LLM-Finetune-Journey
-这个项目可以说是我的 AI 学习历程的精华。它不仅仅是“运行了一下模型”，而是始于一个问题：**“如何让我在本地环境下高效地运行属于自己的编程模型？”**
+### qwen-image-diffusers-patch：开源库 Patch
+该项目旨在解决使用 `diffusers` 库时发生的路径引用错误及加载逻辑瓶颈问题。
 
-我记录了基于 Qwen2.5 32B Coder 模型进行 Llamafied 处理，并应用 QDora (Orpo, Hermes) 进行微调的全过程。最后，我还进行了 GPTQ INT4 量化 (Quantization)。在这个过程中，我体验了在模型性能与存储容量之间寻找平衡的微妙感。虽然让模型变得更聪明很重要，但通过这个项目，我深刻体会到了“优化”的重要性——即如何让模型在我的硬件上流畅运行而不卡顿。
+*   **问题定义**：在特定环境下，`pipeline_loading_utils.py` 内的文件加载逻辑会引发异常或导致低效的 I/O。
+*   **解决方法**：通过直接分析库的源代码并应用修改逻辑的 Patch 来解决。
+*   **意义**：不将外部库视为黑盒，而是通过直接修改内部实现 (Implementation) 来解决运行时错误，采用了这种工程化方法。
 
-### qwen-image-diffusers-patch
-在学习 LLM 的过程中，难免会遇到库本身的局限性。在使用 `diffusers` 包时，我遇到了特定的路径问题或加载逻辑瓶颈，我无法坐等库的更新。于是，我选择了直接找到类似 `pipeline_loading_utils.py` 的文件并应用补丁（Patch）的方式。
+### yolo-ollama-flet-gui：AI 模型控制界面
+为了降低 CLI (Command Line Interface) 环境的高门槛，实现了基于 Python 的 GUI (Graphical User Interface)。
 
-这次经历让我意识到：“库并不是一个黑盒，而是我随时可以打开并修改的代码集合。”我之所以将这些补丁代码上传到 GitHub，是希望我的解决方案能帮助到那些正为同样问题而苦恼的人。
+*   **Stack**: Python, Flet (Flutter-based framework)
+*   **Core Logic**：在后端控制 YOLO (You Only Look Once) 目标检测模型和 Ollama LLM 引擎，并根据用户输入实现模型运行及结果输出的可视化。
+*   **目标**：重点在于通过抽象技术复杂度来改善用户体验 (UX)。
 
-### yolo-ollama-flet-gui
-AI 模型虽然强大，但对于普通用户或协作同事来说，在终端输入命令可能会有一定的门槛。因此，我利用 Python 的 `Flet` 库开发了一个可以控制 YOLO 和 Ollama 的 GUI。这不仅是实现功能，更是一次将“技术转化为用户体验 (UX)”的实践。
+## 2. Infrastructure & DevOps：IaC 与管理自动化
 
----
+基础设施管理的核心在于防止人为错误 (Human Error)，并通过代码管理所有配置以确保可复现性。
 
-## 2. 基础设施与 DevOps：管理的自动化与定制化
+### portainer-fork：通过 UI 定制优化工作流
+这是一个旨在扩展 Docker 及 Kubernetes 管理工具 Portainer 功能的 Fork 项目。
 
-在处理基础设施时，核心在于“如何既能不出错，又能方便地进行管理”。
+*   **技术栈**: TypeScript, Go
+*   **实现目的**：为了减少现有 UI 的开销，并实现针对特定运行环境优化的仪表板及工作流，直接修改了源代码。
+*   **学习效果**：通过分析开源项目的架构，获得了能够向大规模代码库进行贡献 (Contribution) 的能力。
 
-### portainer-fork: 为什么要特意进行 Fork？
-这个项目体现了我的基础设施管理哲学。Portainer 是一个管理 Docker 和 Kubernetes 的优秀 UI 工具，但在使用过程中，我发现某些特定环境下需要我自定义的方式。
+### IaC 与容器优化 (CF_Service_Infra & CM_ott_Dockerfile)
+旨在提高基础设施构建自动化程度和部署效率的项目。
 
-我产生了一种渴望：“如果现有的 UI 太重，或者能有一个功能让我一眼看到常用的特定工作流就好了。”于是，我没有止步于使用，而是决定利用 TypeScript 和 Go 对 UI 进行定制，为此我进行了 Fork。通过根据自己的需求修改开源项目的经历，极大地帮助了我深入理解现有的生态系统。
+*   **AWS CloudFormation**：通过声明式 (Declarative) 定义并构建私有云基础设施，从而保持基础设施的一致性。
+*   **Dockerfile Optimization**：在编写用于部署 Spring Boot 应用程序的 Dockerfile 时，应用了 Multi-stage Build 以轻量化最终镜像体积并增强安全性。
 
-### CF_Service_Infra & CM_ott_Dockerfile
-IaC (Infrastructure as Code) 的重要性也不容忽视。在通过 `AWS CloudFormation` 构建私有云基础设施的项目中，我意识到手动点击控制台是多么危险。
+### Easy-GPU-PV-KoreanGuide：系统设置自动化
+将 Windows Hyper-V 环境下设置 GPU Paravirtualization (GPU-PV) 的复杂过程进行了自动化。
 
-此外，通过亲自编写部署 Spring Boot 项目所需的 `Dockerfile`，我打下了容器镜像轻量化和部署自动化流水线的基础。我意识到，基础设施不是构建完就结束了，它更像是一个“生命体”，需要持续地管理和自动化。
+*   **实现方式**：通过编写 PowerShell 脚本，使复杂的注册表及设置过程可以通过单条命令完成。
+*   **价值**：提高了技术文档的可访问性，通过最小化设置过程中的手动操作缩短了环境构建时间。
 
-### Easy-GPU-PV-KoreanGuide
-这是一个比较特别的项目。在 Windows Hyper-V 环境下配置 GPU Paravirtualization (GPU-PV) 非常棘手。即便想找相关信息，也大多是英文文档，因此我为韩国用户整理了一份包含 PowerShell 脚本的指南。这让我感受到，除了技术解决方案，提高“信息的可访问性”也是开发者重要的职责之一。
+## 3. Automation & Utilities：重复任务的代码化
 
----
+致力于通过自动化开发和运维过程中产生的重复性任务来提高生产力。
 
-## 3. 自动化与工具类：不容忍不便的习惯
+| 项目名称 | 技术栈 | 主要功能及实现内容 |
+| :--- | :--- | :--- |
+| `product_url_crawler` | Python, Selenium | 通过 Web 浏览器自动化进行 URL 数据收集与提取 |
+| `keyboard_mouse_listener` | Python, pynput | 实现检测 OS 层级输入事件的系统监听器 |
+| `SimpleVirtualBackground` | Python, Electron, UnityCaptureFilter | 通过捕获虚拟摄像头帧来处理实时视频背景的桌面应用 |
 
-在开发过程中，总会遇到“啊，这个每次都要做好麻烦”的瞬间。我不会让这些瞬间溜走，而是会将它们转化为代码。
+## 结论：为了可持续工程的记录
 
-- **product_url_crawler**: 因为觉得每次都要进入网站复制 URL 很麻烦，所以我用 Selenium 写了一个爬虫。虽然只是简单的自动化，但我切身感受到了数据采集效率的巨大提升。
-- **keyboard_mouse_listener**: 使用 Python 的 `pynput` 编写了一个检测系统事件的监听器。通过尝试控制 OS 层级的输入，我初步领略了系统编程的乐趣。
-- **SimpleVirtualBackground**: 这是一个结合了 Python 和 Electron 的项目。我使用 UnityCaptureFilter 创建了一个虚拟摄像头，并实现了实时修改视频帧以更换背景的功能。这是将计算机视觉 (Computer Vision) 与桌面应用开发相结合的一次有趣尝试。
+GitHub 仓库的运营不仅仅是上传代码的行为，还包括以下三个维度的战略活动。
 
----
+1.  **Documentation (文档化)**：记录过去的决策依据，以防止技术债并提高可维护性。
+2.  **Contribution (贡献)**：通过将解决的问题分享到开源社区，降低社区的问题解决成本。
+3.  **Growth (成长)**：通过公开代码来强制提升代码质量，并通过编写系统的 README 来培养技术沟通能力。
 
-## 为什么要上传代码到 GitHub？ (Open Source & Documentation)
-
-看我的项目，你会发现很多并不完美的工程。有的像 `bun_test_web` 只是为了学习新运行时而做的测试仓库，有的像 `V_lang_learn` 只是学习新语言的记录仓库。
-
-尽管如此，我仍然会将所有内容上传到 GitHub。原因有三：
-
-1.  **记录 (Documentation):** 为了以后能回顾自己当时的思考。因为很多时候，我会忘记六个月前的自己为什么要把代码写成那样。
-2.  **分享 (Contribution):** 我踩过的坑（例如 `qwen-image-differs-patch`）可能会成为别人的捷径。我认为开源精神并不宏大，它始于分享解决小问题的技巧。
-3.  **成长 (Growth):** 公开代码意味着要展示给别人看，这自然会迫使我写出更整洁的代码，并编写更系统的 README。
-
-## 结语
-
-我的 GitHub 仍在成长中。有时在与 AI 模型搏斗，有时在为基础设施配置而苦恼，但我坚信，所有这些过程最终都会成就更好的开发者。
-
-今后，我也会坚持不断地追问“为什么？”，在发现不便时用代码去解决，并持续记录这个过程。下一个填满贡献墙的项目会是什么呢？我已经开始期待了。
+本存档将成为未来技术挑战的基础，并将通过持续更新不断扩展。

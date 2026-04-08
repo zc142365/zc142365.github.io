@@ -7,7 +7,7 @@ categories: ["Blog"]
 summary: "Ajout d'une fonctionnalité de traduction multilingue avec JavaScript"
 ---
 
-J'ai essayé d'appliquer l'i18n pour traduire chaque langue par pays, mais cela semblait peu pratique car je devais rédiger un autre article dans une langue étrangère même si l'i18n était appliquée. J'ai donc choisi de traduire en ajoutant un script de traduction au layout.
+J'ai essayé d'appliquer l'i18n pour traduire chaque langue par pays, mais cela semblait peu pratique car je devais rédiger un autre article dans une langue étrangère même si l'i18n était appliquée. J'ai donc opté pour la traduction en ajoutant un script de traduction au layout.
 
 # Script utilisé
 

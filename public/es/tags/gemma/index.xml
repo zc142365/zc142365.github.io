@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Gemma on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/gemma/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 14:37:42 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/gemma/index.xml" rel="self" type="application/rss+xml"/><item><title>Hosting Local de LLM: Construyendo tu propio servidor de IA con llama.cpp</title><link>https://zc142365.github.io/es/post/2026-04-08-local-llm-hosting/</link><pubDate>Wed, 08 Apr 2026 14:37:42 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-local-llm-hosting/</guid><description>
+<![CDATA[<h1>Hosting Local de LLM: Construyendo tu propio servidor de IA con llama.cpp</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="descripción-general">
+<a class="header-anchor" href="#descripci%c3%b3n-general"></a>
+Descripción general
+</h2><p>Al utilizar Large Language Models (LLM) mediante API comerciales, surge el problema de que los Operating Cost aumentan exponencialmente a medida que crece la frecuencia de las llamadas. Además, los problemas de Security al transferir datos internos de la empresa o información personal sensible a servidores en la nube externos, junto con la dependencia del entorno de red, son desafíos que deben abordarse.</p>
+<p>En este artículo, describiremos cómo alojar un LLM utilizando únicamente recursos de hardware local mediante <code>llama.cpp</code>, así como el proceso de Fine-tuning eficiente con <code>Unsloth</code> y la conversión al formato GGUF.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>

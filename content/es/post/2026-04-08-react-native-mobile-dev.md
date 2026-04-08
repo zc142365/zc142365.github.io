@@ -12,52 +12,109 @@ categories:
   - Mobile
 ---
 
-Recientemente, trabajé en la migración de mi proyecto de AI VTuber, que originalmente era basado en web, a una aplicación móvil. Al principio, pensé de forma ligera: "Simplemente portaré la versión web a móvil y listo". Sin embargo, al pasar al entorno móvil, me di cuenta de que había mucho más que considerar de lo que imaginaba. Especialmente debido a la naturaleza de un personaje de IA que debe intercambiar voz en tiempo real, la latencia y las restricciones de segundo plano (background), que son completamente diferentes a las de la web, se convirtieron en obstáculos importantes.
+## Resumen
 
-Al comenzar el proyecto, lo primero que tuve que decidir fue el framework. Flutter era una opción muy atractiva, pero como ya estoy familiarizado con el ecosistema de React, decidí que sería más eficiente aprovechar las tecnologías que ya conozco en lugar de dedicar tiempo a aprender un nuevo lenguaje como Dart. Por otro lado, usar React Native CLI puro me preocupaba por la fatiga que conlleva la configuración del entorno y de los módulos nativos. Al final, elegí Expo, y creo que fue una decisión excelente. Expo logra eliminar la complejidad de React Native puro y, al mismo tiempo, proporciona las funciones nativas necesarias de forma muy limpia a través de su SDK.
+En este artículo, describimos el proceso de transición de un proyecto de AI VTuber implementado en un entorno web hacia una aplicación móvil, detallando las diferencias técnicas encontradas y la estrategia de desarrollo basada en React Native y Expo para resolverlas. A diferencia del entorno web, el entorno móvil presenta desafíos como la latencia de red (Latency), restricciones de ejecución en segundo plano (Background Execution Constraints) y limitaciones de recursos debido a las políticas de gestión de energía del sistema operativo (OS). Analizaremos detalladamente el stack tecnológico y los métodos de implementación elegidos para superar estas limitaciones.
 
-Introducir TypeScript durante el proceso de desarrollo fue un acierto total. A diferencia de la web, en una aplicación móvil, si hay errores en la navegación o en los parámetros de transición de pantalla, el debugging se vuelve mucho más complicado cuando ocurre un error en tiempo de ejecución. Gracias a TypeScript, pude gestionar estrictamente los props y los estados que se pasan entre componentes, lo que me permitió mantener la seguridad de tipos (type safety) incluso a medida que la aplicación crecía.
+## Selección del Stack Tecnológico y Arquitectura
+
+Para el desarrollo de la aplicación móvil, se seleccionó la combinación de React Native y Expo. Aunque existen alternativas como Flutter, se decidió optar por este stack para maximizar la eficiencia del desarrollo aprovechando la experiencia previa en el ecosistema de React.
+
+En lugar de utilizar React Native CLI (Command Line Interface) puro, adoptamos Expo para minimizar la complejidad de la configuración de los Native Modules. Expo proporciona diversas funcionalidades nativas en forma de SDK (Software Development Kit), lo que permite a los desarrolladores utilizar APIs de alto nivel sin necesidad de escribir código directamente en Java/Kotlin u Objective-C/Swift.
+
+Además, implementamos TypeScript para prevenir Runtime Errors a medida que la aplicación escala. Dado que en las aplicaciones móviles existe una alta probabilidad de que ocurran crashes debido a la inconsistencia de tipos de datos durante la transición de pantallas y el paso de Navigation Parameters, asegurar la estabilidad mediante definiciones de tipos estrictas es fundamental.
+
+## Implementación Core: Seguridad de Tipos y Enrutamiento
+
+### 1. Definición de interfaces de componentes con TypeScript
+Para evitar errores durante la transferencia de datos entre componentes, utilizamos Interfaces para definir explícitamente los tipos de las Props.
 
 ```tsx
 import React from 'react';
 import { Text, View } from 'react-native';
 
-// Con TypeScript, puedes definir claramente los tipos de los props.
+// Definición estricta de los tipos de las Props pasadas al componente
 interface WelcomeProps {
   name: string;
+  age?: number; // Propiedad opcional (Optional Property)
 }
 
-const WelcomeMessage = ({ name }: WelcomeProps) => {
+const WelcomeMessage = ({ name, age }: WelcomeProps) => {
   return (
-    <View>
-      <Text>Hello, {name}!</Text>
+    <View style={{ padding: 20 }}>
+      <Text>User Name: {name}</Text>
+      {age && <Text>User Age: {age}</Text>}
     </View>
   );
 };
 
+/**
+ * Ejemplo de entrada:
+ * <WelcomeMessage name="Alice" age={25} /> -> Funciona correctamente
+ * <WelcomeMessage name={123} /> -> Error de tipo en la etapa de compilación
+ */
 export default WelcomeMessage;
 ```
 
-La implementación de la navegación también fue impresionante. Antes, perdía mucho tiempo configurando la estructura de la pila (stack) y ajustando configuraciones complejas con React Navigation, pero desde que empecé a usar Expo Router, sentí que estaba usando algo similar a Next.js. Al ser un enrutamiento basado en el sistema de archivos, las rutas se generan automáticamente si organizas bien la estructura de carpetas, lo que permite que el flujo de desarrollo sea continuo y natural.
+### 2. Enrutamiento basado en el sistema de archivos con Expo Router
+Abandonando el método tradicional de configuración de React Navigation, implementamos Expo Router, que soporta File-based Routing de manera similar a Next.js. En este modelo, la estructura de directorios define directamente la ruta (Route) de la aplicación, lo que aumenta la intuición en la gestión de rutas.
 
 ```tsx
 import { Link } from 'expo-router';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
-export default function Page() {
+export default function IndexPage() {
   return (
-    <View>
-      <Text>Esta es la página de índice.</Text>
-      <Link href="/details">Ir a la página de detalles</Link>
+    <View style={styles.container}>
+      <Text style={styles.title}>Página Principal</Text>
+      {/* Implementación de navegación declarativa basada en la ruta del archivo */}
+      <Link href="/details" style={styles.link}>
+        Ir a la página de detalles
+      </Link>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 20, fontWeight: 'bold' },
+  link: { marginTop: 10, color: 'blue' },
+});
+
+/**
+ * Resultado:
+ * Al hacer clic en el enlace, el usuario es redirigido instantáneamente al componente en la ruta app/details.tsx
+ */
 ```
 
-Sin embargo, no todo fue diversión técnica. Tuve bastantes dificultades con la comunicación en tiempo real y el procesamiento de audio, que son el núcleo de una app de AI VTuber. Las conexiones WebSocket, que funcionaban perfectamente en la web, se cortaban en el móvil en el momento en que la aplicación pasaba a segundo plano, o se volvían inestables debido a las políticas de gestión de energía del sistema operativo. Lo mismo ocurría con el streaming de audio. A diferencia del `AudioContext` de la web, en el entorno móvil es necesario gestionar las sesiones de audio y controlar con precisión los permisos y la salida de audio dependiendo de si la app está en primer plano (foreground) o en segundo plano (background). En este proceso, tuve que aprovechar al máximo las API proporcionadas por el SDK de Expo y, al mismo tiempo, pensar constantemente cómo combinar módulos nativos para cubrir lo que faltaba.
+## Desafíos Técnicos: Comunicación en Tiempo Real y Procesamiento de Audio
 
-La mayor ventaja de Expo es que mantiene un equilibrio excelente entre los módulos nativos y el SDK. La mayoría de las funciones necesarias ya están incluidas en el SDK de Expo, lo que permite implementar funcionalidades de alto nivel sin tener que tocar el código nativo directamente. Por supuesto, cuando falta alguna función específica, llega el momento de conectar módulos nativos por cuenta propia, pero gracias al ecosistema de Expo, la barrera de entrada se siente mucho más baja.
+Durante la implementación de la función principal del servicio de AI VTuber, la comunicación de voz en tiempo real, surgieron dificultades técnicas propias del entorno móvil.
 
-Por último, la parte que más me impresionó fue el proceso de build y despliegue. Antes, para compilar una app de iOS, tenía que poner al máximo la capacidad de mi MacBook, o perdía energías intentando configurar el entorno de build para Android. Pero desde que uso EAS (Expo Application Services) Build, puedo realizar los builds en la nube sin importar las especificaciones de mi computadora local. Con un solo comando comienza el build y, al terminar, la aplicación está lista para el despliegue. Fue sorprendente ver cómo el pipeline de despliegue podía simplificarse tanto.
+### 1. Mantenimiento de la conexión WebSocket y restricciones de segundo plano
+A diferencia de un navegador web, los sistemas operativos móviles limitan las conexiones de red o suspenden procesos cuando la aplicación pasa a segundo plano para ahorrar batería. Esto provocaba desconexiones inesperadas en la conexión WebSocket. Para solucionar esto, monitoreamos el estado de la aplicación (Foreground/Background) y optimizamos la lógica de reconexión (Reconnection Logic) y la configuración de las Background Tasks.
 
-En conclusión, lo que aprendí con este proyecto es cómo la elección de las herramientas puede cambiar drásticamente la experiencia de desarrollo. La combinación de React Native y Expo no solo aumenta la productividad, sino que constituye una base sólida que permite al desarrollador concentrarse más en la lógica de negocio y en la experiencia del usuario. Si estás considerando el desarrollo de aplicaciones móviles, creo que Expo es una opción difícil de rechazar.
+### 2. Gestión de la sesión de audio (Audio Session)
+La API `AudioContext` de la web difiere de las políticas de audio en entornos móviles. En móviles, existen requisitos como permitir la salida de audio solo cuando la aplicación está en primer plano o controlar la sesión de audio ante eventos del sistema, como la recepción de una llamada. Utilizando la API de gestión de audio proporcionada por el SDK de Expo, controlamos con precisión la obtención de permisos (Permission) de audio y el modo de reproducción (Playback Mode) según el estado de la aplicación.
+
+## Proceso de Build y Despliegue: EAS (Expo Application Services)
+
+Para mejorar la eficiencia del build y el despliegue de la aplicación, introdujimos EAS (Expo Application Services). El método de build local tradicional presentaba la desventaja de consumir grandes recursos de hardware y requerir mucho tiempo para configurar los entornos de build de Android e iOS por separado.
+
+EAS Build proporciona una infraestructura de build basada en la nube con las siguientes ventajas:
+- **Independencia de recursos**: El build se ejecuta en servidores en la nube, independientemente de las especificaciones de la computadora local.
+- **Consistencia del entorno**: Al realizarse en el mismo entorno de nube, se evitan problemas de "en mi computadora funciona pero en el servidor no".
+- **Automatización del despliegue**: Facilidad para construir un pipeline que conecte el build final con el despliegue en las tiendas.
+
+```bash
+# Ejemplo de comandos de build en la nube usando EAS
+# Ejecutar build para el simulador de iOS
+eas build --profile development --platform ios
+
+# Generar Android App Bundle (AAB) y preparar para despliegue
+eas build --profile production --platform android
+```
+
+## Conclusión
+
+La combinación de React Native y Expo abstrae eficazmente las complejidades y limitaciones del entorno al desarrollar aplicaciones móviles. La seguridad de tipos mediante TypeScript, la gestión eficiente de la navegación con Expo Router y el sistema de build en la nube con EAS proporcionan un entorno donde los desarrolladores pueden concentrarse en la lógica de negocio y en mejorar la experiencia de usuario (UX). Especialmente al implementar funciones que requieren un control a nivel nativo, como la comunicación en tiempo real, la capacidad de utilizar el SDK de Expo se convierte en un factor clave que determina la productividad del desarrollo.

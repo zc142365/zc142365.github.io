@@ -12,28 +12,47 @@ categories:
   - AI/ML
 ---
 
-最近在使用 LLM (Large Language Model) 时，我深切体会到 API 费用可能会高得吓人。特别是当大量调用像 GPT-4 这样高性能的模型时，看到每月的账单经常会吓一跳。此外，在处理公司业务或个人项目时，出于安全考虑，有时会不愿将敏感数据发送到外部服务器。有时还需要在没有网络的环境下工作。因此，我决定直接利用自己的计算机资源，在本地运行模型。
+## 概述
 
-我首先选择的工具是 `llama.cpp`。这是在想要在本地运行 LLM 的人群中几乎被视为标准的项目，或许是因为它使用 C/C++ 编写，所以非常轻量且快速。特别是 `llama-server` 这个功能非常有用。运行它后会启动一个本地服务器，令人惊讶的是，它提供了与 OpenAI API 规范兼容的 endpoint。这意味着，只需将原本使用 OpenAI SDK 的代码中的 `base_url` 修改为本地地址，就可以直接使用。
+在使用商业 API 调用大语言模型 (Large Language Model, LLM) 时，随着调用频率的增加，运营成本 (Operating Cost) 会呈指数级增长。此外，在将企业内部数据或敏感个人信息传输到外部云服务器时产生的安全 (Security) 问题，以及对网络环境的依赖问题，也是需要解决的挑战。
 
-在启动服务器之前，需要准备模型文件，这时我接触到了 `GGUF` 格式。这是 `llama.cpp` 生态系统中使用的一种文件格式，其核心在于量化 (Quantization)。这是一种通过将模型权重压缩到较低比特 (bit) 来减小容量的技术。例如，经过 Q4 (4-bit) 量化的模型容量非常小，占用的内存也很少，但可能会感觉到模型的智能比原版略有下降。相反，Q8 (8-bit) 非常精细，几乎与原版没有差别，但同时也非常消耗 VRAM。通过亲自测试，我发现关键在于如何很好地权衡性能与内存之间的 trade-off。当想要寻求折中方案时，使用像 Q4_K_M 这样的中间阶段量化模型是最合理的。
+本文将介绍如何利用 `llama.cpp` 仅通过本地硬件资源托管 LLM，以及使用 `Unsloth` 进行高效微调 (Fine-tuning) 和 GGUF 格式转换的过程。
 
-我这次测试的模型是 Gemma-4-26B。由于模型尺寸相当大，我怀着激动的心情尝试运行，但果然 VRAM 的需求也非常高。即便是经过量化的模型，到了 26B 这个级别，如果没有高规格的 GPU，运行起来也会很吃力。实际运行后，虽然生成回答的速度不是特别快，但看着文字逐个蹦出来的速度，我确信“这个程度是可以投入实际使用的”。
+## 架构与核心技术
 
-然而，当模型的回答不符合我的预期时，就需要进行 fine-tuning。这时，`Unsloth` 就像救兵一样出现了。它比传统的 Hugging Face 方式训练速度快 2 到 5 倍，并且能减少 70% 的 VRAM 使用量，这一点非常有吸引力。实际使用 Unsloth 进行训练时，我发现即使是在以前会因为内存不足 (OOM) 而崩溃的设置下，训练也能顺利进行。
+### llama.cpp 与 llama-server
+`llama.cpp` 是一个使用 C/C++ 编写的高性能推理引擎，旨在即使在低配置硬件上也能高效运行 LLM。特别是 `llama-server` 模块，它提供了与 OpenAI API 规范兼容的 HTTP 端点。通过这种方式，只需将使用现有 OpenAI SDK 的应用程序中的 `base_url` 参数更改为本地服务器地址，即可在无需修改代码的情况下立即接入本地模型。
 
-参考 Unsloth 官方文档提供的参考代码，加载模型并准备训练的过程如下：
+### GGUF 格式与量化 (Quantization)
+为了高效管理本地环境中有限的显存 (VRAM)，使用了 `GGUF` 格式。GGUF 是针对 `llama.cpp` 生态系统优化的文件格式，其核心是通过量化 (Quantization) 技术将模型的权重 (Weights) 压缩至较低的位数 (Bit)。
+
+不同量化水平的特性如下：
+- **Q4 (4-bit) 量化**：可以大幅降低模型容量和内存占用，但可能会降低模型的精度 (Precision)，从而导致推理性能下降。
+- **Q8 (8-bit) 量化**：最大限度地保持原始模型的性能，但对 VRAM 的要求较高。
+- **Q4_K_M**：在性能和内存效率之间进行权衡 (Trade-off) 优化后的中间阶段量化方式。
+
+## 核心实现：使用 Unsloth 进行微调
+
+如果模型无法执行特定领域的任务，则微调是必不可少的。在本环境中，为了优化训练速度，我们使用了 `Unsloth` 库。与传统的 Hugging Face 方式相比，`Unsloth` 提供的优化技术可将训练速度提高 2 到 5 倍，并减少约 70% 的 VRAM 使用量。
+
+以下是使用 `Unsloth` 以 4-bit 量化状态加载 `Gemma-4-26B` 模型，并应用 LoRA (Low-Rank Adaptation) 技术进行训练准备的代码示例。
 
 ```python
 from unsloth import FastLanguageModel
 import torch
 
+# 1. 加载模型和分词器
+# model_name: 要训练的基础模型路径
+# load_in_4bit: 是否以 4-bit 量化方式加载以节省内存
 model, tokenizer = FastLanguageModel.from_pretrained(
     model_name = "unsloth/gemma-4-26b-bnb-4bit",
     max_seq_length = 2048,
     load_in_4bit = True,
 )
 
+# 2. PEFT (Parameter-Efficient Fine-Tuning) 设置
+# r: LoRA 的 Rank 值
+# target_modules: 指定应用训练的层模块
 model = FastLanguageModel.get_peft_model(
     model,
     r = 16,
@@ -42,13 +61,26 @@ model = FastLanguageModel.get_peft_model(
     lora_alpha = 16,
     lora_dropout = 0,
     bias = "none",
-    use_gradient_checkpointing = "unsloth",
+    use_gradient_checkpointing = "unsloth", # 应用 Unsloth 专用检查点
     random_state = 3407,
 )
+
+# [输入示例] 准备训练数据集 (Dataset) 并进行训练
+# [输出示例] 训练完成后生成权重已更新的模型
 ```
 
-将这样训练好的模型再次转换为 GGUF 格式并上传到 `llama-server`，一个专属的自定义 LLM 服务器就完成了。
+训练完成的模型可以通过转换 (Conversion) 过程再次转为 GGUF 格式，并部署到 `llama-server` 中。
 
-我已经将构建好的本地服务器直接整合到了实际的工作流中。例如，在写完博客文章后，我会运行一个自动进行英文翻译的脚本，因为不用担心 API 费用，所以可以随心所欲地运行，非常方便。我还制作了一个自动化工具，可以将我编写的代码发送给本地服务器进行 code review。由于所有处理都在本地环境中完成，无需担心代码泄露到外部，心理上的安全感也非常强。
+## 性能与结果
 
-起初，构建本地 LLM 让我感到有些茫然，但通过组合 `llama.cpp` 和 `Unsloth` 这样强大的工具，我发现创建专属 AI 环境比想象中要容易得多。展望未来，随着模型变得更加轻量化以及优化技术的进步，即使不依赖云端，我们也能够构建出更强大的个人 AI agent。
+基于 `Gemma-4-26B` 模型构建的本地服务器测试结果如下。
+
+1. **内存效率**：通过 `Unsloth` 进行 4-bit 量化训练时，可以稳定进行训练，不会出现以往方式中常见的 OOM (Out Of Memory) 错误。
+2. **推理速度**：由于 26B 参数规模模型的特性，需要高配置 GPU；虽然文本生成速度 (Tokens per second) 低于商业 API，但已达到可以进行实时文本流式传输 (Streaming) 的水平。
+3. **应用案例**：
+    - **自动化脚本**：在没有成本限制的情况下执行大量英文翻译任务。
+    - **代码审查工具**：通过在本地环境中处理源代码，防止数据外泄并增强安全性。
+
+## 结语
+
+结合 `llama.cpp` 和 `Unsloth` 构建本地 LLM 是一种可以同时解决成本效益和数据安全这两个核心挑战的策略。通过量化技术克服硬件限制，并通过高效微调获得针对特定目的优化的定制模型，这一流程将成为个人和企业构建 AI Agent 的必备要素。

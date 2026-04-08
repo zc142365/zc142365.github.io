@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Python on JongSim's Blog</title><link>https://zc142365.github.io/es/tags/python/</link><description>Recent content from JongSim's Blog</description><generator>Hugo</generator><language>es</language><copyright>Salvo indicación contraria, todos los artículos de este blog están bajo licencia BY-NC-SA. ¡Por favor cite la fuente!</copyright><lastBuildDate>Wed, 08 Apr 2026 15:06:23 +0900</lastBuildDate><atom:link href="https://zc142365.github.io/es/tags/python/index.xml" rel="self" type="application/rss+xml"/><item><title>Resumen de mis proyectos de GitHub: Portafolio de Open Source</title><link>https://zc142365.github.io/es/post/2026-04-08-github-projects-overview/</link><pubDate>Wed, 08 Apr 2026 15:06:23 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-github-projects-overview/</guid><description>
+<![CDATA[<h1>Resumen de mis proyectos de GitHub: Portafolio de Open Source</h1><p>Autor: JongSim()</p>
+        
+          <h1 id="archivo-de-proyectos-de-github-un-registro-de-desafíos-técnicos-y-resolución-de-problemas">
+<a class="header-anchor" href="#archivo-de-proyectos-de-github-un-registro-de-desaf%c3%ados-t%c3%a9cnicos-y-resoluci%c3%b3n-de-problemas"></a>
+Archivo de proyectos de GitHub: Un registro de desafíos técnicos y resolución de problemas
+</h1><p>Un repositorio de GitHub es más que un simple almacén de código; es un registro del proceso de ingeniería realizado para definir y resolver problemas técnicos específicos. En esta publicación, detallo la arquitectura técnica y los detalles de implementación de mis proyectos principales, centrados en la optimización de LLM (Large Language Model), la automatización de infraestructura y el desarrollo de utilidades de sistema.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Portafolio</category></item><item><title>Desde el Web Crawling hasta la Automatización de Seguridad</title><link>https://zc142365.github.io/es/post/2026-04-08-web-crawling-security/</link><pubDate>Wed, 08 Apr 2026 14:41:13 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-web-crawling-security/</guid><description>
+<![CDATA[<h1>Desde el Web Crawling hasta la Automatización de Seguridad</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>Este artículo describe el proceso de construcción de un pipeline de automatización que comienza con la simple recolección de datos web (Web Scraping) y evoluciona hacia la automatización de navegadores (Browser Automation), la evasión de bloqueos de IP mediante redes anónimas, y el escaneo de vulnerabilidades de seguridad y análisis de IA basado en MCP (Model Context Protocol). Nos centraremos en una arquitectura donde herramientas que inicialmente eran simples scripts se expanden hasta convertirse en un sistema integral de automatización de seguridad.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>Security</category></item><item><title>Construyendo un ecosistema de agentes de IA con MCP</title><link>https://zc142365.github.io/es/post/2026-04-08-mcp-agent-ecosystem/</link><pubDate>Wed, 08 Apr 2026 14:36:59 +0900</pubDate><guid>https://zc142365.github.io/es/post/2026-04-08-mcp-agent-ecosystem/</guid><description>
+<![CDATA[<h1>Construyendo un ecosistema de agentes de IA con MCP</h1><p>Autor: JongSim()</p>
+        
+          <h2 id="resumen">
+<a class="header-anchor" href="#resumen"></a>
+Resumen
+</h2><p>El rendimiento de un AI Agent no depende únicamente de la capacidad de razonamiento del LLM. Para que un agente pueda interactuar con el entorno externo y realizar tareas reales, es esencial la integración con diversas herramientas (Tools), como el acceso al sistema de archivos, la ejecución de código y la navegación web. Los métodos tradicionales requerían el diseño de interfaces API individuales para cada servicio y su conexión manual al agente, lo cual resultaba tedioso. Sin embargo, con la llegada de MCP (Model Context Protocol) 발표 por Anthropic, este problema puede resolverse de una manera estandarizada.</p>
+        
+        <hr><p>Publicado el 2026-04-08 en <a href='https://zc142365.github.io/'>JongSim's Blog</a>, última modificación 2026-04-08</p>]]></description><category>AI/ML</category></item></channel></rss>
