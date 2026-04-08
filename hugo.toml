@@ -1,0 +1,50 @@
+baseURL = 'https://zc142365.github.io/'
+languageCode = 'en-us'
+title = "JongSim's blog"
+theme = 'PaperMod'
+paginate = 10
+
+[params]
+  env = 'production'
+  description = "Backend Developer & AI Engineer - Development blog by JongSim"
+  author = 'JongSim'
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  defaultTheme = 'dark'
+
+  [params.homeInfoParams]
+    Title = "JongSim's blog"
+    Content = "Backend, Cloud, AI 개발 블로그"
+
+  [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/zc142365'
+
+[menu]
+  [[menu.main]]
+    identifier = 'home'
+    name = 'Home'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    identifier = 'archives'
+    name = 'Archives'
+    url = '/archives/'
+    weight = 20
+  [[menu.main]]
+    identifier = 'about'
+    name = 'About'
+    url = '/about/'
+    weight = 30
+  [[menu.main]]
+    identifier = 'tags'
+    name = 'Tags'
+    url = '/tags/'
+    weight = 40
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
